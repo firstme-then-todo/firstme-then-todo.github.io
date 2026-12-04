@@ -7,73 +7,99 @@
   <style>
     body {
       font-family: Arial, sans-serif;
-      background-color: #f5f1e8;
+      background: linear-gradient(160deg, #f5f1e8 0%, #e3eedf 50%, #f3e3d3 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
       color: #333;
       margin: 0;
-      padding: 20px;
+      padding: 16px;
       text-align: center;
     }
-    h1 {
+    header h1 {
       color: #5a7d5a;
+      font-size: 28px;
+      margin: 8px 0 4px;
     }
-    h2 {
+    .slogan {
+      color: #777;
+      margin: 0 0 16px;
+    }
+    .wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    @media (max-width: 700px) {
+      .wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+    .karte {
+      background-color: rgba(255, 255, 255, 0.75);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+    .karte h2 {
       color: #5a7d5a;
-      margin-top: 0;
-    }
-    .frage {
-      font-size: 22px;
-      margin: 30px 0 20px;
+      font-size: 19px;
+      margin: 0 0 14px;
     }
     .kacheln {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      max-width: 400px;
-      margin: 0 auto;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
     }
     .kachel {
-      background-color: white;
-      border: 2px solid #a8c3a0;
-      border-radius: 16px;
-      padding: 20px 10px;
-      font-size: 18px;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 6px;
+      font-size: 14px;
+      line-height: 1.5;
       cursor: pointer;
+      color: #333;
     }
+    .kachel:nth-child(1) { background-color: #dcebd5; }
+    .kachel:nth-child(2) { background-color: #d6e6f2; }
+    .kachel:nth-child(3) { background-color: #f6e0c8; }
+    .kachel:nth-child(4) { background-color: #f3d9d2; }
+    .kachel:nth-child(5) { background-color: #e6def0; }
+    .kachel:nth-child(6) { background-color: #fbeec1; }
     .kachel.erledigt {
-      background-color: #a8c3a0;
+      background-color: #5a7d5a;
       color: white;
     }
+    .symbol {
+      font-size: 22px;
+    }
     .lob {
-      font-size: 20px;
+      font-size: 16px;
       color: #5a7d5a;
-      min-height: 30px;
-      margin-top: 20px;
+      min-height: 22px;
+      margin: 12px 0 4px;
     }
     .zaehler {
-      font-size: 16px;
+      font-size: 14px;
       color: #777;
+      margin: 0;
     }
     .hinweis {
-      font-size: 18px;
-      margin-top: 30px;
+      font-size: 15px;
+      margin: 0 0 4px;
     }
     .dringend {
       background: none;
       border: none;
       color: #777;
       text-decoration: underline;
-      font-size: 15px;
+      font-size: 13px;
       cursor: pointer;
-    }
-    .todo-bereich {
-      max-width: 400px;
-      margin: 20px auto;
-      background-color: white;
-      border-radius: 16px;
-      padding: 20px;
+      margin-bottom: 10px;
     }
     .gesperrt {
-      opacity: 0.4;
+      opacity: 0.35;
       pointer-events: none;
     }
     .eingabe {
@@ -82,36 +108,37 @@
     }
     .eingabe input {
       flex: 1;
-      font-size: 18px;
-      padding: 10px;
+      font-size: 16px;
+      padding: 8px 10px;
       border: 2px solid #a8c3a0;
       border-radius: 12px;
     }
     .eingabe button {
-      font-size: 22px;
+      font-size: 20px;
       background-color: #5a7d5a;
       color: white;
       border: none;
       border-radius: 12px;
-      padding: 0 16px;
+      padding: 0 14px;
       cursor: pointer;
     }
     ul {
       list-style: none;
       padding: 0;
+      margin: 10px 0 0;
       text-align: left;
     }
     li {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 18px;
-      padding: 10px 0;
+      gap: 10px;
+      font-size: 16px;
+      padding: 8px 0;
       border-bottom: 1px solid #eee;
     }
     li input {
-      width: 24px;
-      height: 24px;
+      width: 20px;
+      height: 20px;
     }
     li.abgehakt span {
       text-decoration: line-through;
@@ -120,36 +147,44 @@
   </style>
 </head>
 <body>
-  <h1>First me, then To-do</h1>
-  <p>Erst ich, dann die Aufgaben.</p>
+  <header>
+    <h1>🌿 First me, then To-do</h1>
+    <p class="slogan">Erst ich, dann die Aufgaben.</p>
+  </header>
 
-  <p class="frage">Was hast du heute für dich getan?</p>
+  <main class="wrapper">
 
-  <div class="kacheln">
-    <button class="kachel">💧 Wasser getrunken</button>
-    <button class="kachel">🙆 Schultern gekreist</button>
-    <button class="kachel">☕ Pause gemacht</button>
-    <button class="kachel">🚶 Spaziergang</button>
-    <button class="kachel">🎵 Musik gehört</button>
-    <button class="kachel">🧴 Hände eingecremt</button>
-  </div>
+    <section class="karte">
+      <h2>Was hast du heute für dich getan?</h2>
+      <div class="kacheln">
+        <button class="kachel"><span class="symbol">💧</span><br>Wasser getrunken</button>
+        <button class="kachel"><span class="symbol">🙆</span><br>Schultern gekreist</button>
+        <button class="kachel"><span class="symbol">☕</span><br>Pause gemacht</button>
+        <button class="kachel"><span class="symbol">🚶</span><br>Spaziergang</button>
+        <button class="kachel"><span class="symbol">🎵</span><br>Musik gehört</button>
+        <button class="kachel"><span class="symbol">🧴</span><br>Hände eingecremt</button>
+      </div>
+      <p class="lob" id="lob"></p>
+      <p class="zaehler" id="zaehler">Heute schon 0 Mal an dich gedacht</p>
+    </section>
 
-  <p class="lob" id="lob"></p>
-  <p class="zaehler" id="zaehler">Heute schon 0 Mal an dich gedacht</p>
+    <section class="karte">
+      <h2>Meine To-dos</h2>
+      <p class="hinweis" id="hinweis">🔒 Tu zuerst etwas für dich, dann öffnet sich deine Liste.</p>
+      <button class="dringend" id="dringend">Heute ist es dringend</button>
 
-  <p class="hinweis" id="hinweis">🔒 Tu zuerst etwas für dich, dann öffnet sich deine To-do-Liste.</p>
-  <button class="dringend" id="dringend">Heute ist es dringend</button>
+      <div class="gesperrt" id="todoBereich">
+        <div class="eingabe">
+          <input type="text" id="todoEingabe" placeholder="Neue Aufgabe ...">
+          <button id="hinzufuegen">+</button>
+        </div>
+        <ul id="todoListe"></ul>
+        <p class="lob" id="todoLob"></p>
+        <p class="zaehler" id="todoZaehler">Heute schon 0 Aufgaben erledigt</p>
+      </div>
+    </section>
 
-  <section class="todo-bereich gesperrt" id="todoBereich">
-    <h2>Meine To-dos</h2>
-    <div class="eingabe">
-      <input type="text" id="todoEingabe" placeholder="Neue Aufgabe ...">
-      <button id="hinzufuegen">+</button>
-    </div>
-    <ul id="todoListe"></ul>
-    <p class="lob" id="todoLob"></p>
-    <p class="zaehler" id="todoZaehler">Heute schon 0 Aufgaben erledigt</p>
-  </section>
+  </main>
 
   <script>
     // ---------- Teil 1: Achtsamkeit ----------
