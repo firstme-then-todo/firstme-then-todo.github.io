@@ -35,6 +35,20 @@
       font-size: 18px;
       cursor: pointer;
     }
+    .kachel.erledigt {
+      background-color: #a8c3a0;
+      color: white;
+    }
+    .lob {
+      font-size: 20px;
+      color: #5a7d5a;
+      min-height: 30px;
+      margin-top: 20px;
+    }
+    .zaehler {
+      font-size: 16px;
+      color: #777;
+    }
   </style>
 </head>
 <body>
@@ -51,5 +65,29 @@
     <button class="kachel">🎵 Musik gehört</button>
     <button class="kachel">🧴 Hände eingecremt</button>
   </div>
+
+  <p class="lob" id="lob"></p>
+  <p class="zaehler" id="zaehler">Heute schon 0 Mal an dich gedacht</p>
+
+  <script>
+    const kacheln = document.querySelectorAll(".kachel");
+    const lob = document.getElementById("lob");
+    const zaehler = document.getElementById("zaehler");
+
+    kacheln.forEach(function (kachel) {
+      kachel.addEventListener("click", function () {
+        kachel.classList.toggle("erledigt");
+
+        if (kachel.classList.contains("erledigt")) {
+          lob.textContent = "Das hast du geschafft! 🌿";
+        } else {
+          lob.textContent = "";
+        }
+
+        const anzahl = document.querySelectorAll(".kachel.erledigt").length;
+        zaehler.textContent = "Heute schon " + anzahl + " Mal an dich gedacht";
+      });
+    });
+  </script>
 </body>
 </html>
