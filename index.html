@@ -16,6 +16,10 @@
     h1 {
       color: #5a7d5a;
     }
+    h2 {
+      color: #5a7d5a;
+      margin-top: 0;
+    }
     .frage {
       font-size: 22px;
       margin: 30px 0 20px;
@@ -49,6 +53,70 @@
       font-size: 16px;
       color: #777;
     }
+    .hinweis {
+      font-size: 18px;
+      margin-top: 30px;
+    }
+    .dringend {
+      background: none;
+      border: none;
+      color: #777;
+      text-decoration: underline;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .todo-bereich {
+      max-width: 400px;
+      margin: 20px auto;
+      background-color: white;
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .gesperrt {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .eingabe {
+      display: flex;
+      gap: 8px;
+    }
+    .eingabe input {
+      flex: 1;
+      font-size: 18px;
+      padding: 10px;
+      border: 2px solid #a8c3a0;
+      border-radius: 12px;
+    }
+    .eingabe button {
+      font-size: 22px;
+      background-color: #5a7d5a;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 0 16px;
+      cursor: pointer;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      text-align: left;
+    }
+    li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 18px;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+    li input {
+      width: 24px;
+      height: 24px;
+    }
+    li.abgehakt span {
+      text-decoration: line-through;
+      color: #999;
+    }
   </style>
 </head>
 <body>
@@ -69,7 +137,22 @@
   <p class="lob" id="lob"></p>
   <p class="zaehler" id="zaehler">Heute schon 0 Mal an dich gedacht</p>
 
+  <p class="hinweis" id="hinweis">🔒 Tu zuerst etwas für dich, dann öffnet sich deine To-do-Liste.</p>
+  <button class="dringend" id="dringend">Heute ist es dringend</button>
+
+  <section class="todo-bereich gesperrt" id="todoBereich">
+    <h2>Meine To-dos</h2>
+    <div class="eingabe">
+      <input type="text" id="todoEingabe" placeholder="Neue Aufgabe ...">
+      <button id="hinzufuegen">+</button>
+    </div>
+    <ul id="todoListe"></ul>
+    <p class="lob" id="todoLob"></p>
+    <p class="zaehler" id="todoZaehler">Heute schon 0 Aufgaben erledigt</p>
+  </section>
+
   <script>
+    // ---------- Teil 1: Achtsamkeit ----------
     const kacheln = document.querySelectorAll(".kachel");
     const lob = document.getElementById("lob");
     const zaehler = document.getElementById("zaehler");
@@ -86,7 +169,75 @@
 
         const anzahl = document.querySelectorAll(".kachel.erledigt").length;
         zaehler.textContent = "Heute schon " + anzahl + " Mal an dich gedacht";
+
+        if (anzahl > 0) {
+          listeFreischalten();
+        }
       });
+    });
+
+    // ---------- Teil 2: To-do-Liste freischalten ----------
+    const hinweis = document.getElementById("hinweis");
+    const dringend = document.getElementById("dringend");
+    const todoBereich = document.getElementById("todoBereich");
+
+    function listeFreischalten() {
+      todoBereich.classList.remove("gesperrt");
+      hinweis.style.display = "none";
+      dringend.style.display = "none";
+    }
+
+    dringend.addEventListener("click", listeFreischalten);
+
+    // ---------- Teil 3: Aufgaben hinzufügen und abhaken ----------
+    const todoEingabe = document.getElementById("todoEingabe");
+    const hinzufuegen = document.getElementById("hinzufuegen");
+    const todoListe = document.getElementById("todoListe");
+    const todoLob = document.getElementById("todoLob");
+    const todoZaehler = document.getElementById("todoZaehler");
+
+    function aufgabeHinzufuegen() {
+      const text = todoEingabe.value.trim();
+      if (text === "") {
+        return;
+      }
+
+      if (todoListe.children.length >= 5) {
+        todoLob.textContent = "Fünf Aufgaben reichen für heute. Das ist okay so. 💚";
+        return;
+      }
+
+      const eintrag = document.createElement("li");
+      const haken = document.createElement("input");
+      haken.type = "checkbox";
+      const beschriftung = document.createElement("span");
+      beschriftung.textContent = text;
+
+      eintrag.appendChild(haken);
+      eintrag.appendChild(beschriftung);
+      todoListe.appendChild(eintrag);
+      todoEingabe.value = "";
+
+      haken.addEventListener("change", function () {
+        eintrag.classList.toggle("abgehakt", haken.checked);
+
+        if (haken.checked) {
+          todoLob.textContent = "Das hast du geschafft! ✅";
+        } else {
+          todoLob.textContent = "";
+        }
+
+        const erledigt = document.querySelectorAll("li.abgehakt").length;
+        todoZaehler.textContent = "Heute schon " + erledigt + " Aufgaben erledigt";
+      });
+    }
+
+    hinzufuegen.addEventListener("click", aufgabeHinzufuegen);
+
+    todoEingabe.addEventListener("keydown", function (ereignis) {
+      if (ereignis.key === "Enter") {
+        aufgabeHinzufuegen();
+      }
     });
   </script>
 </body>
