@@ -1,13 +1,55 @@
 <!DOCTYPE html>
 <html lang="de">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>First me, then To-do</title>
-    </head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>First me, then To-do</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f1e8;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      color: #5a7d5a;
+    }
+    .frage {
+      font-size: 22px;
+      margin: 30px 0 20px;
+    }
+    .kacheln {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    .kachel {
+      background-color: white;
+      border: 2px solid #a8c3a0;
+      border-radius: 16px;
+      padding: 20px 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
 <body>
   <h1>First me, then To-do</h1>
-  </body>
-      </html>
+  <p>Erst ich, dann die Aufgaben.</p>
 
-      
+  <p class="frage">Was hast du heute für dich getan?</p>
+
+  <div class="kacheln">
+    <button class="kachel">💧 Wasser getrunken</button>
+    <button class="kachel">🙆 Schultern gekreist</button>
+    <button class="kachel">☕ Pause gemacht</button>
+    <button class="kachel">🚶 Spaziergang</button>
+    <button class="kachel">🎵 Musik gehört</button>
+    <button class="kachel">🧴 Hände eingecremt</button>
+  </div>
+</body>
+</html>
