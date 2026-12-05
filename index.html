@@ -20,48 +20,7 @@
       --kachel-aktiv-text: #1d2333;
       --eingabe: rgba(255, 255, 255, 0.1);
     }
-    body.wald {
-      --seite: #2c4d42;
-      --karte: rgba(250, 246, 238, 0.82);
-      --karte-rand: rgba(255, 255, 255, 0.6);
-      --text: #24372e;
-      --text-leise: rgba(36, 55, 46, 0.7);
-      --titel: #2f4f3a;
-      --akzent: #4f7a52;
-      --kachel: rgba(47, 79, 58, 0.06);
-      --kachel-rand: rgba(47, 79, 58, 0.2);
-      --kachel-aktiv: #2f4f3a;
-      --kachel-aktiv-text: #ffffff;
-      --eingabe: #ffffff;
-    }
-    body.meer {
-      --seite: #1d4e5f;
-      --karte: rgba(248, 245, 238, 0.8);
-      --karte-rand: rgba(255, 255, 255, 0.6);
-      --text: #1f3a44;
-      --text-leise: rgba(31, 58, 68, 0.7);
-      --titel: #1f4f5f;
-      --akzent: #2f7d8a;
-      --kachel: rgba(31, 79, 95, 0.06);
-      --kachel-rand: rgba(31, 79, 95, 0.2);
-      --kachel-aktiv: #2f6f7d;
-      --kachel-aktiv-text: #ffffff;
-      --eingabe: #ffffff;
-    }
-    body.berge {
-      --seite: #3a4552;
-      --karte: rgba(245, 246, 248, 0.82);
-      --karte-rand: rgba(255, 255, 255, 0.6);
-      --text: #2b333d;
-      --text-leise: rgba(43, 51, 61, 0.7);
-      --titel: #34404d;
-      --akzent: #5d7a96;
-      --kachel: rgba(52, 64, 77, 0.06);
-      --kachel-rand: rgba(52, 64, 77, 0.2);
-      --kachel-aktiv: #4a6078;
-      --kachel-aktiv-text: #ffffff;
-      --eingabe: #ffffff;
-    }
+    /* ---------- Design "Sternenhimmel" ---------- */
     body.nacht {
       --seite: #0b1020;
       --karte: rgba(15, 20, 40, 0.6);
@@ -114,27 +73,6 @@
         animation: none;
         transform: scale(1.05);
       }
-    }
-    body.wald #hintergrund {
-      background:
-        radial-gradient(ellipse 70% 25% at 50% 62%, rgba(230, 238, 232, 0.55) 0%, rgba(230, 238, 232, 0) 70%),
-        radial-gradient(ellipse 120% 30% at 50% 112%, #1e3a32 60%, transparent 61%),
-        radial-gradient(ellipse 70% 32% at 12% 100%, #2c4d42 60%, transparent 61%),
-        radial-gradient(ellipse 80% 38% at 88% 100%, #3f6357 60%, transparent 61%),
-        linear-gradient(180deg, #4f6f6a 0%, #7f9a92 40%, #b9c8bf 70%, #d7dfd6 100%);
-    }
-    body.meer #hintergrund {
-      background:
-        radial-gradient(circle at 50% 56%, rgba(255, 236, 200, 0.95) 0%, rgba(255, 220, 170, 0.4) 5%, rgba(255, 220, 170, 0) 14%),
-        linear-gradient(180deg, transparent 58%, #3f7f8f 58%, #1d4e5f 100%),
-        linear-gradient(180deg, #8fb8c9 0%, #cfe0e3 45%, #f3e3cc 58%);
-    }
-    body.berge #hintergrund {
-      background:
-        radial-gradient(ellipse 120% 30% at 50% 112%, #3a4552 60%, transparent 61%),
-        conic-gradient(from 135deg at 68% 40%, #5f6f82 0deg 90deg, transparent 90deg),
-        conic-gradient(from 135deg at 30% 50%, #7b8a9b 0deg 90deg, transparent 90deg),
-        linear-gradient(180deg, #9fb0c2 0%, #d5dde5 60%, #eef0f2 100%);
     }
     body.nacht #hintergrund {
       background:
@@ -327,7 +265,7 @@
     }
     .schritte {
       text-align: left;
-      max-width: 400px;
+      max-width: 420px;
       margin: 0 auto 16px;
     }
     .schritt {
@@ -346,7 +284,7 @@
       color: var(--titel);
       margin: 18px 0 8px;
     }
-    .frage span {
+    .leise {
       font-weight: 300;
       color: var(--text-leise);
     }
@@ -359,6 +297,7 @@
       height: 64px;
       border-radius: 12px;
       border: 2px solid transparent;
+      background-color: var(--kachel);
       background-size: cover;
       background-position: center;
       color: #ffffff;
@@ -369,6 +308,12 @@
       padding: 4px;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
       cursor: pointer;
+    }
+    .thumb.neu {
+      border: 2px dashed var(--kachel-rand);
+      align-items: center;
+      color: var(--text);
+      text-shadow: none;
     }
     .thumb.aktiv {
       border-color: var(--akzent);
@@ -519,9 +464,6 @@
       font-size: 14px;
       margin: 0 0 8px;
     }
-    .dankbar-frage span {
-      color: var(--text-leise);
-    }
     .dankbar-text {
       font-size: 16px;
       font-style: italic;
@@ -656,40 +598,45 @@
   <!-- Hintergrundbild (Fortschritt) -->
   <div id="hintergrund"></div>
 
+  <!-- Unsichtbares Feld für das eigene Foto -->
+  <input type="file" id="fotoDatei" accept="image/*" hidden>
+
   <!-- ===== Willkommensbildschirm ===== -->
   <section class="karte willkommen" id="willkommen">
-    <h2>🌿 Willkommen bei First me, then To-do</h2>
-    <p class="intro">
-      Schön, dass du da bist. Diese App erinnert dich daran, im Alltag nicht nur für andere da zu sein, sondern auch für dich.
-      Schon ein winziger Schritt am Tag macht über Wochen einen großen Unterschied.
-    </p>
+    <div class="kacheln" id="spracheWahl">
+      <button class="chip" data-sprache="de">🇩🇪 Deutsch</button>
+      <button class="chip" data-sprache="en">🇬🇧 English</button>
+    </div>
+
+    <h2 data-t="w_titel">🌿 Willkommen bei First me, then To-do</h2>
+    <p class="intro" data-t="w_intro"></p>
 
     <div class="schritte">
-      <div class="schritt">🌿 Tippe an, was du heute <strong>für dich</strong> getan hast.</div>
-      <div class="schritt">🍃 Tippe an, was du <strong>für andere</strong> getan hast.</div>
-      <div class="schritt">🎨 Mit jedem Schritt wird dein <strong>Bild</strong> klarer und leuchtender.</div>
-      <div class="schritt">📝 Danach öffnen sich deine <strong>To-dos</strong>.</div>
+      <div class="schritt" data-t="w_s1"></div>
+      <div class="schritt" data-t="w_s2"></div>
+      <div class="schritt" data-t="w_s3"></div>
+      <div class="schritt" data-t="w_s4"></div>
     </div>
 
-    <p class="privat">🔒 Alles bleibt privat auf deinem Gerät, ohne Anmeldung und ohne Werbung.</p>
+    <p class="privat" data-t="w_privat"></p>
 
-    <p class="frage">Wie darf ich dich nennen?</p>
+    <p class="frage" data-t="w_name"></p>
     <div class="eingabe">
-      <input type="text" id="nameEingabe" maxlength="30" placeholder="Dein Name">
+      <input type="text" id="nameEingabe" maxlength="30" data-t-ph="ph_name">
     </div>
 
-    <p class="frage">Wie möchtest du angesprochen werden? <span>(freiwillig)</span></p>
+    <p class="frage"><span data-t="w_anrede"></span> <span class="leise" data-t="freiwillig"></span></p>
     <div class="kacheln" id="anredeWahl">
-      <button class="chip" data-anrede="weiblich">Weiblich</button>
-      <button class="chip" data-anrede="maennlich">Männlich</button>
-      <button class="chip" data-anrede="divers">Divers</button>
-      <button class="chip" data-anrede="keine">Keine Angabe</button>
+      <button class="chip" data-anrede="weiblich" data-t="an_w"></button>
+      <button class="chip" data-anrede="maennlich" data-t="an_m"></button>
+      <button class="chip" data-anrede="divers" data-t="an_d"></button>
+      <button class="chip" data-anrede="keine" data-t="an_k"></button>
     </div>
 
-    <p class="frage">Wähle dein Bild <span>(kannst du später ändern)</span></p>
+    <p class="frage"><span data-t="w_bild"></span> <span class="leise" data-t="w_bild_info"></span></p>
     <div class="bildwahl" id="bildWahl"></div>
 
-    <button class="los" id="losKnopf">Los geht's</button>
+    <button class="los" id="losKnopf" data-t="los"></button>
     <p class="lob" id="willkommenHinweis"></p>
   </section>
 
@@ -699,153 +646,163 @@
       <h1>First me, then To-do</h1>
       <p class="begruessung" id="begruessung"></p>
       <p class="datumzeit" id="datumZeit"></p>
-      <p class="moment">Dass du gerade hier bist, ist schon ein Moment für dich.</p>
+      <p class="moment" data-t="moment"></p>
     </header>
 
     <main class="wrapper">
 
       <!-- GROSS: Für mich -->
       <section class="karte gross bereich-mich">
-        <h2>Für mich</h2>
-        <p class="unterzeile">Was hat dir heute Kraft gegeben?</p>
+        <h2 data-t="h_mich"></h2>
+        <p class="unterzeile" data-t="unter_mich"></p>
 
         <div class="kacheln eigene-liste" id="eigene-mich"></div>
 
         <div class="kacheln">
-          <button class="kachel" data-bereich="mich">Wasser getrunken</button>
-          <button class="kachel" data-bereich="mich" data-lob="Du bildest dich weiter. Das ist ein Geschenk an dich selbst.">Gelernt</button>
-          <button class="kachel" data-bereich="mich">Pause gemacht</button>
-          <button class="kachel" data-bereich="mich">Spaziergang</button>
-          <button class="kachel" data-bereich="mich">Musik gehört</button>
-          <button class="kachel" data-bereich="mich" data-lob="Stark! Bewegung tut dir gut.">Sport gemacht</button>
+          <button class="kachel" data-bereich="mich" data-t="k_wasser"></button>
+          <button class="kachel" data-bereich="mich" data-t="k_gelernt" data-lob="l_gelernt"></button>
+          <button class="kachel" data-bereich="mich" data-t="k_pause"></button>
+          <button class="kachel" data-bereich="mich" data-t="k_spazier"></button>
+          <button class="kachel" data-bereich="mich" data-t="k_musik"></button>
+          <button class="kachel" data-bereich="mich" data-t="k_sport" data-lob="l_sport"></button>
         </div>
 
-        <button class="klein-link" id="mehrKnopf">+ Mehr Ideen</button>
-        <button class="klein-link" data-formular="mich">+ Eigenes hinzufügen</button>
+        <button class="klein-link" id="mehrKnopf"></button>
+        <button class="klein-link" data-formular="mich" data-t="eigenes_hinzu"></button>
 
         <div class="eigene-form" id="form-mich" style="display: none;">
           <div class="eingabe">
-            <input type="text" id="eingabe-mich" maxlength="30" placeholder="Was tut dir gut?">
+            <input type="text" id="eingabe-mich" maxlength="30" data-t-ph="ph_mich">
             <button data-hinzu="mich">+</button>
           </div>
-          <p class="zaehler">Bis zu 10 eigene Einträge – sie erscheinen ganz oben.</p>
+          <p class="zaehler" data-t="eigene_info"></p>
         </div>
 
         <div id="mehrIdeen" style="display: none;">
-          <p class="gruppe">Ganz klein</p>
+          <p class="gruppe" data-t="g_klein"></p>
           <div class="kacheln">
-            <button class="kachel" data-bereich="mich" data-lob="Auch das zählt. An manchen Tagen ist das das Größte.">Aufgestanden</button>
-            <button class="kachel" data-bereich="mich" data-lob="Auch das zählt. An manchen Tagen ist das das Größte.">Zähne geputzt</button>
-            <button class="kachel" data-bereich="mich" data-lob="Auch das zählt. Du sorgst für dich.">Etwas gegessen</button>
-            <button class="kachel" data-bereich="mich" data-lob="Frische Luft für dich. Schön!">Gelüftet</button>
-            <button class="kachel" data-bereich="mich" data-lob="Auch das zählt. An manchen Tagen ist das das Größte.">Frisch angezogen</button>
-            <button class="kachel" data-bereich="mich" data-lob="Ein bisschen Licht für dich.">Ins Licht geschaut</button>
-            <button class="kachel" data-bereich="mich" data-lob="Ein kleiner Moment nur für dich.">Hände eingecremt</button>
+            <button class="kachel" data-bereich="mich" data-t="k_aufgest" data-lob="l_klein"></button>
+            <button class="kachel" data-bereich="mich" data-t="k_zaehne" data-lob="l_klein"></button>
+            <button class="kachel" data-bereich="mich" data-t="k_gegessen" data-lob="l_gegessen"></button>
+            <button class="kachel" data-bereich="mich" data-t="k_gelueftet" data-lob="l_gelueftet"></button>
+            <button class="kachel" data-bereich="mich" data-t="k_angezogen" data-lob="l_klein"></button>
+            <button class="kachel" data-bereich="mich" data-t="k_licht" data-lob="l_licht"></button>
+            <button class="kachel" data-bereich="mich" data-t="k_creme" data-lob="l_creme"></button>
           </div>
 
-          <p class="gruppe">Mit Herz</p>
+          <p class="gruppe" data-t="g_herz"></p>
           <div class="kacheln">
-            <button class="kachel" data-bereich="mich" data-lob="Verbindung tut gut. Schön!">Jemanden angerufen</button>
-            <button class="kachel" data-bereich="mich" data-lob="Lachen ist Medizin für die Seele.">Gelacht</button>
-            <button class="kachel" data-bereich="mich" data-lob="Nähe tut gut.">Umarmung</button>
-            <button class="kachel" data-bereich="mich" data-lob="Gut auf dich aufgepasst.">Nein gesagt</button>
-            <button class="kachel" data-bereich="mich" data-lob="Mutig! Darauf darfst du stolz sein.">Etwas Neues gewagt</button>
-            <button class="kachel" data-bereich="mich" data-lob="Danke, dass du ehrlich zu dir bist. Auch heute zählst du.">Heute war schwer</button>
+            <button class="kachel" data-bereich="mich" data-t="k_angerufen" data-lob="l_angerufen"></button>
+            <button class="kachel" data-bereich="mich" data-t="k_gelacht" data-lob="l_gelacht"></button>
+            <button class="kachel" data-bereich="mich" data-t="k_umarmung" data-lob="l_umarmung"></button>
+            <button class="kachel" data-bereich="mich" data-t="k_nein" data-lob="l_nein"></button>
+            <button class="kachel" data-bereich="mich" data-t="k_neu" data-lob="l_neu"></button>
+            <button class="kachel" data-bereich="mich" data-t="k_schwer" data-lob="l_schwer"></button>
           </div>
 
-          <p class="gruppe">Körper &amp; Kopf</p>
+          <p class="gruppe" data-t="g_kopf"></p>
           <div class="kacheln">
-            <button class="kachel" data-bereich="mich" data-lob="Dein Körper sagt Danke.">Schultern gekreist</button>
-            <button class="kachel" data-bereich="mich" data-lob="Lesen nährt den Kopf. Schön!">Gelesen</button>
-            <button class="kachel" data-bereich="mich" data-lob="Jedes Wort bringt dich weiter.">Sprache geübt</button>
-            <button class="kachel" data-bereich="mich" data-lob="Aha-Moment! Darauf darfst du stolz sein.">Etwas Neues verstanden</button>
-            <button class="kachel" data-bereich="mich" data-lob="Beweglich bleiben tut gut.">Gedehnt</button>
-            <button class="kachel" data-bereich="mich" data-lob="Einatmen, ausatmen. Schön, dass du dir den Moment nimmst.">Tief durchgeatmet</button>
+            <button class="kachel" data-bereich="mich" data-t="k_schultern" data-lob="l_schultern"></button>
+            <button class="kachel" data-bereich="mich" data-t="k_gelesen" data-lob="l_gelesen"></button>
+            <button class="kachel" data-bereich="mich" data-t="k_sprache" data-lob="l_sprache"></button>
+            <button class="kachel" data-bereich="mich" data-t="k_verstanden" data-lob="l_verstanden"></button>
+            <button class="kachel" data-bereich="mich" data-t="k_gedehnt" data-lob="l_gedehnt"></button>
+            <button class="kachel" data-bereich="mich" data-t="k_atmen" data-lob="l_atmen"></button>
           </div>
 
-          <p class="gruppe">Aktiv &amp; kreativ</p>
+          <p class="gruppe" data-t="g_aktiv"></p>
           <div class="kacheln">
-            <button class="kachel" data-bereich="mich" data-lob="Abschalten ist auch Erholung.">Gezockt</button>
-            <button class="kachel" data-bereich="mich" data-lob="Selbst gemacht – darauf kannst du stolz sein.">Etwas gebaut</button>
-            <button class="kachel" data-bereich="mich" data-lob="Musik ist Kraft. Stark!">Musik gemacht</button>
-            <button class="kachel" data-bereich="mich" data-lob="Frische Luft, frischer Kopf.">Draußen gewesen</button>
-            <button class="kachel" data-bereich="mich" data-lob="Gut gefahren! Bewegung tut dir gut.">Fahrrad gefahren</button>
-            <button class="kachel" data-bereich="mich" data-lob="Genuss ohne Eile. Gut so.">Kaffee in Ruhe</button>
+            <button class="kachel" data-bereich="mich" data-t="k_gezockt" data-lob="l_gezockt"></button>
+            <button class="kachel" data-bereich="mich" data-t="k_gebaut" data-lob="l_gebaut"></button>
+            <button class="kachel" data-bereich="mich" data-t="k_musikgemacht" data-lob="l_musikgemacht"></button>
+            <button class="kachel" data-bereich="mich" data-t="k_draussen" data-lob="l_draussen"></button>
+            <button class="kachel" data-bereich="mich" data-t="k_fahrrad" data-lob="l_fahrrad"></button>
+            <button class="kachel" data-bereich="mich" data-t="k_kaffee" data-lob="l_kaffee"></button>
           </div>
         </div>
       </section>
 
       <!-- GROSS: Dein Tag -->
       <section class="karte gross bereich-tag">
-        <h2>Dein Tag</h2>
+        <h2 data-t="h_tag"></h2>
         <p class="lob" id="lob"></p>
         <p class="rueckblick-text" id="rueckblick"></p>
 
         <div class="dankbar">
-          <p class="dankbar-frage">Wofür bist du heute dankbar? <span>(freiwillig)</span></p>
+          <p class="dankbar-frage"><span data-t="dankbar_frage"></span> <span class="leise" data-t="freiwillig"></span></p>
+            <div class="kacheln" id="dankbarIdeen" style="margin-bottom: 8px;">
+            <button class="chip" data-de="Familie" data-en="Family"></button>
+            <button class="chip" data-de="Gesundheit" data-en="Health"></button>
+            <button class="chip" data-de="Freunde" data-en="Friends"></button>
+            <button class="chip" data-de="Ein Lächeln" data-en="A smile"></button>
+            <button class="chip" data-de="Sonne" data-en="Sunshine"></button>
+            <button class="chip" data-de="Gutes Essen" data-en="Good food"></button>
+            <button class="chip" data-de="Ein Gespräch" data-en="A good talk"></button>
+            <button class="chip" data-de="Ruhe" data-en="Some peace"></button>
+          </div>
           <div class="eingabe" id="dankbarForm">
-            <input type="text" id="dankbarEingabe" maxlength="80" placeholder="Ein Satz reicht …">
+            <input type="text" id="dankbarEingabe" maxlength="80" data-t-ph="ph_dankbar">
             <button id="dankbarOk">✓</button>
           </div>
           <p class="dankbar-text" id="dankbarText"></p>
-          <button class="klein-link" id="dankbarAendern" style="display: none;">✎ ändern</button>
+          <button class="klein-link" id="dankbarAendern" data-t="aendern" style="display: none;"></button>
         </div>
 
-        <p class="zaehler">Jeder kleine Schritt zählt. Aus vielen kleinen wird ein großer Weg.</p>
+        <p class="zaehler" data-t="tag_zaehler"></p>
       </section>
 
       <!-- KLEIN: Für andere -->
       <section class="karte klein bereich-andere">
-        <h2>Für andere &amp; drumherum</h2>
+        <h2 data-t="h_andere"></h2>
 
         <div class="kacheln eigene-liste" id="eigene-andere"></div>
 
         <div class="kacheln">
-          <button class="kachel" data-bereich="andere">Gekocht</button>
-          <button class="kachel" data-bereich="andere">Eingekauft</button>
-          <button class="kachel" data-bereich="andere">Kinder versorgt</button>
-          <button class="kachel" data-bereich="andere">Wäsche gemacht</button>
-          <button class="kachel" data-bereich="andere">Gearbeitet</button>
-          <button class="kachel" data-bereich="andere">Jemandem geholfen</button>
-          <button class="kachel" data-bereich="andere" data-lob="Tiere spüren, wenn jemand für sie da ist.">Tier versorgt</button>
-          <button class="kachel" data-bereich="andere" data-lob="Die Erde sagt Danke. Jeder kleine Beitrag zählt.">Etwas für die Umwelt</button>
-          <button class="kachel" data-bereich="andere" data-lob="Geduld und Hilfe – das ist viel wert.">Bei Hausaufgaben geholfen</button>
-          <button class="kachel" data-bereich="andere" data-lob="Repariert statt weggeworfen. Stark!">Etwas repariert</button>
+          <button class="kachel" data-bereich="andere" data-t="a_gekocht"></button>
+          <button class="kachel" data-bereich="andere" data-t="a_eingekauft"></button>
+          <button class="kachel" data-bereich="andere" data-t="a_kinder"></button>
+          <button class="kachel" data-bereich="andere" data-t="a_waesche"></button>
+          <button class="kachel" data-bereich="andere" data-t="a_gearbeitet"></button>
+          <button class="kachel" data-bereich="andere" data-t="a_geholfen"></button>
+          <button class="kachel" data-bereich="andere" data-t="a_tier" data-lob="l_tier"></button>
+          <button class="kachel" data-bereich="andere" data-t="a_umwelt" data-lob="l_umwelt"></button>
+          <button class="kachel" data-bereich="andere" data-t="a_hausaufgaben" data-lob="l_hausaufgaben"></button>
+          <button class="kachel" data-bereich="andere" data-t="a_repariert" data-lob="l_repariert"></button>
         </div>
 
-        <button class="klein-link" data-formular="andere">+ Eigenes hinzufügen</button>
+        <button class="klein-link" data-formular="andere" data-t="eigenes_hinzu"></button>
 
         <div class="eigene-form" id="form-andere" style="display: none;">
           <div class="eingabe">
-            <input type="text" id="eingabe-andere" maxlength="30" placeholder="Was hast du für andere getan?">
+            <input type="text" id="eingabe-andere" maxlength="30" data-t-ph="ph_andere">
             <button data-hinzu="andere">+</button>
           </div>
-          <p class="zaehler">Bis zu 10 eigene Einträge – sie erscheinen ganz oben.</p>
+          <p class="zaehler" data-t="eigene_info"></p>
         </div>
 
         <div class="fuerwen">
-          <p>Für wen oder was? (freiwillig)</p>
+          <p><span data-t="fuerwen_frage"></span> <span data-t="freiwillig"></span></p>
           <div class="kacheln">
-            <button class="chip" data-wer="Familie">Familie</button>
-            <button class="chip" data-wer="Kinder">Kinder</button>
-            <button class="chip" data-wer="Eltern">Eltern</button>
-            <button class="chip" data-wer="Freunde">Freunde</button>
-            <button class="chip" data-wer="Fremde">Fremde Menschen</button>
-            <button class="chip" data-wer="Natur">Natur &amp; Umwelt</button>
-            <button class="chip" data-wer="Tiere">Tiere</button>
+            <button class="chip" data-wer="Familie" data-t="c_Familie"></button>
+            <button class="chip" data-wer="Kinder" data-t="c_Kinder"></button>
+            <button class="chip" data-wer="Eltern" data-t="c_Eltern"></button>
+            <button class="chip" data-wer="Freunde" data-t="c_Freunde"></button>
+            <button class="chip" data-wer="Fremde" data-t="c_Fremde"></button>
+            <button class="chip" data-wer="Natur" data-t="c_Natur"></button>
+            <button class="chip" data-wer="Tiere" data-t="c_Tiere"></button>
           </div>
         </div>
       </section>
 
       <!-- KLEIN: To-dos -->
       <section class="karte klein bereich-todo">
-        <h2>Meine To-dos</h2>
-        <p class="hinweis" id="hinweis">Tu zuerst etwas für dich, dann öffnet sich deine Liste.</p>
-        <button class="dringend" id="dringend">Heute ist es dringend</button>
+        <h2 data-t="h_todo"></h2>
+        <p class="hinweis" id="hinweis" data-t="hinweis_todo"></p>
+        <button class="dringend" id="dringend" data-t="dringend"></button>
 
         <div class="gesperrt" id="todoBereich">
           <div class="eingabe">
-            <input type="text" id="todoEingabe" placeholder="Neue Aufgabe ...">
+            <input type="text" id="todoEingabe" data-t-ph="ph_todo">
             <button id="hinzufuegen">+</button>
           </div>
           <ul id="todoListe"></ul>
@@ -856,14 +813,14 @@
 
       <!-- KLEIN: Deine Woche -->
       <section class="karte klein bereich-woche">
-        <h2>Deine Woche</h2>
+        <h2 data-t="h_woche"></h2>
         <table class="wochen-tabelle">
           <thead>
             <tr>
-              <th>Tag</th>
-              <th>Für mich</th>
-              <th>Für andere</th>
-              <th>Dankbar für</th>
+              <th data-t="th_tag"></th>
+              <th data-t="th_mich"></th>
+              <th data-t="th_andere"></th>
+              <th data-t="th_dankbar"></th>
             </tr>
           </thead>
           <tbody id="wochenZeilen"></tbody>
@@ -874,28 +831,27 @@
     </main>
 
     <footer>
-      <button class="klein-link" id="designLink">Hintergrund ändern</button>
-      <button class="klein-link" id="einstellungenLink">Name &amp; Anrede ändern</button>
+      <button class="klein-link" id="designLink" data-t="link_hintergrund"></button>
+      <button class="klein-link" id="fotoLink" data-t="link_foto"></button>
+      <button class="klein-link" id="einstellungenLink" data-t="link_einstellungen"></button>
+      <button class="klein-link" id="spracheLink"></button>
       <br>
       <select class="designwahl" id="designWahl">
-        <optgroup label="Meine Fotos">
-          <option value="foto:sonnenuntergang.jpeg">Sonnenuntergang</option>
-          <option value="foto:herbstlandsch.jpeg">Herbstallee</option>
-          <option value="foto:herbstlandschaft.jpeg">Herbst am See</option>
-          <option value="foto:kapadokia.jpeg">Kappadokien</option>
-          <option value="foto:sonnenaufgang.jpeg">Abend am Meer</option>
-          <option value="foto:winterlandschaft.jpeg">Winterberge</option>
-          <option value="foto:winterwald.jpeg">Winterwald</option>
+        <optgroup data-t-label="og_fotos">
+          <option value="foto:sonnenuntergang.jpeg" data-t="o_sonnenuntergang"></option>
+          <option value="foto:herbstlandschaft.jpeg" data-t="o_herbstsee"></option>
+          <option value="foto:kapadokia.jpeg" data-t="o_kappadokien"></option>
+          <option value="foto:sonnenaufgang.jpeg" data-t="o_abendmeer"></option>
+          <option value="foto:winterlandschaft.jpeg" data-t="o_winterberge"></option>
+          <option value="foto:winterwald.jpeg" data-t="o_winterwald"></option>
+          <option value="eigenes" data-t="o_eigenes"></option>
         </optgroup>
-        <optgroup label="Gemalt">
-          <option value="daemmerung">Dämmerung</option>
-          <option value="wald">Wald</option>
-          <option value="meer">Meer</option>
-          <option value="berge">Berge</option>
-          <option value="nacht">Sternennacht</option>
+        <optgroup data-t-label="og_gemalt">
+          <option value="daemmerung" data-t="o_daemmerung"></option>
+          <option value="nacht" data-t="o_nacht"></option>
         </optgroup>
       </select>
-      <p class="fotohinweis">Fotos: eigene Aufnahmen</p>
+      <p class="fotohinweis" data-t="fotohinweis"></p>
     </footer>
   </div>
 
@@ -907,23 +863,292 @@
     const STANDARD_DESIGN = "foto:sonnenuntergang.jpeg";    // Hintergrund für neue Nutzer
     const SCHRITTE_BIS_VOLL = 5;                            // Nach so vielen Einträgen ist das Bild ganz klar
     const MAX_EIGENE = 10;                                  // So viele eigene Einträge pro Bereich
-
-    // Lob-Sätze ohne eigene Angabe: sanft oder kraftvoll
-    const LOB_SANFT = [
-      "Das hast du schön gemacht.",
-      "Wie schön, dass du an dich denkst.",
-      "Jeder kleine Schritt zählt.",
-      "Das tut dir gut."
-    ];
-    const LOB_KRAFTVOLL = [
-      "Stark gemacht!",
-      "Gute Arbeit heute.",
-      "Läuft bei dir.",
-      "Saubere Leistung."
-    ];
+    const SPEICHER = "firstMeThenTodo";                     // Name des Speichers im Browser
+    const FOTO_SPEICHER = "firstMeThenTodo_foto";           // Extra-Speicher für das eigene Foto
 
     // =====================================================
-    // Teil 1: Hilfsfunktionen für Datum
+    // Teil 1: Alle Texte auf Deutsch und Englisch
+    // =====================================================
+    const TEXTE = {
+      de: {
+        w_titel: "🌿 Willkommen bei First me, then To-do",
+        w_intro: "Schön, dass du da bist. Diese App erinnert dich daran, im Alltag nicht nur für andere da zu sein, sondern auch für dich. Schon ein winziger Schritt am Tag macht über Wochen einen großen Unterschied.",
+        w_s1: "🌿 Tippe an, was du heute für dich getan hast.",
+        w_s2: "🍃 Tippe an, was du für andere getan hast.",
+        w_s3: "🎨 Mit jedem Schritt wird dein Bild klarer und leuchtender.",
+        w_s4: "📝 Danach öffnen sich deine To-dos.",
+        w_privat: "🔒 Alles bleibt privat auf deinem Gerät, ohne Anmeldung und ohne Werbung.",
+        w_name: "Wie darf ich dich nennen?",
+        ph_name: "Dein Name",
+        w_anrede: "Wie möchtest du angesprochen werden?",
+        freiwillig: "(freiwillig)",
+        an_w: "Weiblich", an_m: "Männlich", an_d: "Divers", an_k: "Keine Angabe",
+        w_bild: "Wähle dein Bild",
+        w_bild_info: "(kannst du später ändern)",
+        los: "Los geht's",
+        name_fehlt: "Magst du mir noch deinen Namen verraten?",
+        thumb_eigenes: "+ Eigenes Foto",
+
+        moment: "Dass du gerade hier bist, ist schon ein Moment für dich.",
+        gruss_morgen: "Guten Morgen", gruss_tag: "Hallo", gruss_abend: "Guten Abend", gruss_nacht: "Schön, dass du noch da bist",
+        uhr: " Uhr",
+
+        h_mich: "Für mich",
+        unter_mich: "Was hat dir heute Kraft gegeben?",
+        mehr_auf: "+ Mehr Ideen", mehr_zu: "– Weniger anzeigen",
+        eigenes_hinzu: "+ Eigenes hinzufügen",
+        ph_mich: "Was tut dir gut?",
+        eigene_info: "Bis zu 10 eigene Einträge – sie erscheinen ganz oben.",
+        g_klein: "Ganz klein", g_herz: "Mit Herz", g_kopf: "Körper & Kopf", g_aktiv: "Aktiv & kreativ",
+
+        k_wasser: "Wasser getrunken", k_gelernt: "Gelernt", k_pause: "Pause gemacht", k_spazier: "Spaziergang", k_musik: "Musik gehört", k_sport: "Sport gemacht",
+        k_aufgest: "Aufgestanden", k_zaehne: "Zähne geputzt", k_gegessen: "Etwas gegessen", k_gelueftet: "Gelüftet", k_angezogen: "Frisch angezogen", k_licht: "Ins Licht geschaut", k_creme: "Hände eingecremt",
+        k_angerufen: "Jemanden angerufen", k_gelacht: "Gelacht", k_umarmung: "Umarmung", k_nein: "Nein gesagt", k_neu: "Etwas Neues gewagt", k_schwer: "Heute war schwer",
+        k_schultern: "Schultern gekreist", k_gelesen: "Gelesen", k_sprache: "Sprache geübt", k_verstanden: "Etwas Neues verstanden", k_gedehnt: "Gedehnt", k_atmen: "Tief durchgeatmet",
+        k_gezockt: "Gezockt", k_gebaut: "Etwas gebaut", k_musikgemacht: "Musik gemacht", k_draussen: "Draußen gewesen", k_fahrrad: "Fahrrad gefahren", k_kaffee: "Kaffee in Ruhe",
+
+        l_gelernt: "Du bildest dich weiter. Das ist ein Geschenk an dich selbst.",
+        l_sport: "Stark! Bewegung tut dir gut.",
+        l_klein: "Auch das zählt. An manchen Tagen ist das das Größte.",
+        l_gegessen: "Auch das zählt. Du sorgst für dich.",
+        l_gelueftet: "Frische Luft für dich. Schön!",
+        l_licht: "Ein bisschen Licht für dich.",
+        l_creme: "Ein kleiner Moment nur für dich.",
+        l_angerufen: "Verbindung tut gut. Schön!",
+        l_gelacht: "Lachen ist Medizin für die Seele.",
+        l_umarmung: "Nähe tut gut.",
+        l_nein: "Gut auf dich aufgepasst.",
+        l_neu: "Mutig! Darauf darfst du stolz sein.",
+        l_schwer: "Danke, dass du ehrlich zu dir bist. Auch heute zählst du.",
+        l_schultern: "Dein Körper sagt Danke.",
+        l_gelesen: "Lesen nährt den Kopf. Schön!",
+        l_sprache: "Jedes Wort bringt dich weiter.",
+        l_verstanden: "Aha-Moment! Darauf darfst du stolz sein.",
+        l_gedehnt: "Beweglich bleiben tut gut.",
+        l_atmen: "Einatmen, ausatmen. Schön, dass du dir den Moment nimmst.",
+        l_gespieltgezockt: "Abschalten ist auch Erholung.",
+        l_gebaut: "Selbst gemacht – darauf kannst du stolz sein.",
+        l_musikgemacht: "Musik ist Kraft. Stark!",
+        l_draussen: "Frische Luft, frischer Kopf.",
+        l_fahrrad: "Gut gefahren! Bewegung tut dir gut.",
+        l_kaffee: "Genuss ohne Eile. Gut so.",
+        l_tier: "Tiere spüren, wenn jemand für sie da ist.",
+        l_umwelt: "Die Erde sagt Danke. Jeder kleine Beitrag zählt.",
+        l_hausaufgaben: "Geduld und Hilfe – das ist viel wert.",
+        l_repariert: "Repariert statt weggeworfen. Stark!",
+
+        lob_sanft: ["Das hast du schön gemacht.", "Wie schön, dass du an dich denkst.", "Jeder kleine Schritt zählt.", "Das tut dir gut."],
+        lob_kraft: ["Stark gemacht!", "Gute Arbeit heute.", "Läuft bei dir.", "Saubere Leistung."],
+
+        h_tag: "Dein Tag",
+        dankbar_frage: "Wofür bist du heute dankbar?",
+        ph_dankbar: "Ein Satz reicht …",
+        aendern: "✎ ändern",
+        dankbar_lob: "Wie schön. Danke, dass du das festhältst. 💛",
+        tag_zaehler: "Jeder kleine Schritt zählt. Aus vielen kleinen wird ein großer Weg.",
+        rb_leer: "Tippe an, was du heute getan hast. Jeder kleine Schritt zählt.",
+        rb_beide: "Du hast heute {andere} für andere geschafft und {mich} an dich gedacht. Das ist viel. Sei stolz auf dich!",
+        rb_andere: "Du hast heute {andere} für andere geschafft. Du hast viel getragen, und das zählt.",
+        rb_mich: "Du hast heute {mich} an dich gedacht. Schön, dass du für dich da bist.",
+        rb_fuerwen: " Du warst heute für {liste} da.",
+        mal_1: "einmal", mal_n: "{n} Mal",
+        ding_1: "eine Sache", ding_n: "{n} Dinge",
+        und: "und",
+
+        h_andere: "Für andere & drumherum",
+        a_gekocht: "Gekocht", a_eingekauft: "Eingekauft", a_kinder: "Kinder versorgt", a_waesche: "Wäsche gemacht", a_gearbeitet: "Gearbeitet",
+        a_geholfen: "Jemandem geholfen", a_tier: "Tier versorgt", a_umwelt: "Etwas für die Umwelt", a_hausaufgaben: "Bei Hausaufgaben geholfen", a_repariert: "Etwas repariert",
+        ph_andere: "Was hast du für andere getan?",
+        fuerwen_frage: "Für wen oder was?",
+        c_Familie: "Familie", c_Kinder: "Kinder", c_Eltern: "Eltern", c_Freunde: "Freunde", c_Fremde: "Fremde Menschen", c_Natur: "Natur & Umwelt", c_Tiere: "Tiere",
+        w_Familie: "deine Familie", w_Kinder: "Kinder", w_Eltern: "deine Eltern", w_Freunde: "Freunde", w_Fremde: "fremde Menschen", w_Natur: "die Natur", w_Tiere: "Tiere",
+        lob_fuerwen: "Schön, dass du für andere da bist.",
+        eigene_neu: "Neuer Eintrag gespeichert. Er steht jetzt ganz oben.",
+        eigene_voll: "Du hast schon {n} eigene Einträge. Entferne einen mit ×, um Platz zu machen.",
+        entfernen: "Entfernen",
+
+        h_todo: "Meine To-dos",
+        hinweis_todo: "Tu zuerst etwas für dich, dann öffnet sich deine Liste.",
+        dringend: "Heute ist es dringend",
+        ph_todo: "Neue Aufgabe ...",
+        todo_zaehler: "Heute schon {n} Aufgaben erledigt",
+        todo_voll: "Fünf Aufgaben reichen für heute. Das ist okay so.",
+
+        h_woche: "Deine Woche",
+        th_tag: "Tag", th_mich: "Für mich", th_andere: "Für andere", th_dankbar: "Dankbar für",
+        tag_heute: "Heute",
+        tag_beginnt: "Dein Tag beginnt gerade. 🌱",
+        ruhetag: "Ruhetag – auch das ist okay. 🌙",
+        woche_leer: "Deine Woche beginnt gerade. Jeder kleine Moment zählt.",
+        woche_text: "Diese Woche: {mich} für dich und {andere} für andere. Kleine Schritte, die sich summieren. Schau, wie viel du getragen und dir geschenkt hast. 💚",
+        moment_1: "1 Moment", moment_n: "{n} Momente",
+
+        link_hintergrund: "Hintergrund ändern",
+        link_foto: "📁 Eigenes Foto",
+        link_einstellungen: "Name & Anrede ändern",
+        sprache_wechseln: "🇬🇧 English",
+        og_fotos: "Meine Fotos", og_gemalt: "Gemalt",
+        o_sonnenuntergang: "Sonnenuntergang", o_herbstsee: "Herbst am See", o_kappadokien: "Kappadokien",
+        o_abendmeer: "Abend am Meer", o_winterberge: "Winterberge", o_winterwald: "Winterwald", o_eigenes: "Eigenes Foto",
+        o_daemmerung: "Dämmerung", o_nacht: "Sternenhimmel",
+        fotohinweis: "Fotos: eigene Aufnahmen",
+        foto_ok: "Dein Foto ist jetzt dein Hintergrund. Es bleibt nur auf deinem Gerät.",
+        foto_zu_gross: "Das Foto ist leider zu groß zum Speichern. Probier ein anderes.",
+        foto_fehler: "Dieses Foto konnte nicht geöffnet werden. Probier bitte ein JPG oder PNG."
+      },
+
+      en: {
+        w_titel: "🌿 Welcome to First me, then To-do",
+        w_intro: "Nice to have you here. This app reminds you not only to be there for others in everyday life, but for yourself too. Even one tiny step a day makes a big difference over the weeks.",
+        w_s1: "🌿 Tap what you did for yourself today.",
+        w_s2: "🍃 Tap what you did for others.",
+        w_s3: "🎨 With every step your picture becomes clearer and brighter.",
+        w_s4: "📝 Then your to-dos unlock.",
+        w_privat: "🔒 Everything stays private on your device – no sign-up, no ads.",
+        w_name: "What should I call you?",
+        ph_name: "Your name",
+        w_anrede: "How would you like to be addressed?",
+        freiwillig: "(optional)",
+        an_w: "Female", an_m: "Male", an_d: "Diverse", an_k: "Prefer not to say",
+        w_bild: "Choose your picture",
+        w_bild_info: "(you can change it later)",
+        los: "Let's go",
+        name_fehlt: "Would you tell me your name?",
+        thumb_eigenes: "+ Your own photo",
+
+        moment: "Being here right now is already a moment for yourself.",
+        gruss_morgen: "Good morning", gruss_tag: "Hello", gruss_abend: "Good evening", gruss_nacht: "Nice that you're still here",
+        uhr: "",
+
+        h_mich: "For me",
+        unter_mich: "What gave you strength today?",
+        mehr_auf: "+ More ideas", mehr_zu: "– Show less",
+        eigenes_hinzu: "+ Add your own",
+        ph_mich: "What's good for you?",
+        eigene_info: "Up to 10 entries of your own – they appear at the top.",
+        g_klein: "Tiny steps", g_herz: "With heart", g_kopf: "Body & mind", g_aktiv: "Active & creative",
+
+        k_wasser: "Drank water", k_gelernt: "Studied", k_pause: "Took a break", k_spazier: "Went for a walk", k_musik: "Listened to music", k_sport: "Worked out",
+        k_aufgest: "Got up", k_zaehne: "Brushed my teeth", k_gegessen: "Ate something", k_gelueftet: "Let in fresh air", k_angezogen: "Put on fresh clothes", k_licht: "Got some daylight", k_creme: "Moisturised my hands",
+        k_angerufen: "Called someone", k_gelacht: "Laughed", k_umarmung: "Hug", k_nein: "Said no", k_neu: "Tried something new", k_schwer: "Today was hard",
+        k_schultern: "Rolled my shoulders", k_gelesen: "Read", k_sprache: "Practised a language", k_verstanden: "Understood something new", k_gedehnt: "Stretched", k_atmen: "Took a deep breath",
+        k_gezockt: "Played a game", k_gebaut: "Built something", k_musikgemacht: "Made music", k_draussen: "Was outside", k_fahrrad: "Rode my bike", k_kaffee: "Coffee in peace",
+
+        l_gelernt: "You're growing. That's a gift to yourself.",
+        l_sport: "Strong! Moving is good for you.",
+        l_klein: "That counts too. Some days it's the biggest thing.",
+        l_gegessen: "That counts too. You're taking care of yourself.",
+        l_gelueftet: "Fresh air for you. Nice!",
+        l_licht: "A little light for you.",
+        l_creme: "A small moment just for you.",
+        l_angerufen: "Connection is good for you. Nice!",
+        l_gelacht: "Laughter is medicine for the soul.",
+        l_umarmung: "Closeness feels good.",
+        l_nein: "You looked after yourself.",
+        l_neu: "Brave! You can be proud of that.",
+        l_schwer: "Thank you for being honest with yourself. You matter today too.",
+        l_schultern: "Your body says thank you.",
+        l_gelesen: "Reading feeds the mind. Nice!",
+        l_sprache: "Every word takes you further.",
+        l_verstanden: "Aha moment! You can be proud of that.",
+        l_gedehnt: "Staying flexible feels good.",
+        l_atmen: "Breathe in, breathe out. Nice that you're taking a moment.",
+        l_gezockt: "Switching off is recovery too.",
+        l_gebaut: "Made it yourself – be proud of that.",
+        l_musikgemacht: "Music is strength. Strong!",
+        l_draussen: "Fresh air, fresh mind.",
+        l_fahrrad: "Nice ride! Moving is good for you.",
+        l_kaffee: "Enjoyed without rushing. Good.",
+        l_tier: "Animals feel when someone is there for them.",
+        l_umwelt: "The earth says thank you. Every little bit counts.",
+        l_hausaufgaben: "Patience and help – that's worth a lot.",
+        l_repariert: "Repaired instead of thrown away. Strong!",
+
+        lob_sanft: ["Nicely done.", "Lovely that you think of yourself.", "Every small step counts.", "That's good for you."],
+        lob_kraft: ["Strong move!", "Good work today.", "You're on a roll.", "Solid job."],
+
+        h_tag: "Your day",
+        dankbar_frage: "What are you grateful for today?",
+        ph_dankbar: "One sentence is enough …",
+        aendern: "✎ edit",
+        dankbar_lob: "How lovely. Thanks for holding on to that. 💛",
+        tag_zaehler: "Every small step counts. Many small steps become a long way.",
+        rb_leer: "Tap what you did today. Every small step counts.",
+        rb_beide: "Today you did {andere} for others and took time for yourself {mich}. That's a lot. Be proud of yourself!",
+        rb_andere: "Today you did {andere} for others. You carried a lot, and that counts.",
+        rb_mich: "Today you took time for yourself {mich}. Lovely that you're there for yourself.",
+        rb_fuerwen: " Today you were there for {liste}.",
+        mal_1: "once", mal_n: "{n} times",
+        ding_1: "one thing", ding_n: "{n} things",
+        und: "and",
+
+        h_andere: "For others & around you",
+        a_gekocht: "Cooked", a_eingekauft: "Went shopping", a_kinder: "Looked after the kids", a_waesche: "Did the laundry", a_gearbeitet: "Worked",
+        a_geholfen: "Helped someone", a_tier: "Cared for an animal", a_umwelt: "Did something for the environment", a_hausaufgaben: "Helped with homework", a_repariert: "Repaired something",
+        ph_andere: "What did you do for others?",
+        fuerwen_frage: "For whom or what?",
+        c_Familie: "Family", c_Kinder: "Children", c_Eltern: "Parents", c_Freunde: "Friends", c_Fremde: "Strangers", c_Natur: "Nature & environment", c_Tiere: "Animals",
+        w_Familie: "your family", w_Kinder: "children", w_Eltern: "your parents", w_Freunde: "friends", w_Fremde: "strangers", w_Natur: "nature", w_Tiere: "animals",
+        lob_fuerwen: "Lovely that you're there for others.",
+        eigene_neu: "New entry saved. It's now at the top.",
+        eigene_voll: "You already have {n} entries of your own. Remove one with × to make room.",
+        entfernen: "Remove",
+
+        h_todo: "My to-dos",
+        hinweis_todo: "Do something for yourself first, then your list unlocks.",
+        dringend: "It's urgent today",
+        ph_todo: "New task ...",
+        todo_zaehler: "{n} tasks done today",
+        todo_voll: "Five tasks are enough for today. That's okay.",
+
+        h_woche: "Your week",
+        th_tag: "Day", th_mich: "For me", th_andere: "For others", th_dankbar: "Grateful for",
+        tag_heute: "Today",
+        tag_beginnt: "Your day is just beginning. 🌱",
+        ruhetag: "Rest day – that's okay too. 🌙",
+        woche_leer: "Your week is just beginning. Every small moment counts.",
+        woche_text: "This week: {mich} for yourself and {andere} for others. Small steps that add up. Look how much you carried and gave yourself. 💚",
+        moment_1: "1 moment", moment_n: "{n} moments",
+
+        link_hintergrund: "Change background",
+        link_foto: "📁 Your own photo",
+        link_einstellungen: "Change name & settings",
+        sprache_wechseln: "🇩🇪 Deutsch",
+        og_fotos: "My photos", og_gemalt: "Painted",
+        o_sonnenuntergang: "Sunset", o_herbstallee: "Autumn avenue", o_herbstsee: "Autumn by the lake", o_kappadokien: "Cappadocia",
+        o_abendmeer: "Evening by the sea", o_winterberge: "Winter mountains", o_winterwald: "Winter forest", o_eigenes: "Your own photo",
+        o_daemmerung: "Dusk", o_nacht: "Starry sky",
+        fotohinweis: "Photos: my own",
+        foto_ok: "Your photo is now your background. It stays only on your device.",
+        foto_zu_gross: "Sorry, this photo is too large to save. Try another one.",
+        foto_fehler: "This photo couldn't be opened. Please try a JPG or PNG."
+      }
+    };
+
+    // Text in der gewählten Sprache holen, {platzhalter} ersetzen
+    function t(schluessel, werte) {
+      const sprache = TEXTE[daten.sprache] || TEXTE.de;
+      let text = sprache[schluessel];
+      if (text === undefined) {
+        text = TEXTE.de[schluessel];
+      }
+      if (text === undefined) {
+        return schluessel;
+      }
+      if (werte) {
+        Object.keys(werte).forEach(function (name) {
+          text = text.split("{" + name + "}").join(werte[name]);
+        });
+      }
+      return text;
+    }
+
+    function gebietsschema() {
+      return daten.sprache === "en" ? "en-GB" : "de-DE";
+    }
+
+    // =====================================================
+    // Teil 2: Datum
     // =====================================================
     function heute() {
       return new Date().toLocaleDateString("de-DE");
@@ -932,15 +1157,13 @@
     function isoDatum(datum) {
       const j = datum.getFullYear();
       const m = String(datum.getMonth() + 1).padStart(2, "0");
-      const t = String(datum.getDate()).padStart(2, "0");
-      return j + "-" + m + "-" + t;
+      const tag = String(datum.getDate()).padStart(2, "0");
+      return j + "-" + m + "-" + tag;
     }
 
     // =====================================================
-    // Teil 2: Speichern und Laden
+    // Teil 3: Speichern und Laden
     // =====================================================
-    const SPEICHER = "firstMeThenTodo";
-
     function laden() {
       let g = null;
       try {
@@ -948,13 +1171,15 @@
       } catch (fehler) {
         g = null;
       }
-
       if (!g) {
         g = {};
       }
 
-      // Fehlende Felder ergänzen (auch für ältere gespeicherte Daten)
       if (typeof g.name !== "string") { g.name = ""; }
+      if (!g.sprache) {
+        const browser = (navigator.language || "de").toLowerCase();
+        g.sprache = browser.startsWith("de") ? "de" : "en";
+      }
       if (!g.anrede) { g.anrede = "keine"; }
       if (!g.datum) { g.datum = heute(); }
       if (!Array.isArray(g.mich)) { g.mich = []; }
@@ -962,7 +1187,7 @@
       if (!Array.isArray(g.fuerWen)) { g.fuerWen = []; }
       if (!Array.isArray(g.todos)) { g.todos = []; }
       if (typeof g.frei !== "boolean") { g.frei = false; }
-      if (!g.design) { g.design = STANDARD_DESIGN; }
+      if (!g.design || ["wald", "meer", "berge"].includes(g.design)) { g.design = STANDARD_DESIGN; }
       if (!g.eigene) { g.eigene = { mich: [], andere: [] }; }
       if (!g.eigeneErledigt) { g.eigeneErledigt = { mich: [], andere: [] }; }
       if (typeof g.dankbar !== "string") { g.dankbar = ""; }
@@ -978,7 +1203,7 @@
         g.eigeneErledigt = { mich: [], andere: [] };
         g.dankbar = "";
         g.frei = false;
-        g.todos = g.todos.filter(function (t) { return !t.erledigt; });
+        g.todos = g.todos.filter(function (aufgabe) { return !aufgabe.erledigt; });
       }
       return g;
     }
@@ -994,36 +1219,41 @@
     let daten = laden();
 
     // =====================================================
-    // Teil 3: Hintergrund
+    // Teil 4: Hintergrund und eigenes Foto
     // =====================================================
     const designWahl = document.getElementById("designWahl");
-    const designLink = document.getElementById("designLink");
     const hintergrund = document.getElementById("hintergrund");
+    const fotoDatei = document.getElementById("fotoDatei");
+
+    function eigenesFoto() {
+      try {
+        return localStorage.getItem(FOTO_SPEICHER);
+      } catch (fehler) {
+        return null;
+      }
+    }
 
     function designAnwenden() {
-      document.body.classList.remove("wald", "meer", "berge", "nacht", "foto");
+      document.body.classList.remove("nacht", "foto");
       hintergrund.style.background = "";
 
-      if (daten.design.startsWith("foto:")) {
-        const datei = daten.design.slice(5);
+      if (daten.design === "eigenes") {
+        const foto = eigenesFoto();
+        if (!foto) {
+          daten.design = STANDARD_DESIGN;
+          designAnwenden();
+          return;
+        }
         document.body.classList.add("foto");
-        hintergrund.style.background = "url('" + BILDER_ORDNER + datei + "') center / cover no-repeat";
-      } else if (daten.design !== "daemmerung") {
-        document.body.classList.add(daten.design);
+        hintergrund.style.background = "url('" + foto + "') center / cover no-repeat";
+      } else if (daten.design.startsWith("foto:")) {
+        document.body.classList.add("foto");
+        hintergrund.style.background = "url('" + BILDER_ORDNER + daten.design.slice(5) + "') center / cover no-repeat";
+      } else if (daten.design === "nacht") {
+        document.body.classList.add("nacht");
       }
       designWahl.value = daten.design;
     }
-
-    designLink.addEventListener("click", function () {
-      const offen = designWahl.style.display === "inline-block";
-      designWahl.style.display = offen ? "none" : "inline-block";
-    });
-
-    designWahl.addEventListener("change", function () {
-      daten.design = designWahl.value;
-      speichern();
-      designAnwenden();
-    });
 
     function hintergrundAktualisieren(schritte) {
       const p = Math.min(schritte / SCHRITTE_BIS_VOLL, 1);
@@ -1039,8 +1269,79 @@
         "brightness(" + helligkeit + ")";
     }
 
+    function meldung(text) {
+      if (willkommen.style.display === "block") {
+        willkommenHinweis.textContent = text;
+      } else {
+        lob.textContent = text;
+      }
+    }
+
+    function fotoWaehlen() {
+      fotoDatei.value = "";
+      fotoDatei.click();
+    }
+
+    // Eigenes Foto laden, verkleinern und speichern
+    fotoDatei.addEventListener("change", function () {
+      const datei = fotoDatei.files[0];
+      if (!datei) {
+        return;
+      }
+      const bild = new Image();
+      const adresse = URL.createObjectURL(datei);
+
+      bild.onload = function () {
+        const maxSeite = 1600;
+        const faktor = Math.min(1, maxSeite / Math.max(bild.width, bild.height));
+        const leinwand = document.createElement("canvas");
+        leinwand.width = Math.round(bild.width * faktor);
+        leinwand.height = Math.round(bild.height * faktor);
+        leinwand.getContext("2d").drawImage(bild, 0, 0, leinwand.width, leinwand.height);
+        URL.revokeObjectURL(adresse);
+
+        const bildDaten = leinwand.toDataURL("image/jpeg", 0.8);
+        try {
+          localStorage.setItem(FOTO_SPEICHER, bildDaten);
+        } catch (fehler) {
+          meldung(t("foto_zu_gross"));
+          return;
+        }
+        daten.design = "eigenes";
+        speichern();
+        designAnwenden();
+        bilderBauen();
+        meldung(t("foto_ok"));
+      };
+
+      bild.onerror = function () {
+        URL.revokeObjectURL(adresse);
+        meldung(t("foto_fehler"));
+      };
+
+      bild.src = adresse;
+    });
+
+    document.getElementById("designLink").addEventListener("click", function () {
+      const offen = designWahl.style.display === "inline-block";
+      designWahl.style.display = offen ? "none" : "inline-block";
+    });
+
+    document.getElementById("fotoLink").addEventListener("click", fotoWaehlen);
+
+    designWahl.addEventListener("change", function () {
+      if (designWahl.value === "eigenes" && !eigenesFoto()) {
+        designWahl.value = daten.design;
+        fotoWaehlen();
+        return;
+      }
+      daten.design = designWahl.value;
+      speichern();
+      designAnwenden();
+    });
+
     // =====================================================
-    // Teil 4: Willkommensbildschirm
+    // Teil 5: Willkommensbildschirm
     // =====================================================
     const willkommen = document.getElementById("willkommen");
     const app = document.getElementById("app");
@@ -1048,25 +1349,54 @@
     const willkommenHinweis = document.getElementById("willkommenHinweis");
     const bildWahl = document.getElementById("bildWahl");
     const anredeKnoepfe = document.querySelectorAll("#anredeWahl .chip");
+    const spracheKnoepfe = document.querySelectorAll("#spracheWahl .chip");
 
-    // Bildvorschau aus den Fotos der Auswahl bauen
-    designWahl.querySelectorAll("option").forEach(function (option) {
-      if (!option.value.startsWith("foto:")) {
-        return;
-      }
-      const vorschau = document.createElement("button");
-      vorschau.className = "thumb";
-      vorschau.dataset.design = option.value;
-      vorschau.textContent = option.textContent;
-      vorschau.style.backgroundImage = "url('" + BILDER_ORDNER + option.value.slice(5) + "')";
+    // Bildvorschau aus den Fotos bauen
+    function bilderBauen() {
+      bildWahl.innerHTML = "";
 
-      vorschau.addEventListener("click", function () {
-        daten.design = option.value;
-        designAnwenden();
-        bildAuswahlMarkieren();
+      designWahl.querySelectorAll("option").forEach(function (option) {
+        if (!option.value.startsWith("foto:")) {
+          return;
+        }
+        const vorschau = document.createElement("button");
+        vorschau.className = "thumb";
+        vorschau.dataset.design = option.value;
+        vorschau.textContent = option.textContent;
+        vorschau.style.backgroundImage = "url('" + BILDER_ORDNER + option.value.slice(5) + "')";
+        vorschau.addEventListener("click", function () {
+          daten.design = option.value;
+          designAnwenden();
+          bildAuswahlMarkieren();
+        });
+        bildWahl.appendChild(vorschau);
       });
-      bildWahl.appendChild(vorschau);
-    });
+
+      // Kachel für das eigene Foto
+      const eigene = document.createElement("button");
+      eigene.dataset.design = "eigenes";
+      const foto = eigenesFoto();
+      if (foto) {
+        eigene.className = "thumb";
+        eigene.style.backgroundImage = "url('" + foto + "')";
+        eigene.textContent = t("o_eigenes");
+      } else {
+        eigene.className = "thumb neu";
+        eigene.textContent = t("thumb_eigenes");
+      }
+      eigene.addEventListener("click", function () {
+        if (eigenesFoto()) {
+          daten.design = "eigenes";
+          designAnwenden();
+          bildAuswahlMarkieren();
+        } else {
+          fotoWaehlen();
+        }
+      });
+      bildWahl.appendChild(eigene);
+
+      bildAuswahlMarkieren();
+    }
 
     function bildAuswahlMarkieren() {
       bildWahl.querySelectorAll(".thumb").forEach(function (v) {
@@ -1074,16 +1404,27 @@
       });
     }
 
-    function anredeMarkieren() {
+    function knoepfeMarkieren() {
       anredeKnoepfe.forEach(function (k) {
         k.classList.toggle("aktiv", k.dataset.anrede === daten.anrede);
+      });
+      spracheKnoepfe.forEach(function (k) {
+        k.classList.toggle("aktiv", k.dataset.sprache === daten.sprache);
       });
     }
 
     anredeKnoepfe.forEach(function (knopf) {
       knopf.addEventListener("click", function () {
         daten.anrede = knopf.dataset.anrede;
-        anredeMarkieren();
+        knoepfeMarkieren();
+      });
+    });
+
+    spracheKnoepfe.forEach(function (knopf) {
+      knopf.addEventListener("click", function () {
+        daten.sprache = knopf.dataset.sprache;
+        speichern();
+        texteAnwenden();
       });
     });
 
@@ -1092,14 +1433,14 @@
       app.style.display = "none";
       nameEingabe.value = daten.name;
       willkommenHinweis.textContent = "";
-      anredeMarkieren();
+      knoepfeMarkieren();
       bildAuswahlMarkieren();
     }
 
     function einrichtungAbschliessen() {
       const name = nameEingabe.value.trim();
       if (name === "") {
-        willkommenHinweis.textContent = "Magst du mir noch deinen Namen verraten?";
+        willkommenHinweis.textContent = t("name_fehlt");
         nameEingabe.focus();
         return;
       }
@@ -1115,56 +1456,99 @@
         einrichtungAbschliessen();
       }
     });
-
     document.getElementById("einstellungenLink").addEventListener("click", willkommenZeigen);
 
     // =====================================================
-    // Teil 5: Begrüßung, Datum und Uhrzeit
+    // Teil 6: Sprache anwenden
+    // =====================================================
+    const spracheLink = document.getElementById("spracheLink");
+    const mehrKnopf = document.getElementById("mehrKnopf");
+    const mehrIdeen = document.getElementById("mehrIdeen");
+
+    function texteAnwenden() {
+      document.documentElement.lang = daten.sprache;
+
+      document.querySelectorAll("[data-t]").forEach(function (element) {
+        element.textContent = t(element.dataset.t);
+      });
+      document.querySelectorAll("[data-t-ph]").forEach(function (element) {
+        element.placeholder = t(element.dataset.tPh);
+      });
+      document.querySelectorAll("[data-t-label]").forEach(function (element) {
+        element.label = t(element.dataset.tLabel);
+      });
+
+      spracheLink.textContent = t("sprache_wechseln");
+      mehrKnopf.textContent = t(mehrIdeen.style.display === "block" ? "mehr_zu" : "mehr_auf");
+      knoepfeMarkieren();
+      bilderBauen();
+
+      if (app.style.display === "block") {
+        begruessen();
+        uhrAktualisieren();
+        eigeneAnzeigen("mich");
+        eigeneAnzeigen("andere");
+        todosAnzeigen();
+        dankbarAnzeigen();
+        aktualisieren();
+      }
+    }
+
+    spracheLink.addEventListener("click", function () {
+      daten.sprache = daten.sprache === "de" ? "en" : "de";
+      speichern();
+      texteAnwenden();
+    });
+
+    // =====================================================
+    // Teil 7: Begrüßung, Datum und Uhrzeit
     // =====================================================
     const begruessungText = document.getElementById("begruessung");
     const datumZeit = document.getElementById("datumZeit");
 
     function begruessen() {
       const stunde = new Date().getHours();
-      let gruss;
+      let schluessel;
       if (stunde < 11) {
-        gruss = "Guten Morgen";
+        schluessel = "gruss_morgen";
       } else if (stunde < 17) {
-        gruss = "Hallo";
+        schluessel = "gruss_tag";
       } else if (stunde < 22) {
-        gruss = "Guten Abend";
+        schluessel = "gruss_abend";
       } else {
-        gruss = "Schön, dass du noch da bist";
+        schluessel = "gruss_nacht";
       }
-      begruessungText.textContent = gruss + ", " + daten.name;
+      begruessungText.textContent = t(schluessel) + ", " + daten.name;
     }
 
     function uhrAktualisieren() {
       const jetzt = new Date();
-      const datum = jetzt.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-      const zeit = jetzt.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
-      datumZeit.textContent = datum + " · " + zeit + " Uhr";
+      const datum = jetzt.toLocaleDateString(gebietsschema(), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      const zeit = jetzt.toLocaleTimeString(gebietsschema(), { hour: "2-digit", minute: "2-digit" });
+      datumZeit.textContent = datum + " · " + zeit + t("uhr");
     }
 
     // =====================================================
-    // Teil 6: Lob
+    // Teil 8: Lob
     // =====================================================
     const lob = document.getElementById("lob");
 
     function standardLob() {
+      const sanft = t("lob_sanft");
+      const kraft = t("lob_kraft");
       let auswahl;
       if (daten.anrede === "maennlich") {
-        auswahl = LOB_KRAFTVOLL;
+        auswahl = kraft;
       } else if (daten.anrede === "weiblich") {
-        auswahl = LOB_SANFT;
+        auswahl = sanft;
       } else {
-        auswahl = LOB_SANFT.concat(LOB_KRAFTVOLL);
+        auswahl = sanft.concat(kraft);
       }
       return auswahl[Math.floor(Math.random() * auswahl.length)];
     }
 
     // =====================================================
-    // Teil 7: Vorgegebene Pillen
+    // Teil 9: Vorgegebene Pillen
     // =====================================================
     function kachelnEinrichten(bereich) {
       const liste = document.querySelectorAll('.kachel[data-bereich="' + bereich + '"]');
@@ -1179,7 +1563,7 @@
 
           if (kachel.classList.contains("erledigt")) {
             daten[bereich].push(nummer);
-            lob.textContent = kachel.dataset.lob || standardLob();
+            lob.textContent = kachel.dataset.lob ? t(kachel.dataset.lob) : standardLob();
           } else {
             daten[bereich] = daten[bereich].filter(function (n) { return n !== nummer; });
             lob.textContent = "";
@@ -1194,17 +1578,14 @@
       });
     }
 
-    const mehrKnopf = document.getElementById("mehrKnopf");
-    const mehrIdeen = document.getElementById("mehrIdeen");
-
     mehrKnopf.addEventListener("click", function () {
       const offen = mehrIdeen.style.display === "block";
       mehrIdeen.style.display = offen ? "none" : "block";
-      mehrKnopf.textContent = offen ? "+ Mehr Ideen" : "– Weniger anzeigen";
+      mehrKnopf.textContent = t(offen ? "mehr_auf" : "mehr_zu");
     });
 
     // =====================================================
-    // Teil 8: Eigene Einträge
+    // Teil 10: Eigene Einträge
     // =====================================================
     function eigeneAnzeigen(bereich) {
       const behaelter = document.getElementById("eigene-" + bereich);
@@ -1222,7 +1603,7 @@
         const loeschen = document.createElement("span");
         loeschen.className = "loeschen";
         loeschen.textContent = "×";
-        loeschen.title = "Entfernen";
+        loeschen.title = t("entfernen");
 
         knopf.appendChild(beschriftung);
         knopf.appendChild(loeschen);
@@ -1230,7 +1611,7 @@
         knopf.addEventListener("click", function () {
           const erledigt = daten.eigeneErledigt[bereich];
           if (erledigt.includes(text)) {
-            daten.eigeneErledigt[bereich] = erledigt.filter(function (t) { return t !== text; });
+            daten.eigeneErledigt[bereich] = erledigt.filter(function (e) { return e !== text; });
             lob.textContent = "";
           } else {
             erledigt.push(text);
@@ -1246,8 +1627,8 @@
 
         loeschen.addEventListener("click", function (ereignis) {
           ereignis.stopPropagation();
-          daten.eigene[bereich] = daten.eigene[bereich].filter(function (t) { return t !== text; });
-          daten.eigeneErledigt[bereich] = daten.eigeneErledigt[bereich].filter(function (t) { return t !== text; });
+          daten.eigene[bereich] = daten.eigene[bereich].filter(function (e) { return e !== text; });
+          daten.eigeneErledigt[bereich] = daten.eigeneErledigt[bereich].filter(function (e) { return e !== text; });
           speichern();
           eigeneAnzeigen(bereich);
           aktualisieren();
@@ -1269,13 +1650,13 @@
         return;
       }
       if (daten.eigene[bereich].length >= MAX_EIGENE) {
-        lob.textContent = "Du hast schon " + MAX_EIGENE + " eigene Einträge. Entferne einen mit ×, um Platz zu machen.";
+        lob.textContent = t("eigene_voll", { n: MAX_EIGENE });
         return;
       }
 
       daten.eigene[bereich].push(text);
       eingabe.value = "";
-      lob.textContent = "Neuer Eintrag gespeichert. Er steht jetzt ganz oben.";
+      lob.textContent = t("eigene_neu");
       speichern();
       eigeneAnzeigen(bereich);
     }
@@ -1304,23 +1685,13 @@
     });
 
     // =====================================================
-    // Teil 9: Für wen oder was?
+    // Teil 11: Für wen oder was?
     // =====================================================
-    const anzeigeNamen = {
-      Familie: "deine Familie",
-      Kinder: "Kinder",
-      Eltern: "deine Eltern",
-      Freunde: "Freunde",
-      Fremde: "fremde Menschen",
-      Natur: "die Natur",
-      Tiere: "Tiere"
-    };
-
     function alsAufzaehlung(liste) {
       if (liste.length === 1) {
         return liste[0];
       }
-      return liste.slice(0, -1).join(", ") + " und " + liste[liste.length - 1];
+      return liste.slice(0, -1).join(", ") + " " + t("und") + " " + liste[liste.length - 1];
     }
 
     document.querySelectorAll(".chip[data-wer]").forEach(function (chip) {
@@ -1335,7 +1706,7 @@
 
         if (chip.classList.contains("aktiv")) {
           daten.fuerWen.push(wer);
-          lob.textContent = "Schön, dass du für andere da bist.";
+          lob.textContent = t("lob_fuerwen");
         } else {
           daten.fuerWen = daten.fuerWen.filter(function (w) { return w !== wer; });
           lob.textContent = "";
@@ -1346,7 +1717,7 @@
     });
 
     // =====================================================
-    // Teil 10: Dankbarkeit
+    // Teil 12: Dankbarkeit
     // =====================================================
     const dankbarForm = document.getElementById("dankbarForm");
     const dankbarEingabe = document.getElementById("dankbarEingabe");
@@ -1354,6 +1725,7 @@
     const dankbarAendern = document.getElementById("dankbarAendern");
 
     function dankbarAnzeigen() {
+      dankbarIdeenAnzeigen();
       if (daten.dankbar !== "") {
         dankbarForm.style.display = "none";
         dankbarText.style.display = "block";
@@ -1372,7 +1744,7 @@
         return;
       }
       daten.dankbar = text;
-      lob.textContent = "Wie schön. Danke, dass du das festhältst. 💛";
+      lob.textContent = t("dankbar_lob");
       speichern();
       dankbarAnzeigen();
       aktualisieren();
@@ -1394,38 +1766,67 @@
     });
 
     // =====================================================
-    // Teil 11: Rückblick "Dein Tag"
+    // Teil 13: Rückblick "Dein Tag"
     // =====================================================
+        // Dankbarkeit: Pillen zum Antippen
+    function dankbarIdeenAnzeigen() {
+      const teile = daten.dankbar ? daten.dankbar.split(", ") : [];
+      document.querySelectorAll("#dankbarIdeen .chip").forEach(function (chip) {
+        const wort = chip.dataset[daten.sprache] || chip.dataset.de;
+        chip.textContent = wort;
+        chip.classList.toggle("aktiv", teile.includes(wort));
+      });
+    }
+
+    document.querySelectorAll("#dankbarIdeen .chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        const wort = chip.dataset[daten.sprache] || chip.dataset.de;
+        let teile = daten.dankbar ? daten.dankbar.split(", ") : [];
+
+        if (teile.includes(wort)) {
+          teile = teile.filter(function (w) { return w !== wort; });
+          lob.textContent = "";
+        } else {
+          teile.push(wort);
+          lob.textContent = t("dankbar_lob");
+        }
+
+        daten.dankbar = teile.join(", ");
+        speichern();
+        dankbarAnzeigen();
+        aktualisieren();
+      });
+    });
     const rueckblick = document.getElementById("rueckblick");
 
     function aktualisieren() {
       const fuerMich = daten.mich.length + daten.eigeneErledigt.mich.length;
-      const erledigteTodos = daten.todos.filter(function (t) { return t.erledigt; }).length;
+      const erledigteTodos = daten.todos.filter(function (a) { return a.erledigt; }).length;
       const fuerAndere = daten.andere.length + daten.eigeneErledigt.andere.length + erledigteTodos;
 
-      const mal = fuerMich === 1 ? "einmal" : fuerMich + " Mal";
-      const dinge = fuerAndere === 1 ? "eine Sache" : fuerAndere + " Dinge";
+      const mal = fuerMich === 1 ? t("mal_1") : t("mal_n", { n: fuerMich });
+      const dinge = fuerAndere === 1 ? t("ding_1") : t("ding_n", { n: fuerAndere });
 
       let text;
       if (fuerMich === 0 && fuerAndere === 0) {
-        text = "Tippe an, was du heute getan hast. Jeder kleine Schritt zählt.";
+        text = t("rb_leer");
       } else if (fuerMich > 0 && fuerAndere > 0) {
-        text = "Du hast heute " + dinge + " für andere geschafft und " + mal + " an dich gedacht. Das ist viel. Sei stolz auf dich!";
+        text = t("rb_beide", { andere: dinge, mich: mal });
       } else if (fuerAndere > 0) {
-        text = "Du hast heute " + dinge + " für andere geschafft. Du hast viel getragen, und das zählt.";
+        text = t("rb_andere", { andere: dinge });
       } else {
-        text = "Du hast heute " + mal + " an dich gedacht. Schön, dass du für dich da bist.";
+        text = t("rb_mich", { mich: mal });
       }
 
       if (daten.fuerWen.length > 0) {
-        const namen = daten.fuerWen.map(function (w) { return anzeigeNamen[w] || w; });
-        text = text + " Du warst heute für " + alsAufzaehlung(namen) + " da.";
+        const namen = daten.fuerWen.map(function (w) { return t("w_" + w); });
+        text = text + t("rb_fuerwen", { liste: alsAufzaehlung(namen) });
       }
 
       rueckblick.textContent = text;
       hintergrundAktualisieren(fuerMich + fuerAndere);
 
-      // Heutigen Tag im Verlauf merken
+      // Heutigen Tag im Verlauf merken (höchstens 60 Tage)
       daten.verlauf[isoDatum(new Date())] = { mich: fuerMich, andere: fuerAndere, dankbar: daten.dankbar };
       const tage = Object.keys(daten.verlauf).sort();
       while (tage.length > 60) {
@@ -1440,7 +1841,7 @@
     }
 
     // =====================================================
-    // Teil 12: Deine Woche
+    // Teil 14: Deine Woche
     // =====================================================
     const wochenZeilen = document.getElementById("wochenZeilen");
     const wochenText = document.getElementById("wochenText");
@@ -1474,12 +1875,12 @@
         }
 
         const tagName = i === 0
-          ? "Heute"
-          : tag.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
+          ? t("tag_heute")
+          : tag.toLocaleDateString(gebietsschema(), { weekday: "short", day: "2-digit", month: "2-digit" });
         zelle(zeile, tagName);
 
         if (eintrag.mich === 0 && eintrag.andere === 0 && !eintrag.dankbar) {
-          const ruhe = zelle(zeile, i === 0 ? "Dein Tag beginnt gerade. 🌱" : "Ruhetag – auch das ist okay. 🌙", "ruhetag");
+          const ruhe = zelle(zeile, i === 0 ? t("tag_beginnt") : t("ruhetag"), "ruhetag");
           ruhe.colSpan = 3;
         } else {
           zelle(zeile, eintrag.mich > 0 ? "🌿 " + eintrag.mich : "–");
@@ -1491,15 +1892,15 @@
       }
 
       if (summeMich === 0 && summeAndere === 0) {
-        wochenText.textContent = "Deine Woche beginnt gerade. Jeder kleine Moment zählt.";
+        wochenText.textContent = t("woche_leer");
       } else {
-        const momente = summeMich === 1 ? "1 Moment" : summeMich + " Momente";
-        wochenText.textContent = "Diese Woche: " + momente + " für dich und " + summeAndere + " für andere. Kleine Schritte, die sich summieren. Schau, wie viel du getragen und dir geschenkt hast. 💚";
+        const momente = summeMich === 1 ? t("moment_1") : t("moment_n", { n: summeMich });
+        wochenText.textContent = t("woche_text", { mich: momente, andere: summeAndere });
       }
     }
 
     // =====================================================
-    // Teil 13: To-do-Liste
+    // Teil 15: To-do-Liste
     // =====================================================
     const hinweis = document.getElementById("hinweis");
     const dringend = document.getElementById("dringend");
@@ -1550,8 +1951,8 @@
         todoListe.appendChild(eintrag);
       });
 
-      const erledigt = daten.todos.filter(function (t) { return t.erledigt; }).length;
-      todoZaehler.textContent = "Heute schon " + erledigt + " Aufgaben erledigt";
+      const erledigt = daten.todos.filter(function (a) { return a.erledigt; }).length;
+      todoZaehler.textContent = t("todo_zaehler", { n: erledigt });
     }
 
     function aufgabeHinzufuegen() {
@@ -1560,7 +1961,7 @@
         return;
       }
       if (daten.todos.length >= 5) {
-        todoLob.textContent = "Fünf Aufgaben reichen für heute. Das ist okay so.";
+        todoLob.textContent = t("todo_voll");
         return;
       }
       daten.todos.push({ text: text, erledigt: false });
@@ -1577,7 +1978,7 @@
     });
 
     // =====================================================
-    // Teil 14: Start
+    // Teil 16: Start
     // =====================================================
     function starten() {
       if (!daten.eingerichtet) {
@@ -1588,6 +1989,8 @@
       app.style.display = "block";
       begruessen();
       uhrAktualisieren();
+      eigeneAnzeigen("mich");
+      eigeneAnzeigen("andere");
       todosAnzeigen();
       dankbarAnzeigen();
       aktualisieren();
@@ -1596,8 +1999,7 @@
     designAnwenden();
     kachelnEinrichten("mich");
     kachelnEinrichten("andere");
-    eigeneAnzeigen("mich");
-    eigeneAnzeigen("andere");
+    texteAnwenden();
     setInterval(uhrAktualisieren, 30000);
     starten();
   </script>
