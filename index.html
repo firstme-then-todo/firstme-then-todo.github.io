@@ -6,26 +6,47 @@
   <title>First me, then To-do</title>
   <style>
     body {
-      font-family: Arial, sans-serif;
-      background: linear-gradient(160deg, #f5f1e8 0%, #e3eedf 50%, #f3e3d3 100%);
-      background-attachment: fixed;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background-color: #e9e4da;
       min-height: 100vh;
       color: #333;
       margin: 0;
       padding: 16px;
       text-align: center;
     }
+
+    /* Hintergrund-Landschaft (mit Code gemalt) – wird mit jedem Schritt farbiger */
+    #hintergrund {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 75% 28%, rgba(255, 238, 190, 0.95) 0%, rgba(255, 214, 150, 0.55) 6%, rgba(255, 214, 150, 0) 20%),
+        radial-gradient(ellipse 120% 30% at 50% 112%, #6d8a69 60%, transparent 61%),
+        radial-gradient(ellipse 70% 32% at 12% 100%, #86a281 60%, transparent 61%),
+        radial-gradient(ellipse 80% 38% at 88% 100%, #a3b99a 60%, transparent 61%),
+        linear-gradient(180deg, #a9c4d6 0%, #d8e3e8 45%, #f3dcc4 75%, #f1e6d6 100%);
+      filter: grayscale(0.9) blur(3px);
+      transform: scale(1.05);
+      transition: filter 1.2s ease;
+    }
+
     header h1 {
-      color: #5a7d5a;
-      font-size: 26px;
+      color: #3f5e3f;
+      font-size: 28px;
       margin: 8px 0 4px;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.7);
     }
     .begruessung {
       font-size: 20px;
       margin: 4px 0 2px;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.7);
     }
     .moment {
-      color: #777;
+      color: #555;
       font-size: 14px;
       margin: 0 0 16px;
     }
@@ -42,13 +63,16 @@
       }
     }
     .karte {
-      background-color: rgba(255, 255, 255, 0.75);
-      border-radius: 20px;
+      background-color: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 22px;
       padding: 18px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
     }
     .karte h2 {
-      color: #5a7d5a;
+      color: #3f5e3f;
       font-size: 18px;
       margin: 0 0 12px;
     }
@@ -69,6 +93,10 @@
       line-height: 1.5;
       cursor: pointer;
       color: #333;
+      transition: transform 0.15s ease;
+    }
+    .kachel:hover {
+      transform: translateY(-2px);
     }
     .kachel:nth-child(1) { background-color: #d9e3d3; }
     .kachel:nth-child(2) { background-color: #d3dde3; }
@@ -86,9 +114,42 @@
     .symbol {
       font-size: 22px;
     }
+    .gruppe {
+      font-size: 14px;
+      color: #666;
+      margin: 14px 0 6px;
+    }
+    .fuerwen {
+      margin-top: 12px;
+    }
+    .fuerwen p {
+      font-size: 14px;
+      color: #666;
+      margin: 0 0 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+    .chip {
+      border: 2px solid #a8c3a0;
+      background-color: rgba(255, 255, 255, 0.8);
+      border-radius: 20px;
+      padding: 5px 10px;
+      font-size: 13px;
+      cursor: pointer;
+      color: #333;
+    }
+    .chip.aktiv {
+      background-color: #5a7d5a;
+      border-color: #5a7d5a;
+      color: white;
+    }
     .lob {
       font-size: 16px;
-      color: #5a7d5a;
+      color: #3f5e3f;
       min-height: 22px;
       margin: 6px 0;
     }
@@ -98,7 +159,7 @@
     }
     .zaehler {
       font-size: 14px;
-      color: #777;
+      color: #666;
       margin: 0;
     }
     .hinweis {
@@ -108,11 +169,11 @@
     .dringend, .klein-link {
       background: none;
       border: none;
-      color: #777;
+      color: #666;
       text-decoration: underline;
       font-size: 13px;
       cursor: pointer;
-      margin-bottom: 10px;
+      margin: 10px 0 0;
     }
     .gesperrt {
       opacity: 0.35;
@@ -128,6 +189,7 @@
       padding: 8px 10px;
       border: 2px solid #a8c3a0;
       border-radius: 12px;
+      background-color: rgba(255, 255, 255, 0.85);
     }
     .eingabe button {
       font-size: 18px;
@@ -150,7 +212,7 @@
       gap: 10px;
       font-size: 16px;
       padding: 8px 0;
-      border-bottom: 1px solid #eee;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
     }
     li input {
       width: 20px;
@@ -166,6 +228,9 @@
   </style>
 </head>
 <body>
+
+  <!-- Hintergrundbild (Fortschritt) -->
+  <div id="hintergrund"></div>
 
   <!-- Erster Start: Name eingeben -->
   <section class="karte namekarte" id="nameKarte">
@@ -197,6 +262,30 @@
           <button class="kachel" data-bereich="mich"><span class="symbol">🎵</span><br>Musik gehört</button>
           <button class="kachel" data-bereich="mich"><span class="symbol">🧴</span><br>Hände eingecremt</button>
         </div>
+
+        <button class="klein-link" id="mehrKnopf">➕ Mehr Ideen</button>
+
+        <div id="mehrIdeen" style="display: none;">
+          <p class="gruppe">🌱 Ganz klein</p>
+          <div class="kacheln">
+            <button class="kachel" data-bereich="mich" data-lob="Auch das zählt. An manchen Tagen ist das das Größte. 🌱"><span class="symbol">🛏️</span><br>Aufgestanden</button>
+            <button class="kachel" data-bereich="mich" data-lob="Auch das zählt. An manchen Tagen ist das das Größte. 🌱"><span class="symbol">🪥</span><br>Zähne geputzt</button>
+            <button class="kachel" data-bereich="mich" data-lob="Auch das zählt. Du sorgst für dich. 🌱"><span class="symbol">🍎</span><br>Etwas gegessen</button>
+            <button class="kachel" data-bereich="mich" data-lob="Frische Luft für dich. Schön! 🌱"><span class="symbol">🪟</span><br>Gelüftet</button>
+            <button class="kachel" data-bereich="mich" data-lob="Auch das zählt. An manchen Tagen ist das das Größte. 🌱"><span class="symbol">👕</span><br>Frisch angezogen</button>
+            <button class="kachel" data-bereich="mich" data-lob="Ein bisschen Licht für dich. 🌱"><span class="symbol">☀️</span><br>Ins Licht geschaut</button>
+          </div>
+
+          <p class="gruppe">💛 Mit Herz</p>
+          <div class="kacheln">
+            <button class="kachel" data-bereich="mich" data-lob="Verbindung tut gut. Schön! 💛"><span class="symbol">📞</span><br>Jemanden angerufen</button>
+            <button class="kachel" data-bereich="mich" data-lob="Lachen ist Medizin für die Seele. 💛"><span class="symbol">😄</span><br>Gelacht</button>
+            <button class="kachel" data-bereich="mich" data-lob="Nähe tut gut. 💛"><span class="symbol">🤗</span><br>Umarmung</button>
+            <button class="kachel" data-bereich="mich" data-lob="Gut auf dich aufgepasst. 💚"><span class="symbol">🙅</span><br>Nein gesagt</button>
+            <button class="kachel" data-bereich="mich" data-lob="Mutig! Darauf darfst du stolz sein. 🌟"><span class="symbol">🌟</span><br>Etwas Neues gewagt</button>
+            <button class="kachel" data-bereich="mich" data-lob="Danke, dass du ehrlich zu dir bist. Auch heute zählst du. 🤍"><span class="symbol">🌧️</span><br>Heute war schwer</button>
+          </div>
+        </div>
       </section>
 
       <section class="karte">
@@ -209,274 +298,24 @@
           <button class="kachel" data-bereich="andere"><span class="symbol">💼</span><br>Gearbeitet / gelernt</button>
           <button class="kachel" data-bereich="andere"><span class="symbol">🤝</span><br>Jemandem geholfen</button>
         </div>
+
+        <div class="fuerwen">
+          <p>Für wen? (freiwillig)</p>
+          <div class="chips">
+            <button class="chip" data-wer="Familie">👨‍👩‍👧 Familie</button>
+            <button class="chip" data-wer="Kinder">🧒 Kinder</button>
+            <button class="chip" data-wer="Eltern">👵 Eltern</button>
+            <button class="chip" data-wer="Freunde">👫 Freunde</button>
+            <button class="chip" data-wer="Fremde">🌍 Fremde Menschen</button>
+          </div>
+        </div>
       </section>
 
       <section class="karte">
         <h2>💚 Dein Tag</h2>
         <p class="lob" id="lob"></p>
         <p class="rueckblick-text" id="rueckblick"></p>
+        <p class="zaehler">🎨 Mit jedem Schritt bekommt dein Bild mehr Farbe.</p>
       </section>
 
       <section class="karte">
-        <h2>📝 Meine To-dos</h2>
-        <p class="hinweis" id="hinweis">🔒 Tu zuerst etwas für dich, dann öffnet sich deine Liste.</p>
-        <button class="dringend" id="dringend">Heute ist es dringend</button>
-
-        <div class="gesperrt" id="todoBereich">
-          <div class="eingabe">
-            <input type="text" id="todoEingabe" placeholder="Neue Aufgabe ...">
-            <button id="hinzufuegen">+</button>
-          </div>
-          <ul id="todoListe"></ul>
-          <p class="lob" id="todoLob"></p>
-          <p class="zaehler" id="todoZaehler"></p>
-        </div>
-      </section>
-
-    </main>
-
-    <footer>
-      <button class="klein-link" id="nameAendern">Namen ändern</button>
-    </footer>
-  </div>
-
-  <script>
-    // ---------- Teil 1: Speichern und Laden ----------
-    const SPEICHER = "firstMeThenTodo";
-
-    function heute() {
-      return new Date().toLocaleDateString("de-DE");
-    }
-
-    function laden() {
-      let gespeichert = null;
-      try {
-        gespeichert = JSON.parse(localStorage.getItem(SPEICHER));
-      } catch (fehler) {
-        gespeichert = null;
-      }
-
-      if (!gespeichert) {
-        gespeichert = { name: "", datum: heute(), mich: [], andere: [], todos: [], frei: false };
-      }
-
-      // Neuer Tag: Kacheln frisch, offene To-dos bleiben
-      if (gespeichert.datum !== heute()) {
-        gespeichert.datum = heute();
-        gespeichert.mich = [];
-        gespeichert.andere = [];
-        gespeichert.frei = false;
-        gespeichert.todos = gespeichert.todos.filter(function (t) { return !t.erledigt; });
-      }
-      return gespeichert;
-    }
-
-    function speichern() {
-      try {
-        localStorage.setItem(SPEICHER, JSON.stringify(daten));
-      } catch (fehler) {
-        // Speichern nicht möglich (z. B. privater Modus) – App läuft trotzdem
-      }
-    }
-
-    let daten = laden();
-
-    // ---------- Teil 2: Name und Begrüßung ----------
-    const nameKarte = document.getElementById("nameKarte");
-    const nameEingabe = document.getElementById("nameEingabe");
-    const nameOk = document.getElementById("nameOk");
-    const app = document.getElementById("app");
-    const begruessungText = document.getElementById("begruessung");
-
-    function begruessen() {
-      const stunde = new Date().getHours();
-      let gruss;
-      if (stunde < 11) {
-        gruss = "Guten Morgen";
-      } else if (stunde < 17) {
-        gruss = "Hallo";
-      } else if (stunde < 22) {
-        gruss = "Guten Abend";
-      } else {
-        gruss = "Schön, dass du noch da bist";
-      }
-      begruessungText.textContent = gruss + ", " + daten.name + " 🌿";
-    }
-
-    function nameSpeichern() {
-      const name = nameEingabe.value.trim();
-      if (name === "") {
-        return;
-      }
-      daten.name = name;
-      speichern();
-      starten();
-    }
-
-    nameOk.addEventListener("click", nameSpeichern);
-    nameEingabe.addEventListener("keydown", function (ereignis) {
-      if (ereignis.key === "Enter") {
-        nameSpeichern();
-      }
-    });
-
-    document.getElementById("nameAendern").addEventListener("click", function () {
-      daten.name = "";
-      speichern();
-      starten();
-    });
-
-    // ---------- Teil 3: Kacheln ----------
-    const lob = document.getElementById("lob");
-
-    function kachelnEinrichten(bereich) {
-      const liste = document.querySelectorAll('.kachel[data-bereich="' + bereich + '"]');
-
-      liste.forEach(function (kachel, nummer) {
-        if (daten[bereich].includes(nummer)) {
-          kachel.classList.add("erledigt");
-        }
-
-        kachel.addEventListener("click", function () {
-          kachel.classList.toggle("erledigt");
-
-          if (kachel.classList.contains("erledigt")) {
-            daten[bereich].push(nummer);
-            lob.textContent = "Das hast du geschafft! 🌿";
-          } else {
-            daten[bereich] = daten[bereich].filter(function (n) { return n !== nummer; });
-            lob.textContent = "";
-          }
-
-          if (bereich === "mich") {
-            daten.frei = true;
-          }
-          speichern();
-          aktualisieren();
-        });
-      });
-    }
-
-    // ---------- Teil 4: Rückblick ----------
-    const rueckblick = document.getElementById("rueckblick");
-
-    function aktualisieren() {
-      const fuerMich = daten.mich.length;
-      const erledigteTodos = daten.todos.filter(function (t) { return t.erledigt; }).length;
-      const fuerAndere = daten.andere.length + erledigteTodos;
-
-      const mal = fuerMich === 1 ? "einmal" : fuerMich + " Mal";
-      const dinge = fuerAndere === 1 ? "eine Sache" : fuerAndere + " Dinge";
-
-      if (fuerMich === 0 && fuerAndere === 0) {
-        rueckblick.textContent = "Tippe an, was du heute getan hast. Jeder kleine Schritt zählt.";
-      } else if (fuerMich > 0 && fuerAndere > 0) {
-        rueckblick.textContent = "Du hast heute " + dinge + " für andere geschafft und " + mal + " an dich gedacht. Das ist viel. Sei stolz auf dich! 💚";
-      } else if (fuerAndere > 0) {
-        rueckblick.textContent = "Du hast heute " + dinge + " für andere geschafft. Du hast viel getragen, und das zählt. 💚";
-      } else {
-        rueckblick.textContent = "Du hast heute " + mal + " an dich gedacht. Schön, dass du für dich da bist. 🌿";
-      }
-
-      if (daten.frei) {
-        listeFreischalten();
-      }
-    }
-
-    // ---------- Teil 5: To-do-Liste ----------
-    const hinweis = document.getElementById("hinweis");
-    const dringend = document.getElementById("dringend");
-    const todoBereich = document.getElementById("todoBereich");
-    const todoEingabe = document.getElementById("todoEingabe");
-    const hinzufuegen = document.getElementById("hinzufuegen");
-    const todoListe = document.getElementById("todoListe");
-    const todoLob = document.getElementById("todoLob");
-    const todoZaehler = document.getElementById("todoZaehler");
-
-    function listeFreischalten() {
-      todoBereich.classList.remove("gesperrt");
-      hinweis.style.display = "none";
-      dringend.style.display = "none";
-    }
-
-    dringend.addEventListener("click", function () {
-      daten.frei = true;
-      speichern();
-      listeFreischalten();
-    });
-
-    function todosAnzeigen() {
-      todoListe.innerHTML = "";
-
-      daten.todos.forEach(function (aufgabe) {
-        const eintrag = document.createElement("li");
-        const haken = document.createElement("input");
-        haken.type = "checkbox";
-        haken.checked = aufgabe.erledigt;
-        const beschriftung = document.createElement("span");
-        beschriftung.textContent = aufgabe.text;
-
-        if (aufgabe.erledigt) {
-          eintrag.classList.add("abgehakt");
-        }
-
-        haken.addEventListener("change", function () {
-          aufgabe.erledigt = haken.checked;
-          todoLob.textContent = haken.checked ? "Das hast du geschafft! ✅" : "";
-          speichern();
-          todosAnzeigen();
-          aktualisieren();
-        });
-
-        eintrag.appendChild(haken);
-        eintrag.appendChild(beschriftung);
-        todoListe.appendChild(eintrag);
-      });
-
-      const erledigt = daten.todos.filter(function (t) { return t.erledigt; }).length;
-      todoZaehler.textContent = "Heute schon " + erledigt + " Aufgaben erledigt";
-    }
-
-    function aufgabeHinzufuegen() {
-      const text = todoEingabe.value.trim();
-      if (text === "") {
-        return;
-      }
-      if (daten.todos.length >= 5) {
-        todoLob.textContent = "Fünf Aufgaben reichen für heute. Das ist okay so. 💚";
-        return;
-      }
-      daten.todos.push({ text: text, erledigt: false });
-      todoEingabe.value = "";
-      speichern();
-      todosAnzeigen();
-    }
-
-    hinzufuegen.addEventListener("click", aufgabeHinzufuegen);
-    todoEingabe.addEventListener("keydown", function (ereignis) {
-      if (ereignis.key === "Enter") {
-        aufgabeHinzufuegen();
-      }
-    });
-
-    // ---------- Teil 6: Start ----------
-    function starten() {
-      if (daten.name === "") {
-        nameKarte.style.display = "block";
-        app.style.display = "none";
-        nameEingabe.value = "";
-      } else {
-        nameKarte.style.display = "none";
-        app.style.display = "block";
-        begruessen();
-        todosAnzeigen();
-        aktualisieren();
-      }
-    }
-
-    kachelnEinrichten("mich");
-    kachelnEinrichten("andere");
-    starten();
-  </script>
-</body>
-</html>
