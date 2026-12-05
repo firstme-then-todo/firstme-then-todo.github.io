@@ -606,7 +606,17 @@
       40%  { transform: scale(1.06); box-shadow: 0 0 0 6px rgba(232, 184, 109, 0.25); }
       100% { transform: scale(1); }
     }
-  
+    /* Eigene Reihenfolge */
+    .sortierleiste { margin-top: 10px; }
+    .sortierleiste .chip { margin: 6px 4px 0; }
+    .sortiermodus .kachel[data-bereich] { outline: 1px dashed var(--akzent); outline-offset: 2px; }
+    .sortiermodus .kachel[data-nr]::after { content: " " attr(data-nr); font-weight: 700; color: var(--akzent); }
+
+    /* Hilfe & Notruf */
+    .hilfe { max-width: 440px; margin: 12px auto 0; font-size: 13px; color: var(--text-leise); }
+    .hilfe summary { cursor: pointer; text-decoration: underline; }
+    .hilfe p { margin: 6px 0; }
+    .hilfe a { color: var(--akzent); }    
   </style>
 </head>
 <body>
@@ -875,6 +885,16 @@
           <option value="nacht" data-t="o_nacht"></option>
         </optgroup>
       </select>
+            <details class="hilfe">
+        <summary data-t="hilfe_titel">Hilfe &amp; Notruf</summary>
+        <p data-t="hilfe_text"></p>
+        <p><a href="tel:112">112</a> – <span data-t="hilfe_112"></span></p>
+        <p><a href="tel:08001110111">0800 111 0 111</a> · <a href="tel:08001110222">0800 111 0 222</a> · <a href="tel:116123">116 123</a> – <span data-t="hilfe_ts"></span></p>
+        <p><a href="tel:116111">116 111</a> – <span data-t="hilfe_kummer"></span></p>
+        <p><a href="tel:08001110550">0800 111 0 550</a> – <span data-t="hilfe_eltern"></span></p>
+        <p data-t="hilfe_hinweis"></p>
+        <p data-t="hilfe_land"></p>
+      </details>
       <p class="fotohinweis" data-t="fotohinweis"></p>
     </footer>
   </div>
@@ -929,7 +949,7 @@
         k_aufgest: "Aufgestanden", k_zaehne: "Zähne geputzt", k_gegessen: "Etwas gegessen", k_gelueftet: "Gelüftet", k_angezogen: "Frisch angezogen", k_licht: "Ins Licht geschaut", k_creme: "Hände eingecremt",
         k_angerufen: "Jemanden angerufen", k_gelacht: "Gelacht", k_umarmung: "Umarmung", k_nein: "Nein gesagt", k_neu: "Etwas Neues gewagt", k_schwer: "Heute war schwer",
         k_schultern: "Schultern gekreist", k_gelesen: "Gelesen", k_sprache: "Sprache geübt", k_verstanden: "Etwas Neues verstanden", k_gedehnt: "Gedehnt", k_atmen: "Tief durchgeatmet",
-        k_gezockt: "Gezockt", k_gebaut: "Etwas gebaut", k_musikgemacht: "Musik gemacht", k_draussen: "Draußen gewesen", k_fahrrad: "Fahrrad gefahren", k_kaffee: "Kaffee in Ruhe",
+        k_gezockt: "Ein Spiel gespielt 🎮", k_gebaut: "Etwas gebaut", k_musikgemacht: "Musik gemacht", k_draussen: "Draußen gewesen", k_fahrrad: "Fahrrad gefahren", k_kaffee: "Kaffee in Ruhe",
 
         l_gelernt: "Du bildest dich weiter. Das ist ein Geschenk an dich selbst.",
         l_sport: "Stark! Bewegung tut dir gut.",
@@ -1056,7 +1076,7 @@
         k_aufgest: "Got up", k_zaehne: "Brushed my teeth", k_gegessen: "Ate something", k_gelueftet: "Let in fresh air", k_angezogen: "Put on fresh clothes", k_licht: "Got some daylight", k_creme: "Moisturised my hands",
         k_angerufen: "Called someone", k_gelacht: "Laughed", k_umarmung: "Hug", k_nein: "Said no", k_neu: "Tried something new", k_schwer: "Today was hard",
         k_schultern: "Rolled my shoulders", k_gelesen: "Read", k_sprache: "Practised a language", k_verstanden: "Understood something new", k_gedehnt: "Stretched", k_atmen: "Took a deep breath",
-        k_gezockt: "Played a game", k_gebaut: "Built something", k_musikgemacht: "Made music", k_draussen: "Was outside", k_fahrrad: "Rode my bike", k_kaffee: "Coffee in peace",
+        k_gezockt: "Played a game 🎮"", k_gebaut: "Built something", k_musikgemacht: "Made music", k_draussen: "Was outside", k_fahrrad: "Rode my bike", k_kaffee: "Coffee in peace",
 
         l_gelernt: "You're growing. That's a gift to yourself.",
         l_sport: "Strong! Moving is good for you.",
@@ -1643,6 +1663,159 @@
         bilanz.appendChild(document.createTextNode(top.join(" · ")));
       }
     }
+
+        // ===== Hilfe & Notruf: Texte =====
+    Object.assign(TEXTE.de, {
+      hilfe_titel: "Hilfe & Notruf",
+      hilfe_text: "Wenn es dir länger nicht gut geht, bist du nicht allein. Hier findest du kostenlose Hilfe.",
+      hilfe_112: "Notruf in akuter Gefahr",
+      hilfe_ts: "Telefonseelsorge, rund um die Uhr",
+      hilfe_kummer: "Nummer gegen Kummer für Kinder und Jugendliche (Mo–Sa 14–20 Uhr)",
+      hilfe_eltern: "Elterntelefon",
+      hilfe_hinweis: "Diese App kann dich im Alltag begleiten, ersetzt aber keine Therapie und keine ärztliche Beratung.",
+      hilfe_land: "Diese Nummern gelten in Deutschland."
+    });
+    Object.assign(TEXTE.en, {
+      hilfe_titel: "Help & emergency",
+      hilfe_text: "If you've been feeling low for a while, you are not alone. Here you can find free help.",
+      hilfe_112: "Emergency number in acute danger",
+      hilfe_ts: "Crisis line (Telefonseelsorge), 24/7",
+      hilfe_kummer: "Helpline for children and young people (Mon–Sat 2–8 pm)",
+      hilfe_eltern: "Helpline for parents",
+      hilfe_hinweis: "This app can support you in everyday life, but it does not replace therapy or medical advice.",
+      hilfe_land: "These numbers apply in Germany."
+    });
+
+    // ===== Eigene Reihenfolge =====
+    Object.assign(TEXTE.de, {
+      sort_link: "↕ Reihenfolge ändern",
+      sort_hinweis: "Tippe die Pillen in deiner Wunsch-Reihenfolge an.",
+      sort_fertig: "✓ Fertig",
+      sort_reset: "Zurücksetzen",
+      sort_gespeichert: "Deine Reihenfolge ist gespeichert."
+    });
+    Object.assign(TEXTE.en, {
+      sort_link: "↕ Change order",
+      sort_hinweis: "Tap the pills in the order you like.",
+      sort_fertig: "✓ Done",
+      sort_reset: "Reset",
+      sort_gespeichert: "Your order has been saved."
+    });
+
+    if (!daten.reihenfolge) { daten.reihenfolge = { mich: [], andere: [] }; }
+
+    // Ursprüngliche Plätze merken
+    const urPlatz = new Map();
+    urListe.mich.concat(urListe.andere).forEach(function (kachel) {
+      urPlatz.set(kachel, kachel.parentNode);
+    });
+
+    function anordnen(bereich) {
+      const vorne = document.getElementById("eigene-" + bereich).nextElementSibling;
+      urListe[bereich].forEach(function (kachel) {
+        urPlatz.get(kachel).appendChild(kachel);
+      });
+      daten.reihenfolge[bereich].slice().reverse().forEach(function (name) {
+        const kachel = urListe[bereich].find(function (k) { return k.dataset.t === name; });
+        if (kachel) {
+          vorne.insertBefore(kachel, vorne.firstChild);
+        }
+      });
+    }
+
+    const sortierListe = { mich: null, andere: null };
+
+    ["mich", "andere"].forEach(function (bereich) {
+      const karte = document.querySelector(".bereich-" + bereich);
+      const eigenesLink = document.querySelector('[data-formular="' + bereich + '"]');
+
+      const link = document.createElement("button");
+      link.className = "klein-link";
+      link.dataset.t = "sort_link";
+      eigenesLink.after(link);
+
+      const leiste = document.createElement("div");
+      leiste.className = "sortierleiste";
+      leiste.style.display = "none";
+      const hinweisText = document.createElement("p");
+      hinweisText.className = "zaehler";
+      hinweisText.dataset.t = "sort_hinweis";
+      const fertig = document.createElement("button");
+      fertig.className = "chip aktiv";
+      fertig.dataset.t = "sort_fertig";
+      const zuruecksetzen = document.createElement("button");
+      zuruecksetzen.className = "klein-link";
+      zuruecksetzen.dataset.t = "sort_reset";
+      leiste.append(hinweisText, fertig, zuruecksetzen);
+      link.after(leiste);
+
+      function nummernZeigen() {
+        urListe[bereich].forEach(function (k) {
+          const position = sortierListe[bereich].indexOf(k.dataset.t);
+          if (position >= 0) {
+            k.dataset.nr = position + 1;
+          } else {
+            delete k.dataset.nr;
+          }
+        });
+      }
+
+      function beenden() {
+        sortierListe[bereich] = null;
+        karte.classList.remove("sortiermodus");
+        leiste.style.display = "none";
+        urListe[bereich].forEach(function (k) { delete k.dataset.nr; });
+      }
+
+      link.addEventListener("click", function () {
+        if (sortierListe[bereich]) {
+          beenden();
+          return;
+        }
+        sortierListe[bereich] = daten.reihenfolge[bereich].slice();
+        karte.classList.add("sortiermodus");
+        leiste.style.display = "block";
+        if (bereich === "mich") {
+          mehrIdeen.style.display = "block";
+          mehrKnopf.textContent = t("mehr_zu");
+        }
+        nummernZeigen();
+      });
+
+      // Im Sortiermodus vergibt Antippen Nummern statt abzuhaken
+      karte.addEventListener("click", function (ereignis) {
+        if (!sortierListe[bereich]) {
+          return;
+        }
+        const kachel = ereignis.target.closest(".kachel[data-bereich]");
+        if (!kachel) {
+          return;
+        }
+        ereignis.stopPropagation();
+        ereignis.preventDefault();
+        const liste = sortierListe[bereich];
+        const position = liste.indexOf(kachel.dataset.t);
+        if (position >= 0) {
+          liste.splice(position, 1);
+        } else {
+          liste.push(kachel.dataset.t);
+        }
+        nummernZeigen();
+      }, true);
+
+      fertig.addEventListener("click", function () {
+        daten.reihenfolge[bereich] = sortierListe[bereich];
+        speichern();
+        beenden();
+        anordnen(bereich);
+        lob.textContent = t("sort_gespeichert");
+      });
+
+      zuruecksetzen.addEventListener("click", function () {
+        sortierListe[bereich] = [];
+        nummernZeigen();
+      });
+    });
     // =====================================================
     // Teil 9: Vorgegebene Pillen
     // =====================================================
@@ -2096,6 +2269,8 @@
     designAnwenden();
     kachelnEinrichten("mich");
     kachelnEinrichten("andere");
+        anordnen("mich");
+    anordnen("andere");
     texteAnwenden();
     setInterval(uhrAktualisieren, 30000);
     starten();
