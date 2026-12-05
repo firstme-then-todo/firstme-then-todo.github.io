@@ -5,17 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>First me, then To-do</title>
   <style>
+    /* ---------- Farben: Design "Abenddämmerung" (Standard) ---------- */
+    :root {
+      --seite: #141b33;
+      --karte: rgba(20, 28, 45, 0.55);
+      --karte-rand: rgba(255, 255, 255, 0.12);
+      --text: #f3ede2;
+      --text-leise: rgba(243, 237, 226, 0.7);
+      --titel: #f6d59a;
+      --akzent: #e8b86d;
+      --kachel: rgba(255, 255, 255, 0.08);
+      --kachel-rand: rgba(255, 255, 255, 0.16);
+      --kachel-aktiv: #c99a4e;
+      --kachel-aktiv-text: #1d2333;
+      --eingabe: rgba(255, 255, 255, 0.1);
+    }
+
+    /* ---------- Farben: Design "Wald" ---------- */
+    body.wald {
+      --seite: #2c4d42;
+      --karte: rgba(250, 246, 238, 0.82);
+      --karte-rand: rgba(255, 255, 255, 0.6);
+      --text: #24372e;
+      --text-leise: rgba(36, 55, 46, 0.7);
+      --titel: #2f4f3a;
+      --akzent: #4f7a52;
+      --kachel: rgba(47, 79, 58, 0.06);
+      --kachel-rand: rgba(47, 79, 58, 0.2);
+      --kachel-aktiv: #2f4f3a;
+      --kachel-aktiv-text: #ffffff;
+      --eingabe: #ffffff;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      background-color: #e9e4da;
+      background-color: var(--seite);
       min-height: 100vh;
-      color: #333;
+      color: var(--text);
       margin: 0;
       padding: 16px;
       text-align: center;
     }
 
-    /* Hintergrund-Landschaft (mit Code gemalt) – wird mit jedem Schritt farbiger */
+    /* ---------- Hintergrund-Landschaften (mit Code gemalt) ---------- */
     #hintergrund {
       position: fixed;
       top: 0;
@@ -24,32 +56,58 @@
       bottom: 0;
       z-index: -1;
       background:
-        radial-gradient(circle at 75% 28%, rgba(255, 238, 190, 0.95) 0%, rgba(255, 214, 150, 0.55) 6%, rgba(255, 214, 150, 0) 20%),
-        radial-gradient(ellipse 120% 30% at 50% 112%, #6d8a69 60%, transparent 61%),
-        radial-gradient(ellipse 70% 32% at 12% 100%, #86a281 60%, transparent 61%),
-        radial-gradient(ellipse 80% 38% at 88% 100%, #a3b99a 60%, transparent 61%),
-        linear-gradient(180deg, #a9c4d6 0%, #d8e3e8 45%, #f3dcc4 75%, #f1e6d6 100%);
+        radial-gradient(circle at 70% 64%, rgba(255, 200, 120, 0.95) 0%, rgba(255, 160, 90, 0.5) 7%, rgba(255, 160, 90, 0) 25%),
+        radial-gradient(ellipse 120% 30% at 50% 112%, #1f2a33 60%, transparent 61%),
+        radial-gradient(ellipse 70% 32% at 12% 100%, #2a3640 60%, transparent 61%),
+        radial-gradient(ellipse 80% 38% at 88% 100%, #34424a 60%, transparent 61%),
+        linear-gradient(180deg, #141b33 0%, #2b3358 35%, #7a5a74 60%, #e09a6b 80%, #f2c38a 100%);
       filter: grayscale(0.9) blur(3px);
       transform: scale(1.05);
       transition: filter 1.2s ease;
     }
+    body.wald #hintergrund {
+      background:
+        radial-gradient(ellipse 70% 25% at 50% 62%, rgba(230, 238, 232, 0.55) 0%, rgba(230, 238, 232, 0) 70%),
+        radial-gradient(ellipse 120% 30% at 50% 112%, #1e3a32 60%, transparent 61%),
+        radial-gradient(ellipse 70% 32% at 12% 100%, #2c4d42 60%, transparent 61%),
+        radial-gradient(ellipse 80% 38% at 88% 100%, #3f6357 60%, transparent 61%),
+        linear-gradient(180deg, #4f6f6a 0%, #7f9a92 40%, #b9c8bf 70%, #d7dfd6 100%);
+    }
 
+    /* ---------- Kopfbereich ---------- */
+    .designknopf {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--karte);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--karte-rand);
+      color: var(--text);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
     header h1 {
-      color: #3f5e3f;
+      color: var(--titel);
       font-size: 28px;
-      margin: 8px 0 4px;
-      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.7);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin: 36px 0 4px;
     }
     .begruessung {
-      font-size: 20px;
+      font-size: 22px;
+      font-weight: 300;
       margin: 4px 0 2px;
-      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.7);
     }
     .moment {
-      color: #555;
+      color: var(--text-leise);
       font-size: 14px;
-      margin: 0 0 16px;
+      margin: 0 0 20px;
     }
+
+    /* ---------- Layout und Karten ---------- */
     .wrapper {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -63,68 +121,69 @@
       }
     }
     .karte {
-      background-color: rgba(255, 255, 255, 0.6);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.7);
+      background-color: var(--karte);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--karte-rand);
       border-radius: 22px;
       padding: 18px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
     }
     .karte h2 {
-      color: #3f5e3f;
-      font-size: 18px;
+      color: var(--titel);
+      font-size: 17px;
+      font-weight: 600;
       margin: 0 0 12px;
     }
     .namekarte {
       max-width: 400px;
-      margin: 40px auto;
+      margin: 60px auto;
     }
+
+    /* ---------- Kacheln ---------- */
     .kacheln {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       gap: 8px;
     }
     .kachel {
-      border: none;
+      background-color: var(--kachel);
+      border: 1px solid var(--kachel-rand);
       border-radius: 14px;
       padding: 10px 6px;
-      font-size: 14px;
+      font-size: 13px;
       line-height: 1.5;
       cursor: pointer;
-      color: #333;
-      transition: transform 0.15s ease;
+      color: var(--text);
+      transition: transform 0.15s ease, background-color 0.3s ease;
     }
     .kachel:hover {
       transform: translateY(-2px);
     }
-    .kachel:nth-child(1) { background-color: #d9e3d3; }
-    .kachel:nth-child(2) { background-color: #d3dde3; }
-    .kachel:nth-child(3) { background-color: #e8dfd0; }
-    .kachel:nth-child(4) { background-color: #dde0cc; }
-    .kachel:nth-child(5) { background-color: #dcdcd6; }
-    .kachel:nth-child(6) { background-color: #cfe0dc; }
     .kachel.erledigt {
-      background-color: #5a7d5a;
-      color: white;
+      background-color: var(--kachel-aktiv);
+      border-color: var(--kachel-aktiv);
+      color: var(--kachel-aktiv-text);
     }
     .kachel.erledigt::after {
       content: " ✓";
     }
     .symbol {
-      font-size: 22px;
+      font-size: 18px;
     }
     .gruppe {
-      font-size: 14px;
-      color: #666;
+      font-size: 13px;
+      color: var(--text-leise);
       margin: 14px 0 6px;
     }
+
+    /* ---------- Für wen? ---------- */
     .fuerwen {
       margin-top: 12px;
     }
     .fuerwen p {
-      font-size: 14px;
-      color: #666;
+      font-size: 13px;
+      color: var(--text-leise);
       margin: 0 0 6px;
     }
     .chips {
@@ -134,32 +193,35 @@
       justify-content: center;
     }
     .chip {
-      border: 2px solid #a8c3a0;
-      background-color: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--kachel-rand);
+      background-color: var(--kachel);
       border-radius: 20px;
       padding: 5px 10px;
       font-size: 13px;
       cursor: pointer;
-      color: #333;
+      color: var(--text);
     }
     .chip.aktiv {
-      background-color: #5a7d5a;
-      border-color: #5a7d5a;
-      color: white;
+      background-color: var(--kachel-aktiv);
+      border-color: var(--kachel-aktiv);
+      color: var(--kachel-aktiv-text);
     }
+
+    /* ---------- Texte ---------- */
     .lob {
       font-size: 16px;
-      color: #3f5e3f;
+      color: var(--akzent);
       min-height: 22px;
       margin: 6px 0;
     }
     .rueckblick-text {
       font-size: 17px;
-      line-height: 1.5;
+      font-weight: 300;
+      line-height: 1.6;
     }
     .zaehler {
-      font-size: 14px;
-      color: #666;
+      font-size: 13px;
+      color: var(--text-leise);
       margin: 0;
     }
     .hinweis {
@@ -169,7 +231,7 @@
     .dringend, .klein-link {
       background: none;
       border: none;
-      color: #666;
+      color: var(--text-leise);
       text-decoration: underline;
       font-size: 13px;
       cursor: pointer;
@@ -179,6 +241,8 @@
       opacity: 0.35;
       pointer-events: none;
     }
+
+    /* ---------- Eingabe und Liste ---------- */
     .eingabe {
       display: flex;
       gap: 8px;
@@ -187,14 +251,18 @@
       flex: 1;
       font-size: 16px;
       padding: 8px 10px;
-      border: 2px solid #a8c3a0;
+      border: 1px solid var(--kachel-rand);
       border-radius: 12px;
-      background-color: rgba(255, 255, 255, 0.85);
+      background-color: var(--eingabe);
+      color: var(--text);
+    }
+    .eingabe input::placeholder {
+      color: var(--text-leise);
     }
     .eingabe button {
       font-size: 18px;
-      background-color: #5a7d5a;
-      color: white;
+      background-color: var(--kachel-aktiv);
+      color: var(--kachel-aktiv-text);
       border: none;
       border-radius: 12px;
       padding: 0 14px;
@@ -212,15 +280,16 @@
       gap: 10px;
       font-size: 16px;
       padding: 8px 0;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      border-bottom: 1px solid var(--kachel-rand);
     }
     li input {
       width: 20px;
       height: 20px;
+      accent-color: var(--kachel-aktiv);
     }
     li.abgehakt span {
       text-decoration: line-through;
-      color: #999;
+      color: var(--text-leise);
     }
     footer {
       margin-top: 16px;
@@ -231,6 +300,9 @@
 
   <!-- Hintergrundbild (Fortschritt) -->
   <div id="hintergrund"></div>
+
+  <!-- Design wechseln -->
+  <button class="designknopf" id="designKnopf"></button>
 
   <!-- Erster Start: Name eingeben -->
   <section class="karte namekarte" id="nameKarte">
@@ -245,7 +317,7 @@
   <!-- Die eigentliche App -->
   <div id="app">
     <header>
-      <h1>🌿 First me, then To-do</h1>
+      <h1>First me, then To-do</h1>
       <p class="begruessung" id="begruessung"></p>
       <p class="moment">Dass du gerade hier bist, ist schon ein Moment für dich.</p>
     </header>
@@ -256,7 +328,7 @@
         <h2>🌿 Für mich</h2>
         <div class="kacheln">
           <button class="kachel" data-bereich="mich"><span class="symbol">💧</span><br>Wasser getrunken</button>
-          <button class="kachel" data-bereich="mich"><span class="symbol">🙆</span><br>Schultern gekreist</button>
+          <button class="kachel" data-bereich="mich" data-lob="Du bildest dich weiter. Das ist ein Geschenk an dich selbst. 📚"><span class="symbol">📚</span><br>Gelernt</button>
           <button class="kachel" data-bereich="mich"><span class="symbol">☕</span><br>Pause gemacht</button>
           <button class="kachel" data-bereich="mich"><span class="symbol">🚶</span><br>Spaziergang</button>
           <button class="kachel" data-bereich="mich"><span class="symbol">🎵</span><br>Musik gehört</button>
@@ -285,6 +357,16 @@
             <button class="kachel" data-bereich="mich" data-lob="Mutig! Darauf darfst du stolz sein. 🌟"><span class="symbol">🌟</span><br>Etwas Neues gewagt</button>
             <button class="kachel" data-bereich="mich" data-lob="Danke, dass du ehrlich zu dir bist. Auch heute zählst du. 🤍"><span class="symbol">🌧️</span><br>Heute war schwer</button>
           </div>
+
+          <p class="gruppe">🧠 Körper &amp; Kopf</p>
+          <div class="kacheln">
+            <button class="kachel" data-bereich="mich" data-lob="Dein Körper sagt Danke. 🌿"><span class="symbol">🙆</span><br>Schultern gekreist</button>
+            <button class="kachel" data-bereich="mich" data-lob="Lesen nährt den Kopf. Schön! 📖"><span class="symbol">📖</span><br>Gelesen</button>
+            <button class="kachel" data-bereich="mich" data-lob="Jedes Wort bringt dich weiter. 🌍"><span class="symbol">🗣️</span><br>Sprache geübt</button>
+            <button class="kachel" data-bereich="mich" data-lob="Aha-Moment! Darauf darfst du stolz sein. 💡"><span class="symbol">💡</span><br>Etwas Neues verstanden</button>
+            <button class="kachel" data-bereich="mich" data-lob="Beweglich bleiben tut gut. 🌿"><span class="symbol">🤸</span><br>Gedehnt</button>
+            <button class="kachel" data-bereich="mich" data-lob="Einatmen, ausatmen. Schön, dass du dir den Moment nimmst. 🌬️"><span class="symbol">🌬️</span><br>Tief durchgeatmet</button>
+          </div>
         </div>
       </section>
 
@@ -295,7 +377,7 @@
           <button class="kachel" data-bereich="andere"><span class="symbol">🛒</span><br>Eingekauft</button>
           <button class="kachel" data-bereich="andere"><span class="symbol">👧</span><br>Kinder versorgt</button>
           <button class="kachel" data-bereich="andere"><span class="symbol">🧺</span><br>Wäsche gemacht</button>
-          <button class="kachel" data-bereich="andere"><span class="symbol">💼</span><br>Gearbeitet / gelernt</button>
+          <button class="kachel" data-bereich="andere"><span class="symbol">💼</span><br>Gearbeitet</button>
           <button class="kachel" data-bereich="andere"><span class="symbol">🤝</span><br>Jemandem geholfen</button>
         </div>
 
@@ -315,7 +397,7 @@
         <h2>💚 Dein Tag</h2>
         <p class="lob" id="lob"></p>
         <p class="rueckblick-text" id="rueckblick"></p>
-        <p class="zaehler">🎨 Mit jedem Schritt bekommt dein Bild mehr Farbe.</p>
+        <p class="zaehler">Mit jedem Schritt bekommt dein Bild mehr Farbe.</p>
       </section>
 
       <section class="karte">
@@ -358,11 +440,14 @@
       }
 
       if (!gespeichert) {
-        gespeichert = { name: "", datum: heute(), mich: [], andere: [], fuerWen: [], todos: [], frei: false };
+        gespeichert = { name: "", datum: heute(), mich: [], andere: [], fuerWen: [], todos: [], frei: false, design: "daemmerung" };
       }
 
       if (!gespeichert.fuerWen) {
         gespeichert.fuerWen = [];
+      }
+      if (!gespeichert.design) {
+        gespeichert.design = "daemmerung";
       }
 
       // Neuer Tag: Kacheln frisch, offene To-dos bleiben
@@ -387,7 +472,26 @@
 
     let daten = laden();
 
-    // ---------- Teil 2: Name und Begrüßung ----------
+    // ---------- Teil 2: Design wechseln ----------
+    const designKnopf = document.getElementById("designKnopf");
+
+    function designAnwenden() {
+      if (daten.design === "wald") {
+        document.body.classList.add("wald");
+        designKnopf.textContent = "🌙 Dämmerung";
+      } else {
+        document.body.classList.remove("wald");
+        designKnopf.textContent = "🌲 Wald";
+      }
+    }
+
+    designKnopf.addEventListener("click", function () {
+      daten.design = daten.design === "wald" ? "daemmerung" : "wald";
+      speichern();
+      designAnwenden();
+    });
+
+    // ---------- Teil 3: Name und Begrüßung ----------
     const nameKarte = document.getElementById("nameKarte");
     const nameEingabe = document.getElementById("nameEingabe");
     const nameOk = document.getElementById("nameOk");
@@ -406,7 +510,7 @@
       } else {
         gruss = "Schön, dass du noch da bist";
       }
-      begruessungText.textContent = gruss + ", " + daten.name + " 🌿";
+      begruessungText.textContent = gruss + ", " + daten.name;
     }
 
     function nameSpeichern() {
@@ -432,7 +536,7 @@
       starten();
     });
 
-    // ---------- Teil 3: Kacheln ----------
+    // ---------- Teil 4: Kacheln ----------
     const lob = document.getElementById("lob");
 
     function kachelnEinrichten(bereich) {
@@ -473,7 +577,7 @@
       mehrKnopf.textContent = offen ? "➕ Mehr Ideen" : "➖ Weniger anzeigen";
     });
 
-    // ---------- Teil 4: Für wen? ----------
+    // ---------- Teil 5: Für wen? ----------
     const anzeigeNamen = {
       Familie: "deine Familie",
       Kinder: "Kinder",
@@ -511,9 +615,9 @@
       });
     });
 
-    // ---------- Teil 5: Hintergrund wird farbiger ----------
+    // ---------- Teil 6: Hintergrund wird farbiger ----------
     const hintergrund = document.getElementById("hintergrund");
-    const SCHRITTE_BIS_VOLL = 12;
+    const SCHRITTE_BIS_VOLL = 5;
 
     function hintergrundAktualisieren(schritte) {
       const fortschritt = Math.min(schritte / SCHRITTE_BIS_VOLL, 1);
@@ -522,7 +626,7 @@
       hintergrund.style.filter = "grayscale(" + grau + ") blur(" + unschaerfe + "px)";
     }
 
-    // ---------- Teil 6: Rückblick ----------
+    // ---------- Teil 7: Rückblick ----------
     const rueckblick = document.getElementById("rueckblick");
 
     function aktualisieren() {
@@ -557,7 +661,7 @@
       }
     }
 
-    // ---------- Teil 7: To-do-Liste ----------
+    // ---------- Teil 8: To-do-Liste ----------
     const hinweis = document.getElementById("hinweis");
     const dringend = document.getElementById("dringend");
     const todoBereich = document.getElementById("todoBereich");
@@ -633,7 +737,7 @@
       }
     });
 
-    // ---------- Teil 8: Start ----------
+    // ---------- Teil 9: Start ----------
     function starten() {
       if (daten.name === "") {
         nameKarte.style.display = "block";
@@ -648,6 +752,7 @@
       }
     }
 
+    designAnwenden();
     kachelnEinrichten("mich");
     kachelnEinrichten("andere");
     starten();
