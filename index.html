@@ -443,6 +443,56 @@
       color: var(--text-leise);
       margin: 8px 0 0;
     }
+      /* ---------- Natur-Akzente: Zweige in den Fenstern ---------- */
+    .karte {
+      position: relative;
+      overflow: hidden;
+    }
+    .karte > * {
+      position: relative;
+    }
+    .karte::before {
+      content: "";
+      position: absolute;
+      right: -12px;
+      bottom: -12px;
+      width: 150px;
+      height: 150px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M8 112 C40 84 72 58 112 8' fill='none' stroke='%239db58f' stroke-width='2' stroke-linecap='round'/%3E%3Cg fill='%239db58f'%3E%3Cellipse cx='30' cy='86' rx='13' ry='5' transform='rotate(-70 30 86)'/%3E%3Cellipse cx='42' cy='92' rx='13' ry='5' transform='rotate(15 42 92)'/%3E%3Cellipse cx='52' cy='62' rx='12' ry='4.5' transform='rotate(-75 52 62)'/%3E%3Cellipse cx='64' cy='70' rx='12' ry='4.5' transform='rotate(10 64 70)'/%3E%3Cellipse cx='76' cy='40' rx='10' ry='4' transform='rotate(-80 76 40)'/%3E%3Cellipse cx='87' cy='47' rx='10' ry='4' transform='rotate(5 87 47)'/%3E%3Cellipse cx='104' cy='18' rx='8' ry='3.5' transform='rotate(-45 104 18)'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .bereich-tag::before {
+      right: auto;
+      bottom: auto;
+      left: -12px;
+      top: -12px;
+      transform: rotate(180deg);
+    }
+    .karte.klein::before {
+      width: 110px;
+      height: 110px;
+      opacity: 0.28;
+    }
+
+    /* ---------- Natur-Akzente: kleine Zeichen in den Pillen ---------- */
+    .bereich-mich .kachel::before,
+    .bereich-andere .kachel::before {
+      margin-right: 5px;
+      font-size: 0.9em;
+      opacity: 0.75;
+    }
+    .bereich-mich .kachel::before {
+      content: "🌿";
+    }
+    .bereich-andere .kachel::before {
+      content: "🍃";
+    }
+    .bereich-mich .kachel.eigene::before,
+    .bereich-andere .kachel.eigene::before {
+      content: "🌱";
+    }
+  
   </style>
 </head>
 <body>
@@ -575,18 +625,13 @@
       <select class="designwahl" id="designWahl">
         <optgroup label="Meine Fotos">
           <option value="foto:sonnenuntergang.jpeg">Sonnenuntergang</option>
-          <option value="foto:herbstlandsch.jpeg">Herbstallee</option>
           <option value="foto:herbstlandschaft.jpeg">Herbst am See</option>
           <option value="foto:kapadokia.jpeg">Kappadokien</option>
-          <option value="foto:sonnenaufgang.jpeg">Abend am Meer</option>
           <option value="foto:winterlandschaft.jpeg">Winterberge</option>
           <option value="foto:winterwald.jpeg">Winterwald</option>
         </optgroup>
         <optgroup label="Gemalt">
           <option value="daemmerung">Dämmerung</option>
-          <option value="wald">Wald</option>
-          <option value="meer">Meer</option>
-          <option value="berge">Berge</option>
           <option value="nacht">Sternennacht</option>
         </optgroup>
       </select>
