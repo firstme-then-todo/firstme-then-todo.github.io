@@ -113,6 +113,7 @@ KI kann heute vieles: Fragen beantworten, motivieren, sogar loben. Trotzdem erse
 37. Controller-Emoji bei „Ein Spiel gespielt 🎮“ ergänzt.
 38. Texte angepasst: „Für andere & die Welt“ statt „drumherum“, „Mitmenschen“ statt „Fremde Menschen“.
 39. Im Fußbereich Name und Bildnachweis ergänzt: „Alle Fotos: © Rabiye Saygili (eigene Aufnahmen)“ und „© 2026 Rabiye Saygili · Studienprojekt TH Mannheim · Open Source (GPLv3)“.
+40. Selbst eingetragene Momente zählen sofort für den heutigen Tag (Akku, Woche, Top 3), ohne sie extra antippen zu müssen.
 
 ---
 
@@ -151,6 +152,10 @@ KI kann heute vieles: Fragen beantworten, motivieren, sogar loben. Trotzdem erse
 31. „Kann man auch selbst ein Foto vom eigenen Rechner hochladen?“
 32. „Keine unschönen oder beleidigenden Wörter, nur positiv eingestellt.“
 33. „README aktualisiert.“
+34.  „Kacheln, die angetippt werden, sollen oben erscheinen, also keine feste Reihenfolge.“ – „Es soll veränderbar sein, wenn ich z. B. nicht lerne, sollte es nicht oben erscheinen.“ – „Ich möchte als User meine eigene Reihenfolge haben.“
+35. „Nicht vergessen, noch bei Hilfe eine Notrufnummer angeben. Es soll ja keine Therapie ersetzen. Falls jemand sich wirklich mental nicht wohl fühlt und alleine ist.“
+36. „Meinen Namen unten stehen haben.“ – „Fotos sind von mir.“
+47. „Statt ‚drumherum und Statt ‚Fremde Menschen‘ etwas anderes, wie Umfeld oder was anderes, Mitmenschen oder ähnliches.“
 
 ---
 
@@ -165,9 +170,10 @@ KI kann heute vieles: Fragen beantworten, motivieren, sogar loben. Trotzdem erse
 - Stufen: Kind / Ohne Schnickschnack / Fortgeschritten
 - Persönlicher Text „Über diese App“ von der Autorin
 - Dezenter Hinweis auf die Telefonseelsorge (0800 111 0 111)
-- Weitere Sprachen (z. B. Türkisch)
+- Weitere Sprachen (z. B. Türkisch, Spanisch, Fransözisch)
 - Daten sichern und auf ein anderes Gerät übertragen
 - Installierbare App, auch offline (PWA)
+- Spruch des Tages: Beim Öffnen erscheint jeden Tag ein anderer selbst geschriebener, positiver Satz (Deutsch und Englisch)
 
 ---
 
@@ -175,11 +181,19 @@ KI kann heute vieles: Fragen beantworten, motivieren, sogar loben. Trotzdem erse
 
 **Was gut lief:**
 - Ich habe meine erste Webseite gebaut und online gestellt, obwohl ich vorher noch nie eine erstellt hatte.
-- Die Webseite erfüllt meine Anforderungen, so wie ich selbst als User die nutzen würde. 
+- Die Webseite erfüllt meine Anforderungen, so wie ich selbst als User die nutzen würde.
+- Ich konnte einige meiner Urlaubsfotos als Hintergrund verwenden. Dadurch ist die Seite persönlich geworden und rechtlich sauber.
+- Die Seite ist in kurzer Zeit gewachsen: von einer einfachen Liste zu einer App mit Willkommensbildschirm, Akku, Wochenrückblick, Dankbarkeit, eigener Reihenfolge und zwei Sprachen.
+- Fehler konnte ich mit Hilfe der KI schnell finden und beheben, zum Beispiel ein falsches Anführungszeichen oder einen falschen Ordnernamen.
+- Die Seite funktioniert am Laptop und am Handy und bleibt privat, weil alle Daten nur auf dem eigenen Gerät gespeichert werden.
 
 **Was schwierig war:**
-- Die einzelnen Schritte einzuarbeiten, sodass die Seite schöner und professioneller aussah.
-
+- Die vielen einzelnen Schritte so einzubauen, dass die Seite am Ende schöner und professioneller aussieht und nicht wie ein Flickenteppich.
+- Meine eigenen Ansprüche: Ich wollte, dass die Webseite sehr viel kann, und musste lernen, mich auf das Wichtigste zu beschränken.
+- Zweifel, ob die Webseite überhaupt genutzt wird und ob sie wirklich einen Nutzen hat.
+- Die Frage, ob die Seite alle anspricht – jung und alt, Frauen und Männer – und ob sie motiviert, sie auch langfristig zu nutzen.
+- Beim Wechsel zwischen kompletten Dateien und kleinen Ergänzungen sind ältere Änderungen verloren gegangen, und ein einziges Anführungszeichen zu viel hat die ganze Seite lahmgelegt. Daraus habe ich gelernt, nach jeder Änderung die Live-Seite zu prüfen.
+  
 **Was ich gelernt habe:**
 - Mir ist bewusst geworden, wie anspruchsvoll Programmieren ist und wie viel Arbeit in einer scheinbar einfachen Webseite steckt.
 - Mit KI geht vieles schneller und leichter. Ohne diese Unterstützung wäre es mir aber nicht möglich gewesen, in so kurzer Zeit so viel entstehen zu lassen. Gleichzeitig habe ich gemerkt, dass die KI nur so gut hilft, wie ich meine Wünsche klar beschreibe.
@@ -191,6 +205,7 @@ KI kann heute vieles: Fragen beantworten, motivieren, sogar loben. Trotzdem erse
 - Ich habe gelernt, eigene Entscheidungen zu treffen und zu begründen: zum Beispiel bei der Lizenz (GNU GPLv3), beim Namen der App, beim Link ohne meinen Namen, bei Farben, die alle ansprechen, und bei den Sprachen.
 - Ich habe gemerkt, wie wichtig es ist, die App aus der Sicht der Nutzer zu betrachten und immer wieder zu testen, statt nur aus meiner eigenen Sicht zu denken.
 - Die Ideen und Entscheidungen kamen von mir, die KI hat mir geholfen, sie umzusetzen. Diese Zusammenarbeit war für mich eine wertvolle neue Erfahrung.
+- Ich habe gelernt, mit GitHub zu arbeiten: Dateien hochladen, Code bearbeiten, Änderungen speichern und die Seite online stellen. 
 
 ---
 
