@@ -591,6 +591,22 @@
       color: var(--text-leise);
       margin: 8px 0 0;
     }
+      /* Akku, Wochen-Bilanz, Aufleuchten */
+    .akku { margin: 0 0 14px; }
+    .akku-kopf { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+    .akku-kopf strong { color: var(--akzent); }
+    .akku-rahmen { height: 12px; border-radius: 10px; background-color: var(--kachel); border: 1px solid var(--kachel-rand); overflow: hidden; }
+    .akku-fuellung { height: 100%; width: 0%; border-radius: 10px; background: linear-gradient(90deg, #9db58f, var(--akzent)); transition: width 1s ease; }
+    .akku-text { font-size: 13px; color: var(--text-leise); margin: 6px 0 0; }
+    .bilanz { font-size: 14px; margin: 8px 0 0; }
+    .bilanz strong { color: var(--akzent); }
+    .kachel.erledigt { animation: aufleuchten 0.6s ease; }
+    @keyframes aufleuchten {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.06); box-shadow: 0 0 0 6px rgba(232, 184, 109, 0.25); }
+      100% { transform: scale(1); }
+    }
+  
   </style>
 </head>
 <body>
@@ -725,6 +741,14 @@
       <!-- GROSS: Dein Tag -->
       <section class="karte gross bereich-tag">
         <h2 data-t="h_tag"></h2>
+                <div class="akku">
+          <div class="akku-kopf">
+            <span data-t="akku_titel"></span>
+            <strong id="akkuProzent">0 %</strong>
+          </div>
+          <div class="akku-rahmen"><div class="akku-fuellung" id="akkuFuellung"></div></div>
+          <p class="akku-text" id="akkuText"></p>
+        </div>
         <p class="lob" id="lob"></p>
         <p class="rueckblick-text" id="rueckblick"></p>
 
@@ -825,6 +849,7 @@
           </thead>
           <tbody id="wochenZeilen"></tbody>
         </table>
+                <p class="bilanz" id="bilanz"></p>
         <p class="wochen-text" id="wochenText"></p>
       </section>
 
@@ -841,7 +866,6 @@
           <option value="foto:sonnenuntergang.jpeg" data-t="o_sonnenuntergang"></option>
           <option value="foto:herbstlandschaft.jpeg" data-t="o_herbstsee"></option>
           <option value="foto:kapadokia.jpeg" data-t="o_kappadokien"></option>
-          <option value="foto:sonnenaufgang.jpeg" data-t="o_abendmeer"></option>
           <option value="foto:winterlandschaft.jpeg" data-t="o_winterberge"></option>
           <option value="foto:winterwald.jpeg" data-t="o_winterwald"></option>
           <option value="eigenes" data-t="o_eigenes"></option>
@@ -1546,7 +1570,79 @@
       }
       return auswahl[Math.floor(Math.random() * auswahl.length)];
     }
+        // ===== Akku und Wochen-Bilanz =====
+    Object.assign(TEXTE.de, {
+      akku_titel: "🔋 Dein Akku",
+      akku_0: "Dein Akku wartet auf dich. Schon ein kleiner Moment lädt ihn auf.",
+      akku_1: "Dein Akku lädt. Schön, dass du an dich denkst.",
+      akku_2: "Gut geladen! Du sorgst für dich.",
+      akku_3: "Voll aufgeladen! ⚡ Mit dieser Kraft kannst du gut für andere da sein.",
+      bilanz_titel: "Deine Top 3 diese Woche:"
+    });
+    Object.assign(TEXTE.en, {
+      akku_titel: "🔋 Your battery",
+      akku_0: "Your battery is waiting for you. Even a small moment charges it.",
+      akku_1: "Your battery is charging. Nice that you think of yourself.",
+      akku_2: "Well charged! You're taking care of yourself.",
+      akku_3: "Fully charged! ⚡ With this energy you can be there for others too.",
+      bilanz_titel: "Your top 3 this week:"
+    });
 
+    const AKKU_VOLL = 5;   // So viele Momente für mich = Akku 100 %
+    const urListe = {
+      mich: Array.from(document.querySelectorAll('.kachel[data-bereich="mich"]')),
+      andere: Array.from(document.querySelectorAll('.kachel[data-bereich="andere"]'))
+    };
+    if (!daten.tagesListe) { daten.tagesListe = {}; }
+
+    function extrasAnzeigen(fuerMich) {
+      // Akku
+      const prozent = Math.min(100, Math.round(fuerMich / AKKU_VOLL * 100));
+      document.getElementById("akkuProzent").textContent = prozent + " %";
+      document.getElementById("akkuFuellung").style.width = prozent + "%";
+      let stufe = "akku_3";
+      if (prozent === 0) { stufe = "akku_0"; }
+      else if (prozent < 40) { stufe = "akku_1"; }
+      else if (prozent < 80) { stufe = "akku_2"; }
+      document.getElementById("akkuText").textContent = t(stufe);
+
+      // Heutige Einträge merken (höchstens 60 Tage)
+      const liste = [];
+      ["mich", "andere"].forEach(function (bereich) {
+        daten[bereich].forEach(function (nummer) {
+          const kachel = urListe[bereich][nummer];
+          if (kachel) { liste.push("t:" + kachel.dataset.t); }
+        });
+        daten.eigeneErledigt[bereich].forEach(function (text) { liste.push("e:" + text); });
+      });
+      daten.tagesListe[isoDatum(new Date())] = liste;
+      const tage = Object.keys(daten.tagesListe).sort();
+      while (tage.length > 60) { delete daten.tagesListe[tage.shift()]; }
+      speichern();
+
+      // Top 3 der letzten 7 Tage
+      const haeufigkeit = {};
+      for (let i = 0; i < 7; i++) {
+        const tag = new Date();
+        tag.setDate(tag.getDate() - i);
+        (daten.tagesListe[isoDatum(tag)] || []).forEach(function (name) {
+          haeufigkeit[name] = (haeufigkeit[name] || 0) + 1;
+        });
+      }
+      const top = Object.keys(haeufigkeit)
+        .sort(function (a, b) { return haeufigkeit[b] - haeufigkeit[a]; })
+        .slice(0, 3)
+        .map(function (name) { return name.startsWith("t:") ? t(name.slice(2)) : name.slice(2); });
+
+      const bilanz = document.getElementById("bilanz");
+      bilanz.innerHTML = "";
+      if (top.length > 0) {
+        const titel = document.createElement("strong");
+        titel.textContent = t("bilanz_titel") + " ";
+        bilanz.appendChild(titel);
+        bilanz.appendChild(document.createTextNode(top.join(" · ")));
+      }
+    }
     // =====================================================
     // Teil 9: Vorgegebene Pillen
     // =====================================================
@@ -1825,6 +1921,7 @@
 
       rueckblick.textContent = text;
       hintergrundAktualisieren(fuerMich + fuerAndere);
+            extrasAnzeigen(fuerMich);
 
       // Heutigen Tag im Verlauf merken (höchstens 60 Tage)
       daten.verlauf[isoDatum(new Date())] = { mich: fuerMich, andere: fuerAndere, dankbar: daten.dankbar };
