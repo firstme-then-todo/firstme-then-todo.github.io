@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>First me, then To-do</title>
   <style>
-    /* ---------- Farben: Design "Abenddämmerung" (Standard) ---------- */
+    /* ---------- Design "Dämmerung" (Standard) ---------- */
     :root {
       --seite: #141b33;
       --karte: rgba(20, 28, 45, 0.55);
@@ -21,7 +21,7 @@
       --eingabe: rgba(255, 255, 255, 0.1);
     }
 
-    /* ---------- Farben: Design "Wald" ---------- */
+    /* ---------- Design "Wald" ---------- */
     body.wald {
       --seite: #2c4d42;
       --karte: rgba(250, 246, 238, 0.82);
@@ -35,6 +35,54 @@
       --kachel-aktiv: #2f4f3a;
       --kachel-aktiv-text: #ffffff;
       --eingabe: #ffffff;
+    }
+
+    /* ---------- Design "Meer" ---------- */
+    body.meer {
+      --seite: #1d4e5f;
+      --karte: rgba(248, 245, 238, 0.8);
+      --karte-rand: rgba(255, 255, 255, 0.6);
+      --text: #1f3a44;
+      --text-leise: rgba(31, 58, 68, 0.7);
+      --titel: #1f4f5f;
+      --akzent: #2f7d8a;
+      --kachel: rgba(31, 79, 95, 0.06);
+      --kachel-rand: rgba(31, 79, 95, 0.2);
+      --kachel-aktiv: #2f6f7d;
+      --kachel-aktiv-text: #ffffff;
+      --eingabe: #ffffff;
+    }
+
+    /* ---------- Design "Berge" ---------- */
+    body.berge {
+      --seite: #3a4552;
+      --karte: rgba(245, 246, 248, 0.82);
+      --karte-rand: rgba(255, 255, 255, 0.6);
+      --text: #2b333d;
+      --text-leise: rgba(43, 51, 61, 0.7);
+      --titel: #34404d;
+      --akzent: #5d7a96;
+      --kachel: rgba(52, 64, 77, 0.06);
+      --kachel-rand: rgba(52, 64, 77, 0.2);
+      --kachel-aktiv: #4a6078;
+      --kachel-aktiv-text: #ffffff;
+      --eingabe: #ffffff;
+    }
+
+    /* ---------- Design "Sternennacht" ---------- */
+    body.nacht {
+      --seite: #0b1020;
+      --karte: rgba(15, 20, 40, 0.6);
+      --karte-rand: rgba(255, 255, 255, 0.14);
+      --text: #e8ecf5;
+      --text-leise: rgba(232, 236, 245, 0.65);
+      --titel: #c9d4ff;
+      --akzent: #9fb3ff;
+      --kachel: rgba(255, 255, 255, 0.07);
+      --kachel-rand: rgba(255, 255, 255, 0.14);
+      --kachel-aktiv: #6f7fd6;
+      --kachel-aktiv-text: #0b1020;
+      --eingabe: rgba(255, 255, 255, 0.08);
     }
 
     body {
@@ -73,43 +121,11 @@
         radial-gradient(ellipse 80% 38% at 88% 100%, #3f6357 60%, transparent 61%),
         linear-gradient(180deg, #4f6f6a 0%, #7f9a92 40%, #b9c8bf 70%, #d7dfd6 100%);
     }
-
-        /* ---------- Design "Meer" ---------- */
-    body.meer {
-      --seite: #1d4e5f;
-      --karte: rgba(248, 245, 238, 0.8);
-      --karte-rand: rgba(255, 255, 255, 0.6);
-      --text: #1f3a44;
-      --text-leise: rgba(31, 58, 68, 0.7);
-      --titel: #1f4f5f;
-      --akzent: #2f7d8a;
-      --kachel: rgba(31, 79, 95, 0.06);
-      --kachel-rand: rgba(31, 79, 95, 0.2);
-      --kachel-aktiv: #2f6f7d;
-      --kachel-aktiv-text: #ffffff;
-      --eingabe: #ffffff;
-    }
     body.meer #hintergrund {
       background:
         radial-gradient(circle at 50% 56%, rgba(255, 236, 200, 0.95) 0%, rgba(255, 220, 170, 0.4) 5%, rgba(255, 220, 170, 0) 14%),
         linear-gradient(180deg, transparent 58%, #3f7f8f 58%, #1d4e5f 100%),
         linear-gradient(180deg, #8fb8c9 0%, #cfe0e3 45%, #f3e3cc 58%);
-    }
-
-    /* ---------- Design "Berge" ---------- */
-    body.berge {
-      --seite: #3a4552;
-      --karte: rgba(245, 246, 248, 0.82);
-      --karte-rand: rgba(255, 255, 255, 0.6);
-      --text: #2b333d;
-      --text-leise: rgba(43, 51, 61, 0.7);
-      --titel: #34404d;
-      --akzent: #5d7a96;
-      --kachel: rgba(52, 64, 77, 0.06);
-      --kachel-rand: rgba(52, 64, 77, 0.2);
-      --kachel-aktiv: #4a6078;
-      --kachel-aktiv-text: #ffffff;
-      --eingabe: #ffffff;
     }
     body.berge #hintergrund {
       background:
@@ -117,22 +133,6 @@
         conic-gradient(from 135deg at 68% 40%, #5f6f82 0deg 90deg, transparent 90deg),
         conic-gradient(from 135deg at 30% 50%, #7b8a9b 0deg 90deg, transparent 90deg),
         linear-gradient(180deg, #9fb0c2 0%, #d5dde5 60%, #eef0f2 100%);
-    }
-
-    /* ---------- Design "Sternennacht" ---------- */
-    body.nacht {
-      --seite: #0b1020;
-      --karte: rgba(15, 20, 40, 0.6);
-      --karte-rand: rgba(255, 255, 255, 0.14);
-      --text: #e8ecf5;
-      --text-leise: rgba(232, 236, 245, 0.65);
-      --titel: #c9d4ff;
-      --akzent: #9fb3ff;
-      --kachel: rgba(255, 255, 255, 0.07);
-      --kachel-rand: rgba(255, 255, 255, 0.14);
-      --kachel-aktiv: #6f7fd6;
-      --kachel-aktiv-text: #0b1020;
-      --eingabe: rgba(255, 255, 255, 0.08);
     }
     body.nacht #hintergrund {
       background:
@@ -150,10 +150,7 @@
         linear-gradient(180deg, #070b18 0%, #16204a 60%, #2a3570 100%);
     }
 
-    .designknopf option {
-      color: #333;
-      
-    }    /* ---------- Kopfbereich ---------- */
+    /* ---------- Kopfbereich ---------- */
     .designknopf {
       position: absolute;
       top: 14px;
@@ -167,6 +164,9 @@
       padding: 6px 12px;
       font-size: 13px;
       cursor: pointer;
+    }
+    .designknopf option {
+      color: #333;
     }
     header h1 {
       color: var(--titel);
@@ -219,27 +219,30 @@
       margin: 60px auto;
     }
 
-    /* ---------- Kacheln ---------- */
+    /* ---------- Kacheln (schlanke Pillen ohne Emojis) ---------- */
     .kacheln {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
     }
-    .kachel {
+    .kachel,
+    .chip {
       background-color: var(--kachel);
       border: 1px solid var(--kachel-rand);
-      border-radius: 14px;
-      padding: 10px 6px;
+      border-radius: 20px;
+      padding: 6px 12px;
       font-size: 13px;
-      line-height: 1.5;
       cursor: pointer;
       color: var(--text);
-      transition: transform 0.15s ease, background-color 0.3s ease;
+      transition: background-color 0.3s ease, transform 0.15s ease;
     }
-    .kachel:hover {
-      transform: translateY(-2px);
+    .kachel:hover,
+    .chip:hover {
+      transform: translateY(-1px);
     }
-    .kachel.erledigt {
+    .kachel.erledigt,
+    .chip.aktiv {
       background-color: var(--kachel-aktiv);
       border-color: var(--kachel-aktiv);
       color: var(--kachel-aktiv-text);
@@ -247,43 +250,24 @@
     .kachel.erledigt::after {
       content: " ✓";
     }
-    .symbol {
-      font-size: 18px;
-    }
     .gruppe {
-      font-size: 13px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
       color: var(--text-leise);
       margin: 14px 0 6px;
     }
 
     /* ---------- Für wen? ---------- */
     .fuerwen {
-      margin-top: 12px;
+      margin-top: 14px;
     }
     .fuerwen p {
-      font-size: 13px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
       color: var(--text-leise);
       margin: 0 0 6px;
-    }
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      justify-content: center;
-    }
-    .chip {
-      border: 1px solid var(--kachel-rand);
-      background-color: var(--kachel);
-      border-radius: 20px;
-      padding: 5px 10px;
-      font-size: 13px;
-      cursor: pointer;
-      color: var(--text);
-    }
-    .chip.aktiv {
-      background-color: var(--kachel-aktiv);
-      border-color: var(--kachel-aktiv);
-      color: var(--kachel-aktiv-text);
     }
 
     /* ---------- Texte ---------- */
@@ -307,7 +291,8 @@
       font-size: 15px;
       margin: 0 0 4px;
     }
-    .dringend, .klein-link {
+    .dringend,
+    .klein-link {
       background: none;
       border: none;
       color: var(--text-leise);
@@ -380,12 +365,18 @@
   <!-- Hintergrundbild (Fortschritt) -->
   <div id="hintergrund"></div>
 
-  <!-- Design wechseln -->
-  <button class="designknopf" id="designKnopf"></button>
+  <!-- Design auswählen -->
+  <select class="designknopf" id="designWahl">
+    <option value="daemmerung">Dämmerung</option>
+    <option value="wald">Wald</option>
+    <option value="meer">Meer</option>
+    <option value="berge">Berge</option>
+    <option value="nacht">Sternennacht</option>
+  </select>
 
   <!-- Erster Start: Name eingeben -->
   <section class="karte namekarte" id="nameKarte">
-    <h2>Schön, dass du da bist 🌿</h2>
+    <h2>Schön, dass du da bist</h2>
     <p>Wie darf ich dich nennen?</p>
     <div class="eingabe">
       <input type="text" id="nameEingabe" placeholder="Dein Name">
@@ -404,84 +395,84 @@
     <main class="wrapper">
 
       <section class="karte">
-        <h2>🌿 Für mich</h2>
+        <h2>Für mich</h2>
         <div class="kacheln">
-          <button class="kachel" data-bereich="mich"><span class="symbol">💧</span><br>Wasser getrunken</button>
-          <button class="kachel" data-bereich="mich" data-lob="Du bildest dich weiter. Das ist ein Geschenk an dich selbst. 📚"><span class="symbol">📚</span><br>Gelernt</button>
-          <button class="kachel" data-bereich="mich"><span class="symbol">☕</span><br>Pause gemacht</button>
-          <button class="kachel" data-bereich="mich"><span class="symbol">🚶</span><br>Spaziergang</button>
-          <button class="kachel" data-bereich="mich"><span class="symbol">🎵</span><br>Musik gehört</button>
-          <button class="kachel" data-bereich="mich"><span class="symbol">🧴</span><br>Hände eingecremt</button>
+          <button class="kachel" data-bereich="mich">Wasser getrunken</button>
+          <button class="kachel" data-bereich="mich" data-lob="Du bildest dich weiter. Das ist ein Geschenk an dich selbst.">Gelernt</button>
+          <button class="kachel" data-bereich="mich">Pause gemacht</button>
+          <button class="kachel" data-bereich="mich">Spaziergang</button>
+          <button class="kachel" data-bereich="mich">Musik gehört</button>
+          <button class="kachel" data-bereich="mich">Hände eingecremt</button>
         </div>
 
-        <button class="klein-link" id="mehrKnopf">➕ Mehr Ideen</button>
+        <button class="klein-link" id="mehrKnopf">+ Mehr Ideen</button>
 
         <div id="mehrIdeen" style="display: none;">
-          <p class="gruppe">🌱 Ganz klein</p>
+          <p class="gruppe">Ganz klein</p>
           <div class="kacheln">
-            <button class="kachel" data-bereich="mich" data-lob="Auch das zählt. An manchen Tagen ist das das Größte. 🌱"><span class="symbol">🛏️</span><br>Aufgestanden</button>
-            <button class="kachel" data-bereich="mich" data-lob="Auch das zählt. An manchen Tagen ist das das Größte. 🌱"><span class="symbol">🪥</span><br>Zähne geputzt</button>
-            <button class="kachel" data-bereich="mich" data-lob="Auch das zählt. Du sorgst für dich. 🌱"><span class="symbol">🍎</span><br>Etwas gegessen</button>
-            <button class="kachel" data-bereich="mich" data-lob="Frische Luft für dich. Schön! 🌱"><span class="symbol">🪟</span><br>Gelüftet</button>
-            <button class="kachel" data-bereich="mich" data-lob="Auch das zählt. An manchen Tagen ist das das Größte. 🌱"><span class="symbol">👕</span><br>Frisch angezogen</button>
-            <button class="kachel" data-bereich="mich" data-lob="Ein bisschen Licht für dich. 🌱"><span class="symbol">☀️</span><br>Ins Licht geschaut</button>
+            <button class="kachel" data-bereich="mich" data-lob="Auch das zählt. An manchen Tagen ist das das Größte.">Aufgestanden</button>
+            <button class="kachel" data-bereich="mich" data-lob="Auch das zählt. An manchen Tagen ist das das Größte.">Zähne geputzt</button>
+            <button class="kachel" data-bereich="mich" data-lob="Auch das zählt. Du sorgst für dich.">Etwas gegessen</button>
+            <button class="kachel" data-bereich="mich" data-lob="Frische Luft für dich. Schön!">Gelüftet</button>
+            <button class="kachel" data-bereich="mich" data-lob="Auch das zählt. An manchen Tagen ist das das Größte.">Frisch angezogen</button>
+            <button class="kachel" data-bereich="mich" data-lob="Ein bisschen Licht für dich.">Ins Licht geschaut</button>
           </div>
 
-          <p class="gruppe">💛 Mit Herz</p>
+          <p class="gruppe">Mit Herz</p>
           <div class="kacheln">
-            <button class="kachel" data-bereich="mich" data-lob="Verbindung tut gut. Schön! 💛"><span class="symbol">📞</span><br>Jemanden angerufen</button>
-            <button class="kachel" data-bereich="mich" data-lob="Lachen ist Medizin für die Seele. 💛"><span class="symbol">😄</span><br>Gelacht</button>
-            <button class="kachel" data-bereich="mich" data-lob="Nähe tut gut. 💛"><span class="symbol">🤗</span><br>Umarmung</button>
-            <button class="kachel" data-bereich="mich" data-lob="Gut auf dich aufgepasst. 💚"><span class="symbol">🙅</span><br>Nein gesagt</button>
-            <button class="kachel" data-bereich="mich" data-lob="Mutig! Darauf darfst du stolz sein. 🌟"><span class="symbol">🌟</span><br>Etwas Neues gewagt</button>
-            <button class="kachel" data-bereich="mich" data-lob="Danke, dass du ehrlich zu dir bist. Auch heute zählst du. 🤍"><span class="symbol">🌧️</span><br>Heute war schwer</button>
+            <button class="kachel" data-bereich="mich" data-lob="Verbindung tut gut. Schön!">Jemanden angerufen</button>
+            <button class="kachel" data-bereich="mich" data-lob="Lachen ist Medizin für die Seele.">Gelacht</button>
+            <button class="kachel" data-bereich="mich" data-lob="Nähe tut gut.">Umarmung</button>
+            <button class="kachel" data-bereich="mich" data-lob="Gut auf dich aufgepasst.">Nein gesagt</button>
+            <button class="kachel" data-bereich="mich" data-lob="Mutig! Darauf darfst du stolz sein.">Etwas Neues gewagt</button>
+            <button class="kachel" data-bereich="mich" data-lob="Danke, dass du ehrlich zu dir bist. Auch heute zählst du.">Heute war schwer</button>
           </div>
 
-          <p class="gruppe">🧠 Körper &amp; Kopf</p>
+          <p class="gruppe">Körper &amp; Kopf</p>
           <div class="kacheln">
-            <button class="kachel" data-bereich="mich" data-lob="Dein Körper sagt Danke. 🌿"><span class="symbol">🙆</span><br>Schultern gekreist</button>
-            <button class="kachel" data-bereich="mich" data-lob="Lesen nährt den Kopf. Schön! 📖"><span class="symbol">📖</span><br>Gelesen</button>
-            <button class="kachel" data-bereich="mich" data-lob="Jedes Wort bringt dich weiter. 🌍"><span class="symbol">🗣️</span><br>Sprache geübt</button>
-            <button class="kachel" data-bereich="mich" data-lob="Aha-Moment! Darauf darfst du stolz sein. 💡"><span class="symbol">💡</span><br>Etwas Neues verstanden</button>
-            <button class="kachel" data-bereich="mich" data-lob="Beweglich bleiben tut gut. 🌿"><span class="symbol">🤸</span><br>Gedehnt</button>
-            <button class="kachel" data-bereich="mich" data-lob="Einatmen, ausatmen. Schön, dass du dir den Moment nimmst. 🌬️"><span class="symbol">🌬️</span><br>Tief durchgeatmet</button>
+            <button class="kachel" data-bereich="mich" data-lob="Dein Körper sagt Danke.">Schultern gekreist</button>
+            <button class="kachel" data-bereich="mich" data-lob="Lesen nährt den Kopf. Schön!">Gelesen</button>
+            <button class="kachel" data-bereich="mich" data-lob="Jedes Wort bringt dich weiter.">Sprache geübt</button>
+            <button class="kachel" data-bereich="mich" data-lob="Aha-Moment! Darauf darfst du stolz sein.">Etwas Neues verstanden</button>
+            <button class="kachel" data-bereich="mich" data-lob="Beweglich bleiben tut gut.">Gedehnt</button>
+            <button class="kachel" data-bereich="mich" data-lob="Einatmen, ausatmen. Schön, dass du dir den Moment nimmst.">Tief durchgeatmet</button>
           </div>
         </div>
       </section>
 
       <section class="karte">
-        <h2>🤝 Für andere &amp; drumherum</h2>
+        <h2>Für andere &amp; drumherum</h2>
         <div class="kacheln">
-          <button class="kachel" data-bereich="andere"><span class="symbol">🍳</span><br>Gekocht</button>
-          <button class="kachel" data-bereich="andere"><span class="symbol">🛒</span><br>Eingekauft</button>
-          <button class="kachel" data-bereich="andere"><span class="symbol">👧</span><br>Kinder versorgt</button>
-          <button class="kachel" data-bereich="andere"><span class="symbol">🧺</span><br>Wäsche gemacht</button>
-          <button class="kachel" data-bereich="andere"><span class="symbol">💼</span><br>Gearbeitet</button>
-          <button class="kachel" data-bereich="andere"><span class="symbol">🤝</span><br>Jemandem geholfen</button>
+          <button class="kachel" data-bereich="andere">Gekocht</button>
+          <button class="kachel" data-bereich="andere">Eingekauft</button>
+          <button class="kachel" data-bereich="andere">Kinder versorgt</button>
+          <button class="kachel" data-bereich="andere">Wäsche gemacht</button>
+          <button class="kachel" data-bereich="andere">Gearbeitet</button>
+          <button class="kachel" data-bereich="andere">Jemandem geholfen</button>
         </div>
 
         <div class="fuerwen">
           <p>Für wen? (freiwillig)</p>
-          <div class="chips">
-            <button class="chip" data-wer="Familie">👨‍👩‍👧 Familie</button>
-            <button class="chip" data-wer="Kinder">🧒 Kinder</button>
-            <button class="chip" data-wer="Eltern">👵 Eltern</button>
-            <button class="chip" data-wer="Freunde">👫 Freunde</button>
-            <button class="chip" data-wer="Fremde">🌍 Fremde Menschen</button>
+          <div class="kacheln">
+            <button class="chip" data-wer="Familie">Familie</button>
+            <button class="chip" data-wer="Kinder">Kinder</button>
+            <button class="chip" data-wer="Eltern">Eltern</button>
+            <button class="chip" data-wer="Freunde">Freunde</button>
+            <button class="chip" data-wer="Fremde">Fremde Menschen</button>
           </div>
         </div>
       </section>
 
       <section class="karte">
-        <h2>💚 Dein Tag</h2>
+        <h2>Dein Tag</h2>
         <p class="lob" id="lob"></p>
         <p class="rueckblick-text" id="rueckblick"></p>
         <p class="zaehler">Mit jedem Schritt bekommt dein Bild mehr Farbe.</p>
       </section>
 
       <section class="karte">
-        <h2>📝 Meine To-dos</h2>
-        <p class="hinweis" id="hinweis">🔒 Tu zuerst etwas für dich, dann öffnet sich deine Liste.</p>
+        <h2>Meine To-dos</h2>
+        <p class="hinweis" id="hinweis">Tu zuerst etwas für dich, dann öffnet sich deine Liste.</p>
         <button class="dringend" id="dringend">Heute ist es dringend</button>
 
         <div class="gesperrt" id="todoBereich">
@@ -521,7 +512,6 @@
       if (!gespeichert) {
         gespeichert = { name: "", datum: heute(), mich: [], andere: [], fuerWen: [], todos: [], frei: false, design: "daemmerung" };
       }
-
       if (!gespeichert.fuerWen) {
         gespeichert.fuerWen = [];
       }
@@ -552,20 +542,18 @@
     let daten = laden();
 
     // ---------- Teil 2: Design wechseln ----------
-    const designKnopf = document.getElementById("designKnopf");
+    const designWahl = document.getElementById("designWahl");
 
     function designAnwenden() {
-      if (daten.design === "wald") {
-        document.body.classList.add("wald");
-        designKnopf.textContent = "🌙 Dämmerung";
-      } else {
-        document.body.classList.remove("wald");
-        designKnopf.textContent = "🌲 Wald";
+      document.body.classList.remove("wald", "meer", "berge", "nacht");
+      if (daten.design !== "daemmerung") {
+        document.body.classList.add(daten.design);
       }
+      designWahl.value = daten.design;
     }
 
-    designKnopf.addEventListener("click", function () {
-      daten.design = daten.design === "wald" ? "daemmerung" : "wald";
+    designWahl.addEventListener("change", function () {
+      daten.design = designWahl.value;
       speichern();
       designAnwenden();
     });
@@ -631,7 +619,7 @@
 
           if (kachel.classList.contains("erledigt")) {
             daten[bereich].push(nummer);
-            lob.textContent = kachel.dataset.lob || "Das hast du geschafft! 🌿";
+            lob.textContent = kachel.dataset.lob || "Das hast du geschafft!";
           } else {
             daten[bereich] = daten[bereich].filter(function (n) { return n !== nummer; });
             lob.textContent = "";
@@ -653,7 +641,7 @@
     mehrKnopf.addEventListener("click", function () {
       const offen = mehrIdeen.style.display === "block";
       mehrIdeen.style.display = offen ? "none" : "block";
-      mehrKnopf.textContent = offen ? "➕ Mehr Ideen" : "➖ Weniger anzeigen";
+      mehrKnopf.textContent = offen ? "+ Mehr Ideen" : "– Weniger anzeigen";
     });
 
     // ---------- Teil 5: Für wen? ----------
@@ -684,7 +672,7 @@
 
         if (chip.classList.contains("aktiv")) {
           daten.fuerWen.push(wer);
-          lob.textContent = "Schön, dass du für andere da bist. 💚";
+          lob.textContent = "Schön, dass du für andere da bist.";
         } else {
           daten.fuerWen = daten.fuerWen.filter(function (w) { return w !== wer; });
           lob.textContent = "";
@@ -720,11 +708,11 @@
       if (fuerMich === 0 && fuerAndere === 0) {
         text = "Tippe an, was du heute getan hast. Jeder kleine Schritt zählt.";
       } else if (fuerMich > 0 && fuerAndere > 0) {
-        text = "Du hast heute " + dinge + " für andere geschafft und " + mal + " an dich gedacht. Das ist viel. Sei stolz auf dich! 💚";
+        text = "Du hast heute " + dinge + " für andere geschafft und " + mal + " an dich gedacht. Das ist viel. Sei stolz auf dich!";
       } else if (fuerAndere > 0) {
-        text = "Du hast heute " + dinge + " für andere geschafft. Du hast viel getragen, und das zählt. 💚";
+        text = "Du hast heute " + dinge + " für andere geschafft. Du hast viel getragen, und das zählt.";
       } else {
-        text = "Du hast heute " + mal + " an dich gedacht. Schön, dass du für dich da bist. 🌿";
+        text = "Du hast heute " + mal + " an dich gedacht. Schön, dass du für dich da bist.";
       }
 
       if (daten.fuerWen.length > 0) {
@@ -779,7 +767,7 @@
 
         haken.addEventListener("change", function () {
           aufgabe.erledigt = haken.checked;
-          todoLob.textContent = haken.checked ? "Das hast du geschafft! ✅" : "";
+          todoLob.textContent = haken.checked ? "Das hast du geschafft!" : "";
           speichern();
           todosAnzeigen();
           aktualisieren();
@@ -800,7 +788,7 @@
         return;
       }
       if (daten.todos.length >= 5) {
-        todoLob.textContent = "Fünf Aufgaben reichen für heute. Das ist okay so. 💚";
+        todoLob.textContent = "Fünf Aufgaben reichen für heute. Das ist okay so.";
         return;
       }
       daten.todos.push({ text: text, erledigt: false });
