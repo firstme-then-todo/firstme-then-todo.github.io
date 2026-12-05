@@ -102,12 +102,23 @@ KI kann heute vieles: Fragen beantworten, motivieren, sogar loben. Trotzdem erse
 26. Zweisprachig (Deutsch/Englisch) mit Übersetzungsliste
 27. Eigenes Foto vom Gerät als Hintergrund (verkleinert, nur lokal gespeichert)
 28. Hintergrund-Auswahl aufgeräumt (eigene Fotos, eigenes Foto, Dämmerung, Sternenhimmel); „Herbstallee“ entfernt; „Gezockt“ ersetzt durch „Ein Spiel gespielt“
+29. Dankbarkeit: Zusätzlich zum Textfeld gibt es anklickbare Kacheln (z. B. Familie, Gesundheit, Freunde, Sonne, Ruhe), damit man nicht immer schreiben muss.
+30. Eigene Reihenfolge: Über „↕ Reihenfolge ändern“ kann jede Person ihre Kacheln selbst sortieren. Die Reihenfolge wird gespeichert, und es gibt keine automatische Sortierung, die Druck erzeugt.
+31. „Hilfe & Notruf“ im Fußbereich: kostenlose Nummern (112, Telefonseelsorge, Nummer gegen Kummer, Elterntelefon) und der Hinweis, dass die App keine Therapie und keine ärztliche Beratung ersetzt.
+32. Akku-Anzeige „Dein Akku“: Sie füllt sich mit jedem Moment für mich (nach 5 Momenten 100 %), dazu ein motivierender Text. So wird der Nutzen der App greifbarer.
+33. Wochen-Bilanz „Deine Top 3 diese Woche“ unter der Wochentabelle: zeigt, was ich in den letzten 7 Tagen am häufigsten angetippt habe.
+34. Angetippte Kacheln leuchten kurz auf, damit man sieht, dass etwas passiert.
+35. Foto „Abend am Meer“ aus der Auswahl entfernt.
+36. Fehlersuche: Durch das Einfügen ganzer Dateien waren ältere Ergänzungen (Hilfe & Notruf, eigene Reihenfolge) verloren gegangen, außerdem verhinderte ein doppeltes Anführungszeichen, dass die Seite lädt. Mit KI gefunden und behoben.
+37. Controller-Emoji bei „Ein Spiel gespielt 🎮“ ergänzt.
+38. Texte angepasst: „Für andere & die Welt“ statt „drumherum“, „Mitmenschen“ statt „Fremde Menschen“.
+39. Im Fußbereich Name und Bildnachweis ergänzt: „Alle Fotos: © Rabiye Saygili (eigene Aufnahmen)“ und „© 2026 Rabiye Saygili · Studienprojekt TH Mannheim · Open Source (GPLv3)“.
 
 ---
 
 ## Verwendete Prompts (Claude, sinngemäß)
 
-1. „Ich möchte eine App entwickeln, in der man notieren kann, was man für sich getan hat – Selbstliebe, Me-Time, trotzdem Aufgaben und Haushalt schaffen. Wie erstelle ich eine Webseite und wie gehe ich vor?“
+1. „Ich möchte eine Webseite entwickeln, in der man notieren kann, was man für sich getan hat – Selbstliebe, Me-Time, und auch to dos erstellt und trotzdem Aufgaben und Haushalt zu schaffen. Wie erstelle ich eine Webseite und wie gehe ich vor?“ z.B. soll die Seite helfen, dass man auch sieht, dass kleine Schritte sichtbar und wertvoll sind. 
 2. „Die Achtsamkeit soll im Vordergrund stehen.“
 3. „Die App soll so simpel sein, dass jeder sie bedienen kann, auch ältere Menschen und auch Menschen, die sich mit Technik nicht auskennen.“
 4. „Bevor man die To-do-Liste macht, soll man erst etwas für sich tun.“
