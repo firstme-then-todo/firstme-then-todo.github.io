@@ -17,17 +17,22 @@
     }
     header h1 {
       color: #5a7d5a;
-      font-size: 28px;
+      font-size: 26px;
       margin: 8px 0 4px;
     }
-    .slogan {
+    .begruessung {
+      font-size: 20px;
+      margin: 4px 0 2px;
+    }
+    .moment {
       color: #777;
+      font-size: 14px;
       margin: 0 0 16px;
     }
     .wrapper {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
+      gap: 16px;
       max-width: 900px;
       margin: 0 auto;
     }
@@ -39,13 +44,17 @@
     .karte {
       background-color: rgba(255, 255, 255, 0.75);
       border-radius: 20px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
     }
     .karte h2 {
       color: #5a7d5a;
-      font-size: 19px;
-      margin: 0 0 14px;
+      font-size: 18px;
+      margin: 0 0 12px;
+    }
+    .namekarte {
+      max-width: 400px;
+      margin: 40px auto;
     }
     .kacheln {
       display: grid;
@@ -55,7 +64,7 @@
     .kachel {
       border: none;
       border-radius: 14px;
-      padding: 12px 6px;
+      padding: 10px 6px;
       font-size: 14px;
       line-height: 1.5;
       cursor: pointer;
@@ -71,6 +80,9 @@
       background-color: #5a7d5a;
       color: white;
     }
+    .kachel.erledigt::after {
+      content: " ✓";
+    }
     .symbol {
       font-size: 22px;
     }
@@ -78,7 +90,11 @@
       font-size: 16px;
       color: #5a7d5a;
       min-height: 22px;
-      margin: 12px 0 4px;
+      margin: 6px 0;
+    }
+    .rueckblick-text {
+      font-size: 17px;
+      line-height: 1.5;
     }
     .zaehler {
       font-size: 14px;
@@ -89,7 +105,7 @@
       font-size: 15px;
       margin: 0 0 4px;
     }
-    .dringend {
+    .dringend, .klein-link {
       background: none;
       border: none;
       color: #777;
@@ -114,7 +130,7 @@
       border-radius: 12px;
     }
     .eingabe button {
-      font-size: 20px;
+      font-size: 18px;
       background-color: #5a7d5a;
       color: white;
       border: none;
@@ -144,77 +160,238 @@
       text-decoration: line-through;
       color: #999;
     }
+    footer {
+      margin-top: 16px;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>🌿 First me, then To-do</h1>
-    <p class="slogan">Erst ich, dann die Aufgaben.</p>
-  </header>
 
-  <main class="wrapper">
+  <!-- Erster Start: Name eingeben -->
+  <section class="karte namekarte" id="nameKarte">
+    <h2>Schön, dass du da bist 🌿</h2>
+    <p>Wie darf ich dich nennen?</p>
+    <div class="eingabe">
+      <input type="text" id="nameEingabe" placeholder="Dein Name">
+      <button id="nameOk">OK</button>
+    </div>
+  </section>
 
-    <section class="karte">
-      <h2>Was hast du heute für dich getan?</h2>
-      <div class="kacheln">
-        <button class="kachel"><span class="symbol">💧</span><br>Wasser getrunken</button>
-        <button class="kachel"><span class="symbol">🙆</span><br>Schultern gekreist</button>
-        <button class="kachel"><span class="symbol">☕</span><br>Pause gemacht</button>
-        <button class="kachel"><span class="symbol">🚶</span><br>Spaziergang</button>
-        <button class="kachel"><span class="symbol">🎵</span><br>Musik gehört</button>
-        <button class="kachel"><span class="symbol">🧴</span><br>Hände eingecremt</button>
-      </div>
-      <p class="lob" id="lob"></p>
-      <p class="zaehler" id="zaehler">Heute schon 0 Mal an dich gedacht</p>
-    </section>
+  <!-- Die eigentliche App -->
+  <div id="app">
+    <header>
+      <h1>🌿 First me, then To-do</h1>
+      <p class="begruessung" id="begruessung"></p>
+      <p class="moment">Dass du gerade hier bist, ist schon ein Moment für dich.</p>
+    </header>
 
-    <section class="karte">
-      <h2>Meine To-dos</h2>
-      <p class="hinweis" id="hinweis">🔒 Tu zuerst etwas für dich, dann öffnet sich deine Liste.</p>
-      <button class="dringend" id="dringend">Heute ist es dringend</button>
+    <main class="wrapper">
 
-      <div class="gesperrt" id="todoBereich">
-        <div class="eingabe">
-          <input type="text" id="todoEingabe" placeholder="Neue Aufgabe ...">
-          <button id="hinzufuegen">+</button>
+      <section class="karte">
+        <h2>🌿 Für mich</h2>
+        <div class="kacheln">
+          <button class="kachel" data-bereich="mich"><span class="symbol">💧</span><br>Wasser getrunken</button>
+          <button class="kachel" data-bereich="mich"><span class="symbol">🙆</span><br>Schultern gekreist</button>
+          <button class="kachel" data-bereich="mich"><span class="symbol">☕</span><br>Pause gemacht</button>
+          <button class="kachel" data-bereich="mich"><span class="symbol">🚶</span><br>Spaziergang</button>
+          <button class="kachel" data-bereich="mich"><span class="symbol">🎵</span><br>Musik gehört</button>
+          <button class="kachel" data-bereich="mich"><span class="symbol">🧴</span><br>Hände eingecremt</button>
         </div>
-        <ul id="todoListe"></ul>
-        <p class="lob" id="todoLob"></p>
-        <p class="zaehler" id="todoZaehler">Heute schon 0 Aufgaben erledigt</p>
-      </div>
-    </section>
+      </section>
 
-  </main>
+      <section class="karte">
+        <h2>🤝 Für andere &amp; drumherum</h2>
+        <div class="kacheln">
+          <button class="kachel" data-bereich="andere"><span class="symbol">🍳</span><br>Gekocht</button>
+          <button class="kachel" data-bereich="andere"><span class="symbol">🛒</span><br>Eingekauft</button>
+          <button class="kachel" data-bereich="andere"><span class="symbol">👧</span><br>Kinder versorgt</button>
+          <button class="kachel" data-bereich="andere"><span class="symbol">🧺</span><br>Wäsche gemacht</button>
+          <button class="kachel" data-bereich="andere"><span class="symbol">💼</span><br>Gearbeitet / gelernt</button>
+          <button class="kachel" data-bereich="andere"><span class="symbol">🤝</span><br>Jemandem geholfen</button>
+        </div>
+      </section>
+
+      <section class="karte">
+        <h2>💚 Dein Tag</h2>
+        <p class="lob" id="lob"></p>
+        <p class="rueckblick-text" id="rueckblick"></p>
+      </section>
+
+      <section class="karte">
+        <h2>📝 Meine To-dos</h2>
+        <p class="hinweis" id="hinweis">🔒 Tu zuerst etwas für dich, dann öffnet sich deine Liste.</p>
+        <button class="dringend" id="dringend">Heute ist es dringend</button>
+
+        <div class="gesperrt" id="todoBereich">
+          <div class="eingabe">
+            <input type="text" id="todoEingabe" placeholder="Neue Aufgabe ...">
+            <button id="hinzufuegen">+</button>
+          </div>
+          <ul id="todoListe"></ul>
+          <p class="lob" id="todoLob"></p>
+          <p class="zaehler" id="todoZaehler"></p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <button class="klein-link" id="nameAendern">Namen ändern</button>
+    </footer>
+  </div>
 
   <script>
-    // ---------- Teil 1: Achtsamkeit ----------
-    const kacheln = document.querySelectorAll(".kachel");
-    const lob = document.getElementById("lob");
-    const zaehler = document.getElementById("zaehler");
+    // ---------- Teil 1: Speichern und Laden ----------
+    const SPEICHER = "firstMeThenTodo";
 
-    kacheln.forEach(function (kachel) {
-      kachel.addEventListener("click", function () {
-        kachel.classList.toggle("erledigt");
+    function heute() {
+      return new Date().toLocaleDateString("de-DE");
+    }
 
-        if (kachel.classList.contains("erledigt")) {
-          lob.textContent = "Das hast du geschafft! 🌿";
-        } else {
-          lob.textContent = "";
-        }
+    function laden() {
+      let gespeichert = null;
+      try {
+        gespeichert = JSON.parse(localStorage.getItem(SPEICHER));
+      } catch (fehler) {
+        gespeichert = null;
+      }
 
-        const anzahl = document.querySelectorAll(".kachel.erledigt").length;
-        zaehler.textContent = "Heute schon " + anzahl + " Mal an dich gedacht";
+      if (!gespeichert) {
+        gespeichert = { name: "", datum: heute(), mich: [], andere: [], todos: [], frei: false };
+      }
 
-        if (anzahl > 0) {
-          listeFreischalten();
-        }
-      });
+      // Neuer Tag: Kacheln frisch, offene To-dos bleiben
+      if (gespeichert.datum !== heute()) {
+        gespeichert.datum = heute();
+        gespeichert.mich = [];
+        gespeichert.andere = [];
+        gespeichert.frei = false;
+        gespeichert.todos = gespeichert.todos.filter(function (t) { return !t.erledigt; });
+      }
+      return gespeichert;
+    }
+
+    function speichern() {
+      try {
+        localStorage.setItem(SPEICHER, JSON.stringify(daten));
+      } catch (fehler) {
+        // Speichern nicht möglich (z. B. privater Modus) – App läuft trotzdem
+      }
+    }
+
+    let daten = laden();
+
+    // ---------- Teil 2: Name und Begrüßung ----------
+    const nameKarte = document.getElementById("nameKarte");
+    const nameEingabe = document.getElementById("nameEingabe");
+    const nameOk = document.getElementById("nameOk");
+    const app = document.getElementById("app");
+    const begruessungText = document.getElementById("begruessung");
+
+    function begruessen() {
+      const stunde = new Date().getHours();
+      let gruss;
+      if (stunde < 11) {
+        gruss = "Guten Morgen";
+      } else if (stunde < 17) {
+        gruss = "Hallo";
+      } else if (stunde < 22) {
+        gruss = "Guten Abend";
+      } else {
+        gruss = "Schön, dass du noch da bist";
+      }
+      begruessungText.textContent = gruss + ", " + daten.name + " 🌿";
+    }
+
+    function nameSpeichern() {
+      const name = nameEingabe.value.trim();
+      if (name === "") {
+        return;
+      }
+      daten.name = name;
+      speichern();
+      starten();
+    }
+
+    nameOk.addEventListener("click", nameSpeichern);
+    nameEingabe.addEventListener("keydown", function (ereignis) {
+      if (ereignis.key === "Enter") {
+        nameSpeichern();
+      }
     });
 
-    // ---------- Teil 2: To-do-Liste freischalten ----------
+    document.getElementById("nameAendern").addEventListener("click", function () {
+      daten.name = "";
+      speichern();
+      starten();
+    });
+
+    // ---------- Teil 3: Kacheln ----------
+    const lob = document.getElementById("lob");
+
+    function kachelnEinrichten(bereich) {
+      const liste = document.querySelectorAll('.kachel[data-bereich="' + bereich + '"]');
+
+      liste.forEach(function (kachel, nummer) {
+        if (daten[bereich].includes(nummer)) {
+          kachel.classList.add("erledigt");
+        }
+
+        kachel.addEventListener("click", function () {
+          kachel.classList.toggle("erledigt");
+
+          if (kachel.classList.contains("erledigt")) {
+            daten[bereich].push(nummer);
+            lob.textContent = "Das hast du geschafft! 🌿";
+          } else {
+            daten[bereich] = daten[bereich].filter(function (n) { return n !== nummer; });
+            lob.textContent = "";
+          }
+
+          if (bereich === "mich") {
+            daten.frei = true;
+          }
+          speichern();
+          aktualisieren();
+        });
+      });
+    }
+
+    // ---------- Teil 4: Rückblick ----------
+    const rueckblick = document.getElementById("rueckblick");
+
+    function aktualisieren() {
+      const fuerMich = daten.mich.length;
+      const erledigteTodos = daten.todos.filter(function (t) { return t.erledigt; }).length;
+      const fuerAndere = daten.andere.length + erledigteTodos;
+
+      const mal = fuerMich === 1 ? "einmal" : fuerMich + " Mal";
+      const dinge = fuerAndere === 1 ? "eine Sache" : fuerAndere + " Dinge";
+
+      if (fuerMich === 0 && fuerAndere === 0) {
+        rueckblick.textContent = "Tippe an, was du heute getan hast. Jeder kleine Schritt zählt.";
+      } else if (fuerMich > 0 && fuerAndere > 0) {
+        rueckblick.textContent = "Du hast heute " + dinge + " für andere geschafft und " + mal + " an dich gedacht. Das ist viel. Sei stolz auf dich! 💚";
+      } else if (fuerAndere > 0) {
+        rueckblick.textContent = "Du hast heute " + dinge + " für andere geschafft. Du hast viel getragen, und das zählt. 💚";
+      } else {
+        rueckblick.textContent = "Du hast heute " + mal + " an dich gedacht. Schön, dass du für dich da bist. 🌿";
+      }
+
+      if (daten.frei) {
+        listeFreischalten();
+      }
+    }
+
+    // ---------- Teil 5: To-do-Liste ----------
     const hinweis = document.getElementById("hinweis");
     const dringend = document.getElementById("dringend");
     const todoBereich = document.getElementById("todoBereich");
+    const todoEingabe = document.getElementById("todoEingabe");
+    const hinzufuegen = document.getElementById("hinzufuegen");
+    const todoListe = document.getElementById("todoListe");
+    const todoLob = document.getElementById("todoLob");
+    const todoZaehler = document.getElementById("todoZaehler");
 
     function listeFreischalten() {
       todoBereich.classList.remove("gesperrt");
@@ -222,58 +399,84 @@
       dringend.style.display = "none";
     }
 
-    dringend.addEventListener("click", listeFreischalten);
+    dringend.addEventListener("click", function () {
+      daten.frei = true;
+      speichern();
+      listeFreischalten();
+    });
 
-    // ---------- Teil 3: Aufgaben hinzufügen und abhaken ----------
-    const todoEingabe = document.getElementById("todoEingabe");
-    const hinzufuegen = document.getElementById("hinzufuegen");
-    const todoListe = document.getElementById("todoListe");
-    const todoLob = document.getElementById("todoLob");
-    const todoZaehler = document.getElementById("todoZaehler");
+    function todosAnzeigen() {
+      todoListe.innerHTML = "";
+
+      daten.todos.forEach(function (aufgabe) {
+        const eintrag = document.createElement("li");
+        const haken = document.createElement("input");
+        haken.type = "checkbox";
+        haken.checked = aufgabe.erledigt;
+        const beschriftung = document.createElement("span");
+        beschriftung.textContent = aufgabe.text;
+
+        if (aufgabe.erledigt) {
+          eintrag.classList.add("abgehakt");
+        }
+
+        haken.addEventListener("change", function () {
+          aufgabe.erledigt = haken.checked;
+          todoLob.textContent = haken.checked ? "Das hast du geschafft! ✅" : "";
+          speichern();
+          todosAnzeigen();
+          aktualisieren();
+        });
+
+        eintrag.appendChild(haken);
+        eintrag.appendChild(beschriftung);
+        todoListe.appendChild(eintrag);
+      });
+
+      const erledigt = daten.todos.filter(function (t) { return t.erledigt; }).length;
+      todoZaehler.textContent = "Heute schon " + erledigt + " Aufgaben erledigt";
+    }
 
     function aufgabeHinzufuegen() {
       const text = todoEingabe.value.trim();
       if (text === "") {
         return;
       }
-
-      if (todoListe.children.length >= 5) {
+      if (daten.todos.length >= 5) {
         todoLob.textContent = "Fünf Aufgaben reichen für heute. Das ist okay so. 💚";
         return;
       }
-
-      const eintrag = document.createElement("li");
-      const haken = document.createElement("input");
-      haken.type = "checkbox";
-      const beschriftung = document.createElement("span");
-      beschriftung.textContent = text;
-
-      eintrag.appendChild(haken);
-      eintrag.appendChild(beschriftung);
-      todoListe.appendChild(eintrag);
+      daten.todos.push({ text: text, erledigt: false });
       todoEingabe.value = "";
-
-      haken.addEventListener("change", function () {
-        eintrag.classList.toggle("abgehakt", haken.checked);
-
-        if (haken.checked) {
-          todoLob.textContent = "Das hast du geschafft! ✅";
-        } else {
-          todoLob.textContent = "";
-        }
-
-        const erledigt = document.querySelectorAll("li.abgehakt").length;
-        todoZaehler.textContent = "Heute schon " + erledigt + " Aufgaben erledigt";
-      });
+      speichern();
+      todosAnzeigen();
     }
 
     hinzufuegen.addEventListener("click", aufgabeHinzufuegen);
-
     todoEingabe.addEventListener("keydown", function (ereignis) {
       if (ereignis.key === "Enter") {
         aufgabeHinzufuegen();
       }
     });
+
+    // ---------- Teil 6: Start ----------
+    function starten() {
+      if (daten.name === "") {
+        nameKarte.style.display = "block";
+        app.style.display = "none";
+        nameEingabe.value = "";
+      } else {
+        nameKarte.style.display = "none";
+        app.style.display = "block";
+        begruessen();
+        todosAnzeigen();
+        aktualisieren();
+      }
+    }
+
+    kachelnEinrichten("mich");
+    kachelnEinrichten("andere");
+    starten();
   </script>
 </body>
 </html>
