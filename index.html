@@ -20,8 +20,6 @@
       --kachel-aktiv-text: #1d2333;
       --eingabe: rgba(255, 255, 255, 0.1);
     }
-
-    /* ---------- Design "Wald" ---------- */
     body.wald {
       --seite: #2c4d42;
       --karte: rgba(250, 246, 238, 0.82);
@@ -36,8 +34,6 @@
       --kachel-aktiv-text: #ffffff;
       --eingabe: #ffffff;
     }
-
-    /* ---------- Design "Meer" ---------- */
     body.meer {
       --seite: #1d4e5f;
       --karte: rgba(248, 245, 238, 0.8);
@@ -52,8 +48,6 @@
       --kachel-aktiv-text: #ffffff;
       --eingabe: #ffffff;
     }
-
-    /* ---------- Design "Berge" ---------- */
     body.berge {
       --seite: #3a4552;
       --karte: rgba(245, 246, 248, 0.82);
@@ -68,8 +62,6 @@
       --kachel-aktiv-text: #ffffff;
       --eingabe: #ffffff;
     }
-
-    /* ---------- Design "Sternennacht" ---------- */
     body.nacht {
       --seite: #0b1020;
       --karte: rgba(15, 20, 40, 0.6);
@@ -184,6 +176,13 @@
       margin: 4px 0 2px;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
     }
+    .datumzeit {
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      color: var(--text-leise);
+      margin: 2px 0 4px;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+    }
     .moment {
       color: var(--text-leise);
       font-size: 14px;
@@ -191,7 +190,7 @@
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
     }
 
-    /* ---------- Layout: wichtig = groß, Rest = kleiner ---------- */
+    /* ---------- Layout ---------- */
     .wrapper {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -204,7 +203,7 @@
     .bereich-tag    { grid-column: span 2; }
     .bereich-andere { grid-column: span 3; }
     .bereich-todo   { grid-column: span 3; }
-
+    .bereich-woche  { grid-column: span 6; }
     @media (max-width: 700px) {
       .wrapper {
         grid-template-columns: 1fr;
@@ -212,12 +211,16 @@
       .bereich-mich,
       .bereich-tag,
       .bereich-andere,
-      .bereich-todo {
+      .bereich-todo,
+      .bereich-woche {
         grid-column: auto;
       }
     }
 
+    /* ---------- Karten ---------- */
     .karte {
+      position: relative;
+      overflow: hidden;
       background-color: var(--karte);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -226,29 +229,37 @@
       padding: 18px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
     }
+    .karte > * {
+      position: relative;
+    }
     .karte h2 {
       color: var(--titel);
       font-size: 17px;
       font-weight: 600;
       margin: 0 0 12px;
     }
-
-    /* Große Karten: Für mich + Dein Tag */
     .karte.gross {
       padding: 24px;
     }
     .karte.gross h2 {
       font-size: 21px;
+      margin-bottom: 4px;
     }
     .karte.gross .kachel {
       font-size: 14px;
       padding: 8px 15px;
     }
+    .unterzeile {
+      font-size: 14px;
+      color: var(--text-leise);
+      margin: 0 0 14px;
+    }
+    .bereich-tag h2 {
+      margin-bottom: 12px;
+    }
     .bereich-tag .rueckblick-text {
       font-size: 19px;
     }
-
-    /* Kleine Karten: Für andere + To-dos */
     .karte.klein {
       padding: 14px;
       border-radius: 18px;
@@ -274,17 +285,118 @@
       font-size: 13px;
     }
 
-    .namekarte {
-      max-width: 400px;
-      margin: 60px auto;
+    /* Natur-Akzente: gezeichnete Zweige */
+    .karte::before {
+      content: "";
+      position: absolute;
+      right: -12px;
+      bottom: -12px;
+      width: 150px;
+      height: 150px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M8 112 C40 84 72 58 112 8' fill='none' stroke='%239db58f' stroke-width='2' stroke-linecap='round'/%3E%3Cg fill='%239db58f'%3E%3Cellipse cx='30' cy='86' rx='13' ry='5' transform='rotate(-70 30 86)'/%3E%3Cellipse cx='42' cy='92' rx='13' ry='5' transform='rotate(15 42 92)'/%3E%3Cellipse cx='52' cy='62' rx='12' ry='4.5' transform='rotate(-75 52 62)'/%3E%3Cellipse cx='64' cy='70' rx='12' ry='4.5' transform='rotate(10 64 70)'/%3E%3Cellipse cx='76' cy='40' rx='10' ry='4' transform='rotate(-80 76 40)'/%3E%3Cellipse cx='87' cy='47' rx='10' ry='4' transform='rotate(5 87 47)'/%3E%3Cellipse cx='104' cy='18' rx='8' ry='3.5' transform='rotate(-45 104 18)'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .bereich-tag::before {
+      right: auto;
+      bottom: auto;
+      left: -12px;
+      top: -12px;
+      transform: rotate(180deg);
+    }
+    .karte.klein::before {
+      width: 110px;
+      height: 110px;
+      opacity: 0.28;
     }
 
-    /* ---------- Kacheln (schlanke Pillen) ---------- */
+    /* ---------- Willkommensbildschirm ---------- */
+    .willkommen {
+      max-width: 560px;
+      margin: 30px auto;
+      padding: 28px;
+    }
+    .willkommen h2 {
+      font-size: 23px;
+    }
+    .intro {
+      font-size: 16px;
+      line-height: 1.6;
+      font-weight: 300;
+      margin: 0 0 18px;
+    }
+    .schritte {
+      text-align: left;
+      max-width: 400px;
+      margin: 0 auto 16px;
+    }
+    .schritt {
+      font-size: 15px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--kachel-rand);
+    }
+    .privat {
+      font-size: 13px;
+      color: var(--text-leise);
+      margin: 0 0 22px;
+    }
+    .frage {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--titel);
+      margin: 18px 0 8px;
+    }
+    .frage span {
+      font-weight: 300;
+      color: var(--text-leise);
+    }
+    .bildwahl {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+      gap: 8px;
+    }
+    .thumb {
+      height: 64px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      background-size: cover;
+      background-position: center;
+      color: #ffffff;
+      font-size: 11px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 4px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      cursor: pointer;
+    }
+    .thumb.aktiv {
+      border-color: var(--akzent);
+      box-shadow: 0 0 0 2px var(--akzent);
+    }
+    .los {
+      margin-top: 24px;
+      font-size: 17px;
+      padding: 12px 34px;
+      border: none;
+      border-radius: 30px;
+      background-color: var(--kachel-aktiv);
+      color: var(--kachel-aktiv-text);
+      cursor: pointer;
+    }
+
+    /* ---------- Pillen ---------- */
     .kacheln {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       justify-content: center;
+    }
+    .kacheln:empty {
+      display: none;
+    }
+    .eigene-liste {
+      margin-bottom: 6px;
     }
     .kachel,
     .chip {
@@ -301,6 +413,9 @@
     .chip:hover {
       transform: translateY(-1px);
     }
+    .kachel.eigene {
+      border-color: var(--akzent);
+    }
     .kachel.erledigt,
     .chip.aktiv {
       background-color: var(--kachel-aktiv);
@@ -310,6 +425,30 @@
     .kachel.erledigt::after {
       content: " ✓";
     }
+    .bereich-mich .kachel::before,
+    .bereich-andere .kachel::before {
+      margin-right: 5px;
+      font-size: 0.9em;
+      opacity: 0.75;
+    }
+    .bereich-mich .kachel::before {
+      content: "🌿";
+    }
+    .bereich-andere .kachel::before {
+      content: "🍃";
+    }
+    .bereich-mich .kachel.eigene::before,
+    .bereich-andere .kachel.eigene::before {
+      content: "🌱";
+    }
+    .loeschen {
+      margin-left: 6px;
+      opacity: 0.55;
+      font-size: 12px;
+    }
+    .loeschen:hover {
+      opacity: 1;
+    }
     .gruppe {
       font-size: 12px;
       text-transform: uppercase;
@@ -317,8 +456,12 @@
       color: var(--text-leise);
       margin: 14px 0 6px;
     }
-
-    /* ---------- Für wen? ---------- */
+    .eigene-form {
+      margin-top: 10px;
+    }
+    .eigene-form .zaehler {
+      margin-top: 6px;
+    }
     .fuerwen {
       margin-top: 12px;
     }
@@ -366,6 +509,26 @@
       pointer-events: none;
     }
 
+    /* ---------- Dankbarkeit ---------- */
+    .dankbar {
+      margin: 16px 0 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--kachel-rand);
+    }
+    .dankbar-frage {
+      font-size: 14px;
+      margin: 0 0 8px;
+    }
+    .dankbar-frage span {
+      color: var(--text-leise);
+    }
+    .dankbar-text {
+      font-size: 16px;
+      font-style: italic;
+      color: var(--akzent);
+      margin: 0;
+    }
+
     /* ---------- Eingabe und Liste ---------- */
     .eingabe {
       display: flex;
@@ -373,6 +536,7 @@
     }
     .eingabe input {
       flex: 1;
+      min-width: 0;
       font-size: 16px;
       padding: 8px 10px;
       border: 1px solid var(--kachel-rand);
@@ -416,7 +580,49 @@
       color: var(--text-leise);
     }
 
-    /* ---------- Fußbereich mit Hintergrund-Auswahl ---------- */
+    /* ---------- Deine Woche ---------- */
+    .wochen-tabelle {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .wochen-tabelle th {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-leise);
+      padding: 4px 8px 8px;
+    }
+    .wochen-tabelle td {
+      padding: 7px 8px;
+      border-top: 1px solid var(--kachel-rand);
+    }
+    .wochen-tabelle td:first-child,
+    .wochen-tabelle th:first-child,
+    .wochen-tabelle td:last-child,
+    .wochen-tabelle th:last-child {
+      text-align: left;
+    }
+    .wochen-tabelle tr.heute td:first-child {
+      color: var(--akzent);
+      font-weight: 600;
+    }
+    .ruhetag,
+    .dankbar-zelle {
+      color: var(--text-leise);
+      font-style: italic;
+    }
+    .wochen-text {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.6;
+      margin: 12px 0 0;
+    }
+
+    /* ---------- Fußbereich ---------- */
     footer {
       margin-top: 16px;
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
@@ -436,63 +642,13 @@
     }
     .designwahl option,
     .designwahl optgroup {
-      color: #333;
+      color: #333333;
     }
     .fotohinweis {
       font-size: 11px;
       color: var(--text-leise);
       margin: 8px 0 0;
     }
-      /* ---------- Natur-Akzente: Zweige in den Fenstern ---------- */
-    .karte {
-      position: relative;
-      overflow: hidden;
-    }
-    .karte > * {
-      position: relative;
-    }
-    .karte::before {
-      content: "";
-      position: absolute;
-      right: -12px;
-      bottom: -12px;
-      width: 150px;
-      height: 150px;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M8 112 C40 84 72 58 112 8' fill='none' stroke='%239db58f' stroke-width='2' stroke-linecap='round'/%3E%3Cg fill='%239db58f'%3E%3Cellipse cx='30' cy='86' rx='13' ry='5' transform='rotate(-70 30 86)'/%3E%3Cellipse cx='42' cy='92' rx='13' ry='5' transform='rotate(15 42 92)'/%3E%3Cellipse cx='52' cy='62' rx='12' ry='4.5' transform='rotate(-75 52 62)'/%3E%3Cellipse cx='64' cy='70' rx='12' ry='4.5' transform='rotate(10 64 70)'/%3E%3Cellipse cx='76' cy='40' rx='10' ry='4' transform='rotate(-80 76 40)'/%3E%3Cellipse cx='87' cy='47' rx='10' ry='4' transform='rotate(5 87 47)'/%3E%3Cellipse cx='104' cy='18' rx='8' ry='3.5' transform='rotate(-45 104 18)'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
-      opacity: 0.35;
-      pointer-events: none;
-    }
-    .bereich-tag::before {
-      right: auto;
-      bottom: auto;
-      left: -12px;
-      top: -12px;
-      transform: rotate(180deg);
-    }
-    .karte.klein::before {
-      width: 110px;
-      height: 110px;
-      opacity: 0.28;
-    }
-
-    /* ---------- Natur-Akzente: kleine Zeichen in den Pillen ---------- */
-    .bereich-mich .kachel::before,
-    .bereich-andere .kachel::before {
-      margin-right: 5px;
-      font-size: 0.9em;
-      opacity: 0.75;
-    }
-    .bereich-mich .kachel::before {
-      content: "🌿";
-    }
-    .bereich-andere .kachel::before {
-      content: "🍃";
-    }
-    .bereich-mich .kachel.eigene::before,
-    .bereich-andere .kachel.eigene::before {
-      content: "🌱";
-    }
-  
   </style>
 </head>
 <body>
@@ -500,21 +656,49 @@
   <!-- Hintergrundbild (Fortschritt) -->
   <div id="hintergrund"></div>
 
-  <!-- Erster Start: Name eingeben -->
-  <section class="karte namekarte" id="nameKarte">
-    <h2>Schön, dass du da bist</h2>
-    <p>Wie darf ich dich nennen?</p>
-    <div class="eingabe">
-      <input type="text" id="nameEingabe" placeholder="Dein Name">
-      <button id="nameOk">OK</button>
+  <!-- ===== Willkommensbildschirm ===== -->
+  <section class="karte willkommen" id="willkommen">
+    <h2>🌿 Willkommen bei First me, then To-do</h2>
+    <p class="intro">
+      Schön, dass du da bist. Diese App erinnert dich daran, im Alltag nicht nur für andere da zu sein, sondern auch für dich.
+      Schon ein winziger Schritt am Tag macht über Wochen einen großen Unterschied.
+    </p>
+
+    <div class="schritte">
+      <div class="schritt">🌿 Tippe an, was du heute <strong>für dich</strong> getan hast.</div>
+      <div class="schritt">🍃 Tippe an, was du <strong>für andere</strong> getan hast.</div>
+      <div class="schritt">🎨 Mit jedem Schritt wird dein <strong>Bild</strong> klarer und leuchtender.</div>
+      <div class="schritt">📝 Danach öffnen sich deine <strong>To-dos</strong>.</div>
     </div>
+
+    <p class="privat">🔒 Alles bleibt privat auf deinem Gerät, ohne Anmeldung und ohne Werbung.</p>
+
+    <p class="frage">Wie darf ich dich nennen?</p>
+    <div class="eingabe">
+      <input type="text" id="nameEingabe" maxlength="30" placeholder="Dein Name">
+    </div>
+
+    <p class="frage">Wie möchtest du angesprochen werden? <span>(freiwillig)</span></p>
+    <div class="kacheln" id="anredeWahl">
+      <button class="chip" data-anrede="weiblich">Weiblich</button>
+      <button class="chip" data-anrede="maennlich">Männlich</button>
+      <button class="chip" data-anrede="divers">Divers</button>
+      <button class="chip" data-anrede="keine">Keine Angabe</button>
+    </div>
+
+    <p class="frage">Wähle dein Bild <span>(kannst du später ändern)</span></p>
+    <div class="bildwahl" id="bildWahl"></div>
+
+    <button class="los" id="losKnopf">Los geht's</button>
+    <p class="lob" id="willkommenHinweis"></p>
   </section>
 
-  <!-- Die eigentliche App -->
+  <!-- ===== Die eigentliche App ===== -->
   <div id="app">
     <header>
       <h1>First me, then To-do</h1>
       <p class="begruessung" id="begruessung"></p>
+      <p class="datumzeit" id="datumZeit"></p>
       <p class="moment">Dass du gerade hier bist, ist schon ein Moment für dich.</p>
     </header>
 
@@ -523,16 +707,29 @@
       <!-- GROSS: Für mich -->
       <section class="karte gross bereich-mich">
         <h2>Für mich</h2>
+        <p class="unterzeile">Was hat dir heute Kraft gegeben?</p>
+
+        <div class="kacheln eigene-liste" id="eigene-mich"></div>
+
         <div class="kacheln">
           <button class="kachel" data-bereich="mich">Wasser getrunken</button>
           <button class="kachel" data-bereich="mich" data-lob="Du bildest dich weiter. Das ist ein Geschenk an dich selbst.">Gelernt</button>
           <button class="kachel" data-bereich="mich">Pause gemacht</button>
           <button class="kachel" data-bereich="mich">Spaziergang</button>
           <button class="kachel" data-bereich="mich">Musik gehört</button>
-          <button class="kachel" data-bereich="mich">Hände eingecremt</button>
+          <button class="kachel" data-bereich="mich" data-lob="Stark! Bewegung tut dir gut.">Sport gemacht</button>
         </div>
 
         <button class="klein-link" id="mehrKnopf">+ Mehr Ideen</button>
+        <button class="klein-link" data-formular="mich">+ Eigenes hinzufügen</button>
+
+        <div class="eigene-form" id="form-mich" style="display: none;">
+          <div class="eingabe">
+            <input type="text" id="eingabe-mich" maxlength="30" placeholder="Was tut dir gut?">
+            <button data-hinzu="mich">+</button>
+          </div>
+          <p class="zaehler">Bis zu 10 eigene Einträge – sie erscheinen ganz oben.</p>
+        </div>
 
         <div id="mehrIdeen" style="display: none;">
           <p class="gruppe">Ganz klein</p>
@@ -543,6 +740,7 @@
             <button class="kachel" data-bereich="mich" data-lob="Frische Luft für dich. Schön!">Gelüftet</button>
             <button class="kachel" data-bereich="mich" data-lob="Auch das zählt. An manchen Tagen ist das das Größte.">Frisch angezogen</button>
             <button class="kachel" data-bereich="mich" data-lob="Ein bisschen Licht für dich.">Ins Licht geschaut</button>
+            <button class="kachel" data-bereich="mich" data-lob="Ein kleiner Moment nur für dich.">Hände eingecremt</button>
           </div>
 
           <p class="gruppe">Mit Herz</p>
@@ -564,6 +762,16 @@
             <button class="kachel" data-bereich="mich" data-lob="Beweglich bleiben tut gut.">Gedehnt</button>
             <button class="kachel" data-bereich="mich" data-lob="Einatmen, ausatmen. Schön, dass du dir den Moment nimmst.">Tief durchgeatmet</button>
           </div>
+
+          <p class="gruppe">Aktiv &amp; kreativ</p>
+          <div class="kacheln">
+            <button class="kachel" data-bereich="mich" data-lob="Abschalten ist auch Erholung.">Gezockt</button>
+            <button class="kachel" data-bereich="mich" data-lob="Selbst gemacht – darauf kannst du stolz sein.">Etwas gebaut</button>
+            <button class="kachel" data-bereich="mich" data-lob="Musik ist Kraft. Stark!">Musik gemacht</button>
+            <button class="kachel" data-bereich="mich" data-lob="Frische Luft, frischer Kopf.">Draußen gewesen</button>
+            <button class="kachel" data-bereich="mich" data-lob="Gut gefahren! Bewegung tut dir gut.">Fahrrad gefahren</button>
+            <button class="kachel" data-bereich="mich" data-lob="Genuss ohne Eile. Gut so.">Kaffee in Ruhe</button>
+          </div>
         </div>
       </section>
 
@@ -572,12 +780,26 @@
         <h2>Dein Tag</h2>
         <p class="lob" id="lob"></p>
         <p class="rueckblick-text" id="rueckblick"></p>
-        <p class="zaehler">Mit jedem Schritt wird dein Bild klarer und leuchtender.</p>
+
+        <div class="dankbar">
+          <p class="dankbar-frage">Wofür bist du heute dankbar? <span>(freiwillig)</span></p>
+          <div class="eingabe" id="dankbarForm">
+            <input type="text" id="dankbarEingabe" maxlength="80" placeholder="Ein Satz reicht …">
+            <button id="dankbarOk">✓</button>
+          </div>
+          <p class="dankbar-text" id="dankbarText"></p>
+          <button class="klein-link" id="dankbarAendern" style="display: none;">✎ ändern</button>
+        </div>
+
+        <p class="zaehler">Jeder kleine Schritt zählt. Aus vielen kleinen wird ein großer Weg.</p>
       </section>
 
       <!-- KLEIN: Für andere -->
       <section class="karte klein bereich-andere">
         <h2>Für andere &amp; drumherum</h2>
+
+        <div class="kacheln eigene-liste" id="eigene-andere"></div>
+
         <div class="kacheln">
           <button class="kachel" data-bereich="andere">Gekocht</button>
           <button class="kachel" data-bereich="andere">Eingekauft</button>
@@ -585,16 +807,32 @@
           <button class="kachel" data-bereich="andere">Wäsche gemacht</button>
           <button class="kachel" data-bereich="andere">Gearbeitet</button>
           <button class="kachel" data-bereich="andere">Jemandem geholfen</button>
+          <button class="kachel" data-bereich="andere" data-lob="Tiere spüren, wenn jemand für sie da ist.">Tier versorgt</button>
+          <button class="kachel" data-bereich="andere" data-lob="Die Erde sagt Danke. Jeder kleine Beitrag zählt.">Etwas für die Umwelt</button>
+          <button class="kachel" data-bereich="andere" data-lob="Geduld und Hilfe – das ist viel wert.">Bei Hausaufgaben geholfen</button>
+          <button class="kachel" data-bereich="andere" data-lob="Repariert statt weggeworfen. Stark!">Etwas repariert</button>
+        </div>
+
+        <button class="klein-link" data-formular="andere">+ Eigenes hinzufügen</button>
+
+        <div class="eigene-form" id="form-andere" style="display: none;">
+          <div class="eingabe">
+            <input type="text" id="eingabe-andere" maxlength="30" placeholder="Was hast du für andere getan?">
+            <button data-hinzu="andere">+</button>
+          </div>
+          <p class="zaehler">Bis zu 10 eigene Einträge – sie erscheinen ganz oben.</p>
         </div>
 
         <div class="fuerwen">
-          <p>Für wen? (freiwillig)</p>
+          <p>Für wen oder was? (freiwillig)</p>
           <div class="kacheln">
             <button class="chip" data-wer="Familie">Familie</button>
             <button class="chip" data-wer="Kinder">Kinder</button>
             <button class="chip" data-wer="Eltern">Eltern</button>
             <button class="chip" data-wer="Freunde">Freunde</button>
             <button class="chip" data-wer="Fremde">Fremde Menschen</button>
+            <button class="chip" data-wer="Natur">Natur &amp; Umwelt</button>
+            <button class="chip" data-wer="Tiere">Tiere</button>
           </div>
         </div>
       </section>
@@ -616,22 +854,44 @@
         </div>
       </section>
 
+      <!-- KLEIN: Deine Woche -->
+      <section class="karte klein bereich-woche">
+        <h2>Deine Woche</h2>
+        <table class="wochen-tabelle">
+          <thead>
+            <tr>
+              <th>Tag</th>
+              <th>Für mich</th>
+              <th>Für andere</th>
+              <th>Dankbar für</th>
+            </tr>
+          </thead>
+          <tbody id="wochenZeilen"></tbody>
+        </table>
+        <p class="wochen-text" id="wochenText"></p>
+      </section>
+
     </main>
 
     <footer>
       <button class="klein-link" id="designLink">Hintergrund ändern</button>
-      <button class="klein-link" id="nameAendern">Namen ändern</button>
+      <button class="klein-link" id="einstellungenLink">Name &amp; Anrede ändern</button>
       <br>
       <select class="designwahl" id="designWahl">
         <optgroup label="Meine Fotos">
           <option value="foto:sonnenuntergang.jpeg">Sonnenuntergang</option>
+          <option value="foto:herbstlandsch.jpeg">Herbstallee</option>
           <option value="foto:herbstlandschaft.jpeg">Herbst am See</option>
           <option value="foto:kapadokia.jpeg">Kappadokien</option>
+          <option value="foto:sonnenaufgang.jpeg">Abend am Meer</option>
           <option value="foto:winterlandschaft.jpeg">Winterberge</option>
           <option value="foto:winterwald.jpeg">Winterwald</option>
         </optgroup>
         <optgroup label="Gemalt">
           <option value="daemmerung">Dämmerung</option>
+          <option value="wald">Wald</option>
+          <option value="meer">Meer</option>
+          <option value="berge">Berge</option>
           <option value="nacht">Sternennacht</option>
         </optgroup>
       </select>
@@ -640,46 +900,87 @@
   </div>
 
   <script>
-    // ---------- Einstellungen ----------
+    // =====================================================
+    // Einstellungen
+    // =====================================================
     const BILDER_ORDNER = "Bilder/";                        // Ordner mit den Fotos (Groß-/Kleinschreibung beachten!)
     const STANDARD_DESIGN = "foto:sonnenuntergang.jpeg";    // Hintergrund für neue Nutzer
     const SCHRITTE_BIS_VOLL = 5;                            // Nach so vielen Einträgen ist das Bild ganz klar
+    const MAX_EIGENE = 10;                                  // So viele eigene Einträge pro Bereich
 
-    // ---------- Teil 1: Speichern und Laden ----------
-    const SPEICHER = "firstMeThenTodo";
+    // Lob-Sätze ohne eigene Angabe: sanft oder kraftvoll
+    const LOB_SANFT = [
+      "Das hast du schön gemacht.",
+      "Wie schön, dass du an dich denkst.",
+      "Jeder kleine Schritt zählt.",
+      "Das tut dir gut."
+    ];
+    const LOB_KRAFTVOLL = [
+      "Stark gemacht!",
+      "Gute Arbeit heute.",
+      "Läuft bei dir.",
+      "Saubere Leistung."
+    ];
 
+    // =====================================================
+    // Teil 1: Hilfsfunktionen für Datum
+    // =====================================================
     function heute() {
       return new Date().toLocaleDateString("de-DE");
     }
 
+    function isoDatum(datum) {
+      const j = datum.getFullYear();
+      const m = String(datum.getMonth() + 1).padStart(2, "0");
+      const t = String(datum.getDate()).padStart(2, "0");
+      return j + "-" + m + "-" + t;
+    }
+
+    // =====================================================
+    // Teil 2: Speichern und Laden
+    // =====================================================
+    const SPEICHER = "firstMeThenTodo";
+
     function laden() {
-      let gespeichert = null;
+      let g = null;
       try {
-        gespeichert = JSON.parse(localStorage.getItem(SPEICHER));
+        g = JSON.parse(localStorage.getItem(SPEICHER));
       } catch (fehler) {
-        gespeichert = null;
+        g = null;
       }
 
-      if (!gespeichert) {
-        gespeichert = { name: "", datum: heute(), mich: [], andere: [], fuerWen: [], todos: [], frei: false, design: STANDARD_DESIGN };
-      }
-      if (!gespeichert.fuerWen) {
-        gespeichert.fuerWen = [];
-      }
-      if (!gespeichert.design) {
-        gespeichert.design = STANDARD_DESIGN;
+      if (!g) {
+        g = {};
       }
 
-      // Neuer Tag: Kacheln frisch, offene To-dos bleiben
-      if (gespeichert.datum !== heute()) {
-        gespeichert.datum = heute();
-        gespeichert.mich = [];
-        gespeichert.andere = [];
-        gespeichert.fuerWen = [];
-        gespeichert.frei = false;
-        gespeichert.todos = gespeichert.todos.filter(function (t) { return !t.erledigt; });
+      // Fehlende Felder ergänzen (auch für ältere gespeicherte Daten)
+      if (typeof g.name !== "string") { g.name = ""; }
+      if (!g.anrede) { g.anrede = "keine"; }
+      if (!g.datum) { g.datum = heute(); }
+      if (!Array.isArray(g.mich)) { g.mich = []; }
+      if (!Array.isArray(g.andere)) { g.andere = []; }
+      if (!Array.isArray(g.fuerWen)) { g.fuerWen = []; }
+      if (!Array.isArray(g.todos)) { g.todos = []; }
+      if (typeof g.frei !== "boolean") { g.frei = false; }
+      if (!g.design) { g.design = STANDARD_DESIGN; }
+      if (!g.eigene) { g.eigene = { mich: [], andere: [] }; }
+      if (!g.eigeneErledigt) { g.eigeneErledigt = { mich: [], andere: [] }; }
+      if (typeof g.dankbar !== "string") { g.dankbar = ""; }
+      if (!g.verlauf) { g.verlauf = {}; }
+      if (typeof g.eingerichtet !== "boolean") { g.eingerichtet = g.name !== ""; }
+
+      // Neuer Tag: Abhaken startet frisch, eigene Einträge und offene To-dos bleiben
+      if (g.datum !== heute()) {
+        g.datum = heute();
+        g.mich = [];
+        g.andere = [];
+        g.fuerWen = [];
+        g.eigeneErledigt = { mich: [], andere: [] };
+        g.dankbar = "";
+        g.frei = false;
+        g.todos = g.todos.filter(function (t) { return !t.erledigt; });
       }
-      return gespeichert;
+      return g;
     }
 
     function speichern() {
@@ -692,7 +993,9 @@
 
     let daten = laden();
 
-    // ---------- Teil 2: Hintergrund auswählen ----------
+    // =====================================================
+    // Teil 3: Hintergrund
+    // =====================================================
     const designWahl = document.getElementById("designWahl");
     const designLink = document.getElementById("designLink");
     const hintergrund = document.getElementById("hintergrund");
@@ -722,12 +1025,104 @@
       designAnwenden();
     });
 
-    // ---------- Teil 3: Name und Begrüßung ----------
-    const nameKarte = document.getElementById("nameKarte");
-    const nameEingabe = document.getElementById("nameEingabe");
-    const nameOk = document.getElementById("nameOk");
+    function hintergrundAktualisieren(schritte) {
+      const p = Math.min(schritte / SCHRITTE_BIS_VOLL, 1);
+      const unschaerfe = 6 * (1 - p);
+      const saettigung = 0.35 + 0.8 * p;
+      const waerme = 0.35 * (1 - p);
+      const helligkeit = 0.8 + 0.2 * p;
+
+      hintergrund.style.filter =
+        "blur(" + unschaerfe + "px) " +
+        "saturate(" + saettigung + ") " +
+        "sepia(" + waerme + ") " +
+        "brightness(" + helligkeit + ")";
+    }
+
+    // =====================================================
+    // Teil 4: Willkommensbildschirm
+    // =====================================================
+    const willkommen = document.getElementById("willkommen");
     const app = document.getElementById("app");
+    const nameEingabe = document.getElementById("nameEingabe");
+    const willkommenHinweis = document.getElementById("willkommenHinweis");
+    const bildWahl = document.getElementById("bildWahl");
+    const anredeKnoepfe = document.querySelectorAll("#anredeWahl .chip");
+
+    // Bildvorschau aus den Fotos der Auswahl bauen
+    designWahl.querySelectorAll("option").forEach(function (option) {
+      if (!option.value.startsWith("foto:")) {
+        return;
+      }
+      const vorschau = document.createElement("button");
+      vorschau.className = "thumb";
+      vorschau.dataset.design = option.value;
+      vorschau.textContent = option.textContent;
+      vorschau.style.backgroundImage = "url('" + BILDER_ORDNER + option.value.slice(5) + "')";
+
+      vorschau.addEventListener("click", function () {
+        daten.design = option.value;
+        designAnwenden();
+        bildAuswahlMarkieren();
+      });
+      bildWahl.appendChild(vorschau);
+    });
+
+    function bildAuswahlMarkieren() {
+      bildWahl.querySelectorAll(".thumb").forEach(function (v) {
+        v.classList.toggle("aktiv", v.dataset.design === daten.design);
+      });
+    }
+
+    function anredeMarkieren() {
+      anredeKnoepfe.forEach(function (k) {
+        k.classList.toggle("aktiv", k.dataset.anrede === daten.anrede);
+      });
+    }
+
+    anredeKnoepfe.forEach(function (knopf) {
+      knopf.addEventListener("click", function () {
+        daten.anrede = knopf.dataset.anrede;
+        anredeMarkieren();
+      });
+    });
+
+    function willkommenZeigen() {
+      willkommen.style.display = "block";
+      app.style.display = "none";
+      nameEingabe.value = daten.name;
+      willkommenHinweis.textContent = "";
+      anredeMarkieren();
+      bildAuswahlMarkieren();
+    }
+
+    function einrichtungAbschliessen() {
+      const name = nameEingabe.value.trim();
+      if (name === "") {
+        willkommenHinweis.textContent = "Magst du mir noch deinen Namen verraten?";
+        nameEingabe.focus();
+        return;
+      }
+      daten.name = name;
+      daten.eingerichtet = true;
+      speichern();
+      starten();
+    }
+
+    document.getElementById("losKnopf").addEventListener("click", einrichtungAbschliessen);
+    nameEingabe.addEventListener("keydown", function (ereignis) {
+      if (ereignis.key === "Enter") {
+        einrichtungAbschliessen();
+      }
+    });
+
+    document.getElementById("einstellungenLink").addEventListener("click", willkommenZeigen);
+
+    // =====================================================
+    // Teil 5: Begrüßung, Datum und Uhrzeit
+    // =====================================================
     const begruessungText = document.getElementById("begruessung");
+    const datumZeit = document.getElementById("datumZeit");
 
     function begruessen() {
       const stunde = new Date().getHours();
@@ -744,32 +1139,33 @@
       begruessungText.textContent = gruss + ", " + daten.name;
     }
 
-    function nameSpeichern() {
-      const name = nameEingabe.value.trim();
-      if (name === "") {
-        return;
-      }
-      daten.name = name;
-      speichern();
-      starten();
+    function uhrAktualisieren() {
+      const jetzt = new Date();
+      const datum = jetzt.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      const zeit = jetzt.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+      datumZeit.textContent = datum + " · " + zeit + " Uhr";
     }
 
-    nameOk.addEventListener("click", nameSpeichern);
-    nameEingabe.addEventListener("keydown", function (ereignis) {
-      if (ereignis.key === "Enter") {
-        nameSpeichern();
-      }
-    });
-
-    document.getElementById("nameAendern").addEventListener("click", function () {
-      daten.name = "";
-      speichern();
-      starten();
-    });
-
-    // ---------- Teil 4: Kacheln ----------
+    // =====================================================
+    // Teil 6: Lob
+    // =====================================================
     const lob = document.getElementById("lob");
 
+    function standardLob() {
+      let auswahl;
+      if (daten.anrede === "maennlich") {
+        auswahl = LOB_KRAFTVOLL;
+      } else if (daten.anrede === "weiblich") {
+        auswahl = LOB_SANFT;
+      } else {
+        auswahl = LOB_SANFT.concat(LOB_KRAFTVOLL);
+      }
+      return auswahl[Math.floor(Math.random() * auswahl.length)];
+    }
+
+    // =====================================================
+    // Teil 7: Vorgegebene Pillen
+    // =====================================================
     function kachelnEinrichten(bereich) {
       const liste = document.querySelectorAll('.kachel[data-bereich="' + bereich + '"]');
 
@@ -783,7 +1179,7 @@
 
           if (kachel.classList.contains("erledigt")) {
             daten[bereich].push(nummer);
-            lob.textContent = kachel.dataset.lob || "Das hast du geschafft!";
+            lob.textContent = kachel.dataset.lob || standardLob();
           } else {
             daten[bereich] = daten[bereich].filter(function (n) { return n !== nummer; });
             lob.textContent = "";
@@ -798,7 +1194,6 @@
       });
     }
 
-    // Mehr Ideen auf- und zuklappen
     const mehrKnopf = document.getElementById("mehrKnopf");
     const mehrIdeen = document.getElementById("mehrIdeen");
 
@@ -808,13 +1203,117 @@
       mehrKnopf.textContent = offen ? "+ Mehr Ideen" : "– Weniger anzeigen";
     });
 
-    // ---------- Teil 5: Für wen? ----------
+    // =====================================================
+    // Teil 8: Eigene Einträge
+    // =====================================================
+    function eigeneAnzeigen(bereich) {
+      const behaelter = document.getElementById("eigene-" + bereich);
+      behaelter.innerHTML = "";
+
+      daten.eigene[bereich].forEach(function (text) {
+        const knopf = document.createElement("button");
+        knopf.className = "kachel eigene";
+        if (daten.eigeneErledigt[bereich].includes(text)) {
+          knopf.classList.add("erledigt");
+        }
+
+        const beschriftung = document.createElement("span");
+        beschriftung.textContent = text;
+        const loeschen = document.createElement("span");
+        loeschen.className = "loeschen";
+        loeschen.textContent = "×";
+        loeschen.title = "Entfernen";
+
+        knopf.appendChild(beschriftung);
+        knopf.appendChild(loeschen);
+
+        knopf.addEventListener("click", function () {
+          const erledigt = daten.eigeneErledigt[bereich];
+          if (erledigt.includes(text)) {
+            daten.eigeneErledigt[bereich] = erledigt.filter(function (t) { return t !== text; });
+            lob.textContent = "";
+          } else {
+            erledigt.push(text);
+            lob.textContent = standardLob();
+            if (bereich === "mich") {
+              daten.frei = true;
+            }
+          }
+          speichern();
+          eigeneAnzeigen(bereich);
+          aktualisieren();
+        });
+
+        loeschen.addEventListener("click", function (ereignis) {
+          ereignis.stopPropagation();
+          daten.eigene[bereich] = daten.eigene[bereich].filter(function (t) { return t !== text; });
+          daten.eigeneErledigt[bereich] = daten.eigeneErledigt[bereich].filter(function (t) { return t !== text; });
+          speichern();
+          eigeneAnzeigen(bereich);
+          aktualisieren();
+        });
+
+        behaelter.appendChild(knopf);
+      });
+    }
+
+    function eigeneHinzufuegen(bereich) {
+      const eingabe = document.getElementById("eingabe-" + bereich);
+      const text = eingabe.value.trim();
+
+      if (text === "") {
+        return;
+      }
+      if (daten.eigene[bereich].includes(text)) {
+        eingabe.value = "";
+        return;
+      }
+      if (daten.eigene[bereich].length >= MAX_EIGENE) {
+        lob.textContent = "Du hast schon " + MAX_EIGENE + " eigene Einträge. Entferne einen mit ×, um Platz zu machen.";
+        return;
+      }
+
+      daten.eigene[bereich].push(text);
+      eingabe.value = "";
+      lob.textContent = "Neuer Eintrag gespeichert. Er steht jetzt ganz oben.";
+      speichern();
+      eigeneAnzeigen(bereich);
+    }
+
+    ["mich", "andere"].forEach(function (bereich) {
+      const formular = document.getElementById("form-" + bereich);
+      const eingabe = document.getElementById("eingabe-" + bereich);
+
+      document.querySelector('[data-formular="' + bereich + '"]').addEventListener("click", function () {
+        const offen = formular.style.display === "block";
+        formular.style.display = offen ? "none" : "block";
+        if (!offen) {
+          eingabe.focus();
+        }
+      });
+
+      document.querySelector('[data-hinzu="' + bereich + '"]').addEventListener("click", function () {
+        eigeneHinzufuegen(bereich);
+      });
+
+      eingabe.addEventListener("keydown", function (ereignis) {
+        if (ereignis.key === "Enter") {
+          eigeneHinzufuegen(bereich);
+        }
+      });
+    });
+
+    // =====================================================
+    // Teil 9: Für wen oder was?
+    // =====================================================
     const anzeigeNamen = {
       Familie: "deine Familie",
       Kinder: "Kinder",
       Eltern: "deine Eltern",
       Freunde: "Freunde",
-      Fremde: "fremde Menschen"
+      Fremde: "fremde Menschen",
+      Natur: "die Natur",
+      Tiere: "Tiere"
     };
 
     function alsAufzaehlung(liste) {
@@ -824,7 +1323,7 @@
       return liste.slice(0, -1).join(", ") + " und " + liste[liste.length - 1];
     }
 
-    document.querySelectorAll(".chip").forEach(function (chip) {
+    document.querySelectorAll(".chip[data-wer]").forEach(function (chip) {
       const wer = chip.dataset.wer;
 
       if (daten.fuerWen.includes(wer)) {
@@ -846,29 +1345,63 @@
       });
     });
 
-    // ---------- Teil 6: Hintergrund – vom Traum zur Klarheit ----------
-    function hintergrundAktualisieren(schritte) {
-      const p = Math.min(schritte / SCHRITTE_BIS_VOLL, 1);
+    // =====================================================
+    // Teil 10: Dankbarkeit
+    // =====================================================
+    const dankbarForm = document.getElementById("dankbarForm");
+    const dankbarEingabe = document.getElementById("dankbarEingabe");
+    const dankbarText = document.getElementById("dankbarText");
+    const dankbarAendern = document.getElementById("dankbarAendern");
 
-      const unschaerfe = 6 * (1 - p);
-      const saettigung = 0.35 + 0.8 * p;
-      const waerme = 0.35 * (1 - p);
-      const helligkeit = 0.8 + 0.2 * p;
-
-      hintergrund.style.filter =
-        "blur(" + unschaerfe + "px) " +
-        "saturate(" + saettigung + ") " +
-        "sepia(" + waerme + ") " +
-        "brightness(" + helligkeit + ")";
+    function dankbarAnzeigen() {
+      if (daten.dankbar !== "") {
+        dankbarForm.style.display = "none";
+        dankbarText.style.display = "block";
+        dankbarText.textContent = "„" + daten.dankbar + "“";
+        dankbarAendern.style.display = "inline-block";
+      } else {
+        dankbarForm.style.display = "flex";
+        dankbarText.style.display = "none";
+        dankbarAendern.style.display = "none";
+      }
     }
 
-    // ---------- Teil 7: Rückblick ----------
+    function dankbarSpeichern() {
+      const text = dankbarEingabe.value.trim();
+      if (text === "") {
+        return;
+      }
+      daten.dankbar = text;
+      lob.textContent = "Wie schön. Danke, dass du das festhältst. 💛";
+      speichern();
+      dankbarAnzeigen();
+      aktualisieren();
+    }
+
+    document.getElementById("dankbarOk").addEventListener("click", dankbarSpeichern);
+    dankbarEingabe.addEventListener("keydown", function (ereignis) {
+      if (ereignis.key === "Enter") {
+        dankbarSpeichern();
+      }
+    });
+
+    dankbarAendern.addEventListener("click", function () {
+      dankbarEingabe.value = daten.dankbar;
+      dankbarForm.style.display = "flex";
+      dankbarText.style.display = "none";
+      dankbarAendern.style.display = "none";
+      dankbarEingabe.focus();
+    });
+
+    // =====================================================
+    // Teil 11: Rückblick "Dein Tag"
+    // =====================================================
     const rueckblick = document.getElementById("rueckblick");
 
     function aktualisieren() {
-      const fuerMich = daten.mich.length;
+      const fuerMich = daten.mich.length + daten.eigeneErledigt.mich.length;
       const erledigteTodos = daten.todos.filter(function (t) { return t.erledigt; }).length;
-      const fuerAndere = daten.andere.length + erledigteTodos;
+      const fuerAndere = daten.andere.length + daten.eigeneErledigt.andere.length + erledigteTodos;
 
       const mal = fuerMich === 1 ? "einmal" : fuerMich + " Mal";
       const dinge = fuerAndere === 1 ? "eine Sache" : fuerAndere + " Dinge";
@@ -885,19 +1418,89 @@
       }
 
       if (daten.fuerWen.length > 0) {
-        const namen = daten.fuerWen.map(function (w) { return anzeigeNamen[w]; });
+        const namen = daten.fuerWen.map(function (w) { return anzeigeNamen[w] || w; });
         text = text + " Du warst heute für " + alsAufzaehlung(namen) + " da.";
       }
 
       rueckblick.textContent = text;
       hintergrundAktualisieren(fuerMich + fuerAndere);
 
+      // Heutigen Tag im Verlauf merken
+      daten.verlauf[isoDatum(new Date())] = { mich: fuerMich, andere: fuerAndere, dankbar: daten.dankbar };
+      const tage = Object.keys(daten.verlauf).sort();
+      while (tage.length > 60) {
+        delete daten.verlauf[tage.shift()];
+      }
+      speichern();
+      wocheAnzeigen();
+
       if (daten.frei) {
         listeFreischalten();
       }
     }
 
-    // ---------- Teil 8: To-do-Liste ----------
+    // =====================================================
+    // Teil 12: Deine Woche
+    // =====================================================
+    const wochenZeilen = document.getElementById("wochenZeilen");
+    const wochenText = document.getElementById("wochenText");
+
+    function zelle(zeile, inhalt, klasse) {
+      const td = document.createElement("td");
+      td.textContent = inhalt;
+      if (klasse) {
+        td.className = klasse;
+      }
+      zeile.appendChild(td);
+      return td;
+    }
+
+    function wocheAnzeigen() {
+      wochenZeilen.innerHTML = "";
+      let summeMich = 0;
+      let summeAndere = 0;
+
+      for (let i = 0; i < 7; i++) {
+        const tag = new Date();
+        tag.setDate(tag.getDate() - i);
+        const eintrag = daten.verlauf[isoDatum(tag)] || { mich: 0, andere: 0, dankbar: "" };
+
+        summeMich += eintrag.mich;
+        summeAndere += eintrag.andere;
+
+        const zeile = document.createElement("tr");
+        if (i === 0) {
+          zeile.className = "heute";
+        }
+
+        const tagName = i === 0
+          ? "Heute"
+          : tag.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
+        zelle(zeile, tagName);
+
+        if (eintrag.mich === 0 && eintrag.andere === 0 && !eintrag.dankbar) {
+          const ruhe = zelle(zeile, i === 0 ? "Dein Tag beginnt gerade. 🌱" : "Ruhetag – auch das ist okay. 🌙", "ruhetag");
+          ruhe.colSpan = 3;
+        } else {
+          zelle(zeile, eintrag.mich > 0 ? "🌿 " + eintrag.mich : "–");
+          zelle(zeile, eintrag.andere > 0 ? "🍃 " + eintrag.andere : "–");
+          zelle(zeile, eintrag.dankbar || "", "dankbar-zelle");
+        }
+
+        wochenZeilen.appendChild(zeile);
+      }
+
+      if (summeMich === 0 && summeAndere === 0) {
+        wochenText.textContent = "Deine Woche beginnt gerade. Jeder kleine Moment zählt.";
+      } else {
+        const momente = summeMich === 1 ? "1 Moment" : summeMich + " Momente";
+        wochenText.textContent = "Diese Woche: " + momente + " für dich und " + summeAndere + " für andere. Kleine Schritte, die sich summieren. Schau, wie viel du getragen und dir geschenkt hast. 💚";
+      }
+    }
+
+    // =====================================================
+    // Teil 13: To-do-Liste
+    // =====================================================
     const hinweis = document.getElementById("hinweis");
     const dringend = document.getElementById("dringend");
     const todoBereich = document.getElementById("todoBereich");
@@ -936,7 +1539,7 @@
 
         haken.addEventListener("change", function () {
           aufgabe.erledigt = haken.checked;
-          todoLob.textContent = haken.checked ? "Das hast du geschafft!" : "";
+          todoLob.textContent = haken.checked ? standardLob() : "";
           speichern();
           todosAnzeigen();
           aktualisieren();
@@ -973,24 +1576,29 @@
       }
     });
 
-    // ---------- Teil 9: Start ----------
+    // =====================================================
+    // Teil 14: Start
+    // =====================================================
     function starten() {
-      if (daten.name === "") {
-        nameKarte.style.display = "block";
-        app.style.display = "none";
-        nameEingabe.value = "";
-      } else {
-        nameKarte.style.display = "none";
-        app.style.display = "block";
-        begruessen();
-        todosAnzeigen();
-        aktualisieren();
+      if (!daten.eingerichtet) {
+        willkommenZeigen();
+        return;
       }
+      willkommen.style.display = "none";
+      app.style.display = "block";
+      begruessen();
+      uhrAktualisieren();
+      todosAnzeigen();
+      dankbarAnzeigen();
+      aktualisieren();
     }
 
     designAnwenden();
     kachelnEinrichten("mich");
     kachelnEinrichten("andere");
+    eigeneAnzeigen("mich");
+    eigeneAnzeigen("andere");
+    setInterval(uhrAktualisieren, 30000);
     starten();
   </script>
 </body>
