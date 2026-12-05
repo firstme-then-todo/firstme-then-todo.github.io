@@ -319,3 +319,338 @@
       </section>
 
       <section class="karte">
+        <h2>📝 Meine To-dos</h2>
+        <p class="hinweis" id="hinweis">🔒 Tu zuerst etwas für dich, dann öffnet sich deine Liste.</p>
+        <button class="dringend" id="dringend">Heute ist es dringend</button>
+
+        <div class="gesperrt" id="todoBereich">
+          <div class="eingabe">
+            <input type="text" id="todoEingabe" placeholder="Neue Aufgabe ...">
+            <button id="hinzufuegen">+</button>
+          </div>
+          <ul id="todoListe"></ul>
+          <p class="lob" id="todoLob"></p>
+          <p class="zaehler" id="todoZaehler"></p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <button class="klein-link" id="nameAendern">Namen ändern</button>
+    </footer>
+  </div>
+
+  <script>
+    // ---------- Teil 1: Speichern und Laden ----------
+    const SPEICHER = "firstMeThenTodo";
+
+    function heute() {
+      return new Date().toLocaleDateString("de-DE");
+    }
+
+    function laden() {
+      let gespeichert = null;
+      try {
+        gespeichert = JSON.parse(localStorage.getItem(SPEICHER));
+      } catch (fehler) {
+        gespeichert = null;
+      }
+
+      if (!gespeichert) {
+        gespeichert = { name: "", datum: heute(), mich: [], andere: [], fuerWen: [], todos: [], frei: false };
+      }
+
+      if (!gespeichert.fuerWen) {
+        gespeichert.fuerWen = [];
+      }
+
+      // Neuer Tag: Kacheln frisch, offene To-dos bleiben
+      if (gespeichert.datum !== heute()) {
+        gespeichert.datum = heute();
+        gespeichert.mich = [];
+        gespeichert.andere = [];
+        gespeichert.fuerWen = [];
+        gespeichert.frei = false;
+        gespeichert.todos = gespeichert.todos.filter(function (t) { return !t.erledigt; });
+      }
+      return gespeichert;
+    }
+
+    function speichern() {
+      try {
+        localStorage.setItem(SPEICHER, JSON.stringify(daten));
+      } catch (fehler) {
+        // Speichern nicht möglich (z. B. privater Modus) – App läuft trotzdem
+      }
+    }
+
+    let daten = laden();
+
+    // ---------- Teil 2: Name und Begrüßung ----------
+    const nameKarte = document.getElementById("nameKarte");
+    const nameEingabe = document.getElementById("nameEingabe");
+    const nameOk = document.getElementById("nameOk");
+    const app = document.getElementById("app");
+    const begruessungText = document.getElementById("begruessung");
+
+    function begruessen() {
+      const stunde = new Date().getHours();
+      let gruss;
+      if (stunde < 11) {
+        gruss = "Guten Morgen";
+      } else if (stunde < 17) {
+        gruss = "Hallo";
+      } else if (stunde < 22) {
+        gruss = "Guten Abend";
+      } else {
+        gruss = "Schön, dass du noch da bist";
+      }
+      begruessungText.textContent = gruss + ", " + daten.name + " 🌿";
+    }
+
+    function nameSpeichern() {
+      const name = nameEingabe.value.trim();
+      if (name === "") {
+        return;
+      }
+      daten.name = name;
+      speichern();
+      starten();
+    }
+
+    nameOk.addEventListener("click", nameSpeichern);
+    nameEingabe.addEventListener("keydown", function (ereignis) {
+      if (ereignis.key === "Enter") {
+        nameSpeichern();
+      }
+    });
+
+    document.getElementById("nameAendern").addEventListener("click", function () {
+      daten.name = "";
+      speichern();
+      starten();
+    });
+
+    // ---------- Teil 3: Kacheln ----------
+    const lob = document.getElementById("lob");
+
+    function kachelnEinrichten(bereich) {
+      const liste = document.querySelectorAll('.kachel[data-bereich="' + bereich + '"]');
+
+      liste.forEach(function (kachel, nummer) {
+        if (daten[bereich].includes(nummer)) {
+          kachel.classList.add("erledigt");
+        }
+
+        kachel.addEventListener("click", function () {
+          kachel.classList.toggle("erledigt");
+
+          if (kachel.classList.contains("erledigt")) {
+            daten[bereich].push(nummer);
+            lob.textContent = kachel.dataset.lob || "Das hast du geschafft! 🌿";
+          } else {
+            daten[bereich] = daten[bereich].filter(function (n) { return n !== nummer; });
+            lob.textContent = "";
+          }
+
+          if (bereich === "mich") {
+            daten.frei = true;
+          }
+          speichern();
+          aktualisieren();
+        });
+      });
+    }
+
+    // Mehr Ideen auf- und zuklappen
+    const mehrKnopf = document.getElementById("mehrKnopf");
+    const mehrIdeen = document.getElementById("mehrIdeen");
+
+    mehrKnopf.addEventListener("click", function () {
+      const offen = mehrIdeen.style.display === "block";
+      mehrIdeen.style.display = offen ? "none" : "block";
+      mehrKnopf.textContent = offen ? "➕ Mehr Ideen" : "➖ Weniger anzeigen";
+    });
+
+    // ---------- Teil 4: Für wen? ----------
+    const anzeigeNamen = {
+      Familie: "deine Familie",
+      Kinder: "Kinder",
+      Eltern: "deine Eltern",
+      Freunde: "Freunde",
+      Fremde: "fremde Menschen"
+    };
+
+    function alsAufzaehlung(liste) {
+      if (liste.length === 1) {
+        return liste[0];
+      }
+      return liste.slice(0, -1).join(", ") + " und " + liste[liste.length - 1];
+    }
+
+    document.querySelectorAll(".chip").forEach(function (chip) {
+      const wer = chip.dataset.wer;
+
+      if (daten.fuerWen.includes(wer)) {
+        chip.classList.add("aktiv");
+      }
+
+      chip.addEventListener("click", function () {
+        chip.classList.toggle("aktiv");
+
+        if (chip.classList.contains("aktiv")) {
+          daten.fuerWen.push(wer);
+          lob.textContent = "Schön, dass du für andere da bist. 💚";
+        } else {
+          daten.fuerWen = daten.fuerWen.filter(function (w) { return w !== wer; });
+          lob.textContent = "";
+        }
+        speichern();
+        aktualisieren();
+      });
+    });
+
+    // ---------- Teil 5: Hintergrund wird farbiger ----------
+    const hintergrund = document.getElementById("hintergrund");
+    const SCHRITTE_BIS_VOLL = 12;
+
+    function hintergrundAktualisieren(schritte) {
+      const fortschritt = Math.min(schritte / SCHRITTE_BIS_VOLL, 1);
+      const grau = 0.9 * (1 - fortschritt);
+      const unschaerfe = 3 * (1 - fortschritt);
+      hintergrund.style.filter = "grayscale(" + grau + ") blur(" + unschaerfe + "px)";
+    }
+
+    // ---------- Teil 6: Rückblick ----------
+    const rueckblick = document.getElementById("rueckblick");
+
+    function aktualisieren() {
+      const fuerMich = daten.mich.length;
+      const erledigteTodos = daten.todos.filter(function (t) { return t.erledigt; }).length;
+      const fuerAndere = daten.andere.length + erledigteTodos;
+
+      const mal = fuerMich === 1 ? "einmal" : fuerMich + " Mal";
+      const dinge = fuerAndere === 1 ? "eine Sache" : fuerAndere + " Dinge";
+
+      let text;
+      if (fuerMich === 0 && fuerAndere === 0) {
+        text = "Tippe an, was du heute getan hast. Jeder kleine Schritt zählt.";
+      } else if (fuerMich > 0 && fuerAndere > 0) {
+        text = "Du hast heute " + dinge + " für andere geschafft und " + mal + " an dich gedacht. Das ist viel. Sei stolz auf dich! 💚";
+      } else if (fuerAndere > 0) {
+        text = "Du hast heute " + dinge + " für andere geschafft. Du hast viel getragen, und das zählt. 💚";
+      } else {
+        text = "Du hast heute " + mal + " an dich gedacht. Schön, dass du für dich da bist. 🌿";
+      }
+
+      if (daten.fuerWen.length > 0) {
+        const namen = daten.fuerWen.map(function (w) { return anzeigeNamen[w]; });
+        text = text + " Du warst heute für " + alsAufzaehlung(namen) + " da.";
+      }
+
+      rueckblick.textContent = text;
+      hintergrundAktualisieren(fuerMich + fuerAndere);
+
+      if (daten.frei) {
+        listeFreischalten();
+      }
+    }
+
+    // ---------- Teil 7: To-do-Liste ----------
+    const hinweis = document.getElementById("hinweis");
+    const dringend = document.getElementById("dringend");
+    const todoBereich = document.getElementById("todoBereich");
+    const todoEingabe = document.getElementById("todoEingabe");
+    const hinzufuegen = document.getElementById("hinzufuegen");
+    const todoListe = document.getElementById("todoListe");
+    const todoLob = document.getElementById("todoLob");
+    const todoZaehler = document.getElementById("todoZaehler");
+
+    function listeFreischalten() {
+      todoBereich.classList.remove("gesperrt");
+      hinweis.style.display = "none";
+      dringend.style.display = "none";
+    }
+
+    dringend.addEventListener("click", function () {
+      daten.frei = true;
+      speichern();
+      listeFreischalten();
+    });
+
+    function todosAnzeigen() {
+      todoListe.innerHTML = "";
+
+      daten.todos.forEach(function (aufgabe) {
+        const eintrag = document.createElement("li");
+        const haken = document.createElement("input");
+        haken.type = "checkbox";
+        haken.checked = aufgabe.erledigt;
+        const beschriftung = document.createElement("span");
+        beschriftung.textContent = aufgabe.text;
+
+        if (aufgabe.erledigt) {
+          eintrag.classList.add("abgehakt");
+        }
+
+        haken.addEventListener("change", function () {
+          aufgabe.erledigt = haken.checked;
+          todoLob.textContent = haken.checked ? "Das hast du geschafft! ✅" : "";
+          speichern();
+          todosAnzeigen();
+          aktualisieren();
+        });
+
+        eintrag.appendChild(haken);
+        eintrag.appendChild(beschriftung);
+        todoListe.appendChild(eintrag);
+      });
+
+      const erledigt = daten.todos.filter(function (t) { return t.erledigt; }).length;
+      todoZaehler.textContent = "Heute schon " + erledigt + " Aufgaben erledigt";
+    }
+
+    function aufgabeHinzufuegen() {
+      const text = todoEingabe.value.trim();
+      if (text === "") {
+        return;
+      }
+      if (daten.todos.length >= 5) {
+        todoLob.textContent = "Fünf Aufgaben reichen für heute. Das ist okay so. 💚";
+        return;
+      }
+      daten.todos.push({ text: text, erledigt: false });
+      todoEingabe.value = "";
+      speichern();
+      todosAnzeigen();
+    }
+
+    hinzufuegen.addEventListener("click", aufgabeHinzufuegen);
+    todoEingabe.addEventListener("keydown", function (ereignis) {
+      if (ereignis.key === "Enter") {
+        aufgabeHinzufuegen();
+      }
+    });
+
+    // ---------- Teil 8: Start ----------
+    function starten() {
+      if (daten.name === "") {
+        nameKarte.style.display = "block";
+        app.style.display = "none";
+        nameEingabe.value = "";
+      } else {
+        nameKarte.style.display = "none";
+        app.style.display = "block";
+        begruessen();
+        todosAnzeigen();
+        aktualisieren();
+      }
+    }
+
+    kachelnEinrichten("mich");
+    kachelnEinrichten("andere");
+    starten();
+  </script>
+</body>
+</html>
