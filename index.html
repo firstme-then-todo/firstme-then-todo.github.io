@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>First me, then To-do</title>
   <style>
-    /* ---------- Design "Dämmerung" (Standard) ---------- */
+    /* ---------- Design "Dämmerung" (Standard, auch für Fotos) ---------- */
     :root {
       --seite: #141b33;
       --karte: rgba(20, 28, 45, 0.55);
@@ -150,6 +150,17 @@
         linear-gradient(180deg, #070b18 0%, #16204a 60%, #2a3570 100%);
     }
 
+    /* Eigene Fotos: leichter dunkler Schleier für gute Lesbarkeit */
+    body.foto #hintergrund::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 15, 30, 0.35);
+    }
+
     /* ---------- Kopfbereich ---------- */
     .designknopf {
       position: absolute;
@@ -165,7 +176,8 @@
       font-size: 13px;
       cursor: pointer;
     }
-    .designknopf option {
+    .designknopf option,
+    .designknopf optgroup {
       color: #333;
     }
     header h1 {
@@ -174,11 +186,13 @@
       font-weight: 600;
       letter-spacing: 0.5px;
       margin: 36px 0 4px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
     }
     .begruessung {
       font-size: 22px;
       font-weight: 300;
       margin: 4px 0 2px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
     }
     .moment {
       color: var(--text-leise);
@@ -358,6 +372,11 @@
     footer {
       margin-top: 16px;
     }
+    .fotohinweis {
+      font-size: 11px;
+      color: var(--text-leise);
+      margin: 6px 0 0;
+    }
   </style>
 </head>
 <body>
@@ -367,11 +386,22 @@
 
   <!-- Design auswählen -->
   <select class="designknopf" id="designWahl">
-    <option value="daemmerung">Dämmerung</option>
-    <option value="wald">Wald</option>
-    <option value="meer">Meer</option>
-    <option value="berge">Berge</option>
-    <option value="nacht">Sternennacht</option>
+    <optgroup label="Gemalt">
+      <option value="daemmerung">Dämmerung</option>
+      <option value="wald">Wald</option>
+      <option value="meer">Meer</option>
+      <option value="berge">Berge</option>
+      <option value="nacht">Sternennacht</option>
+    </optgroup>
+    <optgroup label="Meine Fotos">
+      <option value="foto:herbstlandsch.jpeg">Herbstallee</option>
+      <option value="foto:herbstlandschaft.jpeg">Herbst am See</option>
+      <option value="foto:kapadokia.jpeg">Kappadokien</option>
+      <option value="foto:sonnenaufgang.jpeg">Abend am Meer</option>
+      <option value="foto:sonnenuntergang.jpeg">Sonnenuntergang</option>
+      <option value="foto:winterlandschaft.jpeg">Winterberge</option>
+      <option value="foto:winterwald.jpeg">Winterwald</option>
+    </optgroup>
   </select>
 
   <!-- Erster Start: Name eingeben -->
@@ -490,10 +520,15 @@
 
     <footer>
       <button class="klein-link" id="nameAendern">Namen ändern</button>
+      <p class="fotohinweis">Fotos: eigene Aufnahmen</p>
     </footer>
   </div>
 
   <script>
+    // ---------- Einstellungen ----------
+    const BILDER_ORDNER = "bilder/";   // Liegen die Fotos direkt im Projekt? Dann: ""
+    const SCHRITTE_BIS_VOLL = 5;       // Nach so vielen Einträgen ist das Bild voll farbig
+
     // ---------- Teil 1: Speichern und Laden ----------
     const SPEICHER = "firstMeThenTodo";
 
@@ -541,12 +576,19 @@
 
     let daten = laden();
 
-    // ---------- Teil 2: Design wechseln ----------
+    // ---------- Teil 2: Design und Fotos ----------
     const designWahl = document.getElementById("designWahl");
+    const hintergrund = document.getElementById("hintergrund");
 
     function designAnwenden() {
-      document.body.classList.remove("wald", "meer", "berge", "nacht");
-      if (daten.design !== "daemmerung") {
+      document.body.classList.remove("wald", "meer", "berge", "nacht", "foto");
+      hintergrund.style.background = "";
+
+      if (daten.design.startsWith("foto:")) {
+        const datei = daten.design.slice(5);
+        document.body.classList.add("foto");
+        hintergrund.style.background = "url('" + BILDER_ORDNER + datei + "') center / cover no-repeat";
+      } else if (daten.design !== "daemmerung") {
         document.body.classList.add(daten.design);
       }
       designWahl.value = daten.design;
@@ -683,9 +725,6 @@
     });
 
     // ---------- Teil 6: Hintergrund wird farbiger ----------
-    const hintergrund = document.getElementById("hintergrund");
-    const SCHRITTE_BIS_VOLL = 5;
-
     function hintergrundAktualisieren(schritte) {
       const fortschritt = Math.min(schritte / SCHRITTE_BIS_VOLL, 1);
       const grau = 0.9 * (1 - fortschritt);
