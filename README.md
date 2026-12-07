@@ -115,6 +115,7 @@ KI kann heute vieles: Fragen beantworten, motivieren, sogar loben. Trotzdem erse
 39. Im Fußbereich Name und Bildnachweis ergänzt: „Alle Fotos: © Rabiye Saygili (eigene Aufnahmen)“ und „© 2026 Rabiye Saygili · Studienprojekt TH Mannheim · Open Source (GPLv3)“.
 40. Selbst eingetragene Momente zählen sofort für den heutigen Tag (Akku, Woche, Top 3), ohne sie extra antippen zu müssen.
 41. Freiwilliges Gedanken-Feld „Kopf frei machen“ unter den To-dos: zum Aufschreiben von Ideen, Terminen und Sorgen. Es speichert automatisch, wird nicht täglich zurückgesetzt und bleibt nur auf dem eigenen Gerät.
+42. Statt des Titels steht oben bei jedem Öffnen ein neuer Spruch: alte Lebensweisheiten (Laozi, Seneca, Rousseau, Sprichwörter – gemeinfrei) und selbst geschriebene Motivationssätze. Der App-Name bleibt klein darüber stehen.
 
 ---
 
@@ -158,7 +159,7 @@ KI kann heute vieles: Fragen beantworten, motivieren, sogar loben. Trotzdem erse
 36. „Meinen Namen unten stehen haben.“ – „Fotos sind von mir.“
 47. „Statt ‚drumherum und Statt ‚Fremde Menschen‘ etwas anderes, wie Umfeld oder was anderes, Mitmenschen oder ähnliches.“
 48. - Eine Zeile für Gedanken haben, freiwillig wie Brainstorming, um den Kopf freier zu bekommen, dass es da steht und nicht mehr im Kopf.
-
+49. - „Anstelle ‚First me, then To-do‘ möchte ich einen schönen motivierenden Spruch oben stehen haben, jedes Mal ein neuer, am besten Lebensweisheiten oder Motivationssprüche.“
 ---
 
 ## Geplante Erweiterungen
