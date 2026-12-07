@@ -616,7 +616,14 @@
     .hilfe { max-width: 440px; margin: 12px auto 0; font-size: 13px; color: var(--text-leise); }
     .hilfe summary { cursor: pointer; text-decoration: underline; }
     .hilfe p { margin: 6px 0; }
-    .hilfe a { color: var(--akzent); }    
+    .hilfe a { color: var(--akzent); }  
+    
+    /* Spruch oben statt Titel */
+    .app-name { font-size: 13px; letter-spacing: 1px; color: var(--text-leise); margin: 12px 0 0; }
+    header h1 { font-size: 22px; font-weight: 500; line-height: 1.4; max-width: 640px; margin: 6px auto 4px; }
+    .spruch-quelle { font-size: 13px; color: var(--text-leise); margin: 0 0 8px; }
+    .moment { display: none; }
+    
   </style>
 </head>
 <body>
@@ -1849,6 +1856,40 @@
     });
     gedankenBox.append(gedankenZeile, gedankenFeld, gedankenInfo);
     document.querySelector(".bereich-todo").appendChild(gedankenBox);
+
+    // ===== Wechselnder Spruch oben =====
+    const SPRUECHE_OBEN = [
+      ["Auch der längste Weg beginnt mit einem ersten Schritt.", "Even the longest journey begins with a single step.", "Laozi"],
+      ["Wer andere kennt, ist klug. Wer sich selbst kennt, ist weise.", "Knowing others is wisdom. Knowing yourself is enlightenment.", "Laozi"],
+      ["Nicht weil es schwer ist, wagen wir es nicht, sondern weil wir es nicht wagen, ist es schwer.", "It is not because things are difficult that we do not dare; it is because we do not dare that they are difficult.", "Seneca"],
+      ["Geduld ist bitter, aber ihre Frucht ist süß.", "Patience is bitter, but its fruit is sweet.", "Jean-Jacques Rousseau"],
+      ["Steter Tropfen höhlt den Stein.", "Constant dripping wears away the stone.", "Sprichwort / Proverb"],
+      ["Nach dem Regen kommt Sonnenschein.", "After the rain comes sunshine.", "Sprichwort / Proverb"],
+      ["Du kannst nicht für andere leuchten, wenn dein eigenes Licht erloschen ist.", "You can't shine for others if your own light has gone out.", ""],
+      ["Kleine Schritte sind besser als kein Schritt.", "Small steps are better than no steps.", ""],
+      ["Sei freundlich zu dir – du bist der einzige Mensch, der immer bei dir ist.", "Be kind to yourself – you are the only person who is always with you.", ""],
+      ["Was du heute für dich tust, schenkt dir morgen Kraft.", "What you do for yourself today gives you strength tomorrow.", ""],
+      ["Du musst nicht alles schaffen. Du darfst einfach anfangen.", "You don't have to do everything. You can simply begin.", ""],
+      ["Heute ist ein guter Tag, um gut zu dir zu sein.", "Today is a good day to be good to yourself.", ""]
+    ];
+    const spruchNr = Math.floor(Math.random() * SPRUECHE_OBEN.length);
+    const spruch = SPRUECHE_OBEN[spruchNr];
+    TEXTE.de.spruch_oben = spruch[0];
+    TEXTE.en.spruch_oben = spruch[1];
+
+    const kopf = document.querySelector("header");
+    const titelOben = kopf.querySelector("h1");
+    const appName = document.createElement("p");
+    appName.className = "app-name";
+    appName.textContent = "First me, then To-do";
+    kopf.insertBefore(appName, titelOben);
+    titelOben.dataset.t = "spruch_oben";
+    if (spruch[2]) {
+      const quelle = document.createElement("p");
+      quelle.className = "spruch-quelle";
+      quelle.textContent = "– " + spruch[2];
+      titelOben.after(quelle);
+    }
     
     // =====================================================
     // Teil 9: Vorgegebene Pillen
