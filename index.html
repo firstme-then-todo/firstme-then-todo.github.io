@@ -1817,6 +1817,39 @@
         nummernZeigen();
       });
     });
+    // ===== Gedanken-Feld: Kopf frei machen =====
+    Object.assign(TEXTE.de, {
+      gedanken_titel: "💭 Kopf frei machen (freiwillig)",
+      ph_gedanken: "Schreib einfach auf, was dir durch den Kopf geht: Ideen, Termine, Sorgen, Einkäufe …",
+      gedanken_info: "Wird automatisch gespeichert und bleibt, bis du es selbst löschst. Nur auf deinem Gerät."
+    });
+    Object.assign(TEXTE.en, {
+      gedanken_titel: "💭 Clear your head (optional)",
+      ph_gedanken: "Just write down whatever is on your mind: ideas, appointments, worries, shopping …",
+      gedanken_info: "Saved automatically and stays until you delete it. Only on your device."
+    });
+
+    if (typeof daten.gedanken !== "string") { daten.gedanken = ""; }
+
+    const gedankenBox = document.createElement("details");
+    gedankenBox.className = "gedanken-box";
+    gedankenBox.open = daten.gedanken !== "";
+    const gedankenZeile = document.createElement("summary");
+    gedankenZeile.dataset.t = "gedanken_titel";
+    const gedankenFeld = document.createElement("textarea");
+    gedankenFeld.maxLength = 2000;
+    gedankenFeld.dataset.tPh = "ph_gedanken";
+    gedankenFeld.value = daten.gedanken;
+    const gedankenInfo = document.createElement("p");
+    gedankenInfo.className = "zaehler";
+    gedankenInfo.dataset.t = "gedanken_info";
+    gedankenFeld.addEventListener("input", function () {
+      daten.gedanken = gedankenFeld.value;
+      speichern();
+    });
+    gedankenBox.append(gedankenZeile, gedankenFeld, gedankenInfo);
+    document.querySelector(".bereich-todo").appendChild(gedankenBox);
+    
     // =====================================================
     // Teil 9: Vorgegebene Pillen
     // =====================================================
