@@ -114,6 +114,7 @@ KI kann heute vieles: Fragen beantworten, motivieren, sogar loben. Trotzdem erse
 38. Texte angepasst: „Für andere & die Welt“ statt „drumherum“, „Mitmenschen“ statt „Fremde Menschen“.
 39. Im Fußbereich Name und Bildnachweis ergänzt: „Alle Fotos: © Rabiye Saygili (eigene Aufnahmen)“ und „© 2026 Rabiye Saygili · Studienprojekt TH Mannheim · Open Source (GPLv3)“.
 40. Selbst eingetragene Momente zählen sofort für den heutigen Tag (Akku, Woche, Top 3), ohne sie extra antippen zu müssen.
+41. Freiwilliges Gedanken-Feld „Kopf frei machen“ unter den To-dos: zum Aufschreiben von Ideen, Terminen und Sorgen. Es speichert automatisch, wird nicht täglich zurückgesetzt und bleibt nur auf dem eigenen Gerät.
 
 ---
 
@@ -156,6 +157,7 @@ KI kann heute vieles: Fragen beantworten, motivieren, sogar loben. Trotzdem erse
 35. „Nicht vergessen, noch bei Hilfe eine Notrufnummer angeben. Es soll ja keine Therapie ersetzen. Falls jemand sich wirklich mental nicht wohl fühlt und alleine ist.“
 36. „Meinen Namen unten stehen haben.“ – „Fotos sind von mir.“
 47. „Statt ‚drumherum und Statt ‚Fremde Menschen‘ etwas anderes, wie Umfeld oder was anderes, Mitmenschen oder ähnliches.“
+48. - Eine Zeile für Gedanken haben, freiwillig wie Brainstorming, um den Kopf freier zu bekommen, dass es da steht und nicht mehr im Kopf.
 
 ---
 
